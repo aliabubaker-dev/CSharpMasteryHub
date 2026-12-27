@@ -1,0 +1,660 @@
+[
+    {
+        "slug":  "GettingStarted",
+        "title":  "Getting Started",
+        "lessons":  [
+                        {
+                            "url":  "/GettingStarted/01-InstallingVisualStudio",
+                            "title":  "Installing Visual Studio"
+                        },
+                        {
+                            "url":  "/GettingStarted/02-WorkloadsToSelect",
+                            "title":  "Choosing the Right Workloads"
+                        },
+                        {
+                            "url":  "/GettingStarted/03-InstallingSqlExpressSsms",
+                            "title":  "Installing SQL Server Express and SSMS"
+                        },
+                        {
+                            "url":  "/GettingStarted/04-InstallingGit",
+                            "title":  "Installing Git"
+                        }
+                    ]
+    },
+    {
+        "slug":  "CSharpFundamentals",
+        "title":  "C# Fundamentals",
+        "lessons":  [
+                        {
+                            "url":  "/CSharpFundamentals/01-Introduction",
+                            "title":  "Introduction to C#"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/02-SettingUpEnvironment",
+                            "title":  "Setting Up Your C# Development Environment"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/03-VariablesAndDataTypes",
+                            "title":  "Variables and Data Types"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/04-OperatorsAndExpressions",
+                            "title":  "Operators and Expressions"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/05-ControlFlow",
+                            "title":  "Control Flow"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/06-Loops",
+                            "title":  "Loops"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/07-ArraysAndCollections",
+                            "title":  "Arrays and Collections"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/08-Strings",
+                            "title":  "Strings"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/09-ExceptionHandling",
+                            "title":  "Exception Handling"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/10-MethodsBasics",
+                            "title":  "Methods Basics"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/11-PatternMatchingAndNullables",
+                            "title":  "Pattern Matching \u0026 Nullables"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/12-LinqIntroduction",
+                            "title":  "LINQ Introduction"
+                        },
+                        {
+                            "url":  "/CSharpFundamentals/13-DelegatesEventsAsync",
+                            "title":  "Delegates, Events \u0026 Async"
+                        }
+                    ]
+    },
+    {
+        "slug":  "ConsoleApp",
+        "title":  "Console Applications in C#",
+        "lessons":  [
+                        {
+                            "url":  "/ConsoleApp/01-CreatingConsoleApp",
+                            "title":  "Creating Your First Console Application"
+                        },
+                        {
+                            "url":  "/ConsoleApp/02-InputOutput",
+                            "title":  "Console Input and Output"
+                        },
+                        {
+                            "url":  "/ConsoleApp/03-CalculatorProject",
+                            "title":  "Building a Calculator Console Application"
+                        },
+                        {
+                            "url":  "/ConsoleApp/04-FileHandling",
+                            "title":  "File Handling in C#"
+                        }
+                    ]
+    },
+    {
+        "slug":  "ClassesAndOOP",
+        "title":  "Classes and Object-Oriented Programming",
+        "lessons":  [
+                        {
+                            "url":  "/ClassesAndOOP/01-WhatIsAClass",
+                            "title":  "What Is A Class?"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/02-FieldsAndProperties",
+                            "title":  "Fields \u0026 Properties"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/03-MethodsDeepDive",
+                            "title":  "Methods Deep Dive"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/04-Constructors",
+                            "title":  "Constructors"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/05-Encapsulation",
+                            "title":  "Encapsulation"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/06-Inheritance",
+                            "title":  "Inheritance 🧬"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/07-Polymorphism",
+                            "title":  "Polymorphism 🎭"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/08-AbstractionInterfaces",
+                            "title":  "Abstraction \u0026 Interfaces 🎯"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/09-StaticVsInstance",
+                            "title":  "Static vs Instance ⚡"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/10-Generics",
+                            "title":  "Generics 📦"
+                        },
+                        {
+                            "url":  "/ClassesAndOOP/11-SolidPrinciples",
+                            "title":  "SOLID Principles 🧱"
+                        }
+                    ]
+    },
+    {
+        "slug":  "RazorPages",
+        "title":  "ASP.NET Core Razor Pages",
+        "lessons":  [
+                        {
+                            "url":  "/RazorPages/01-MvcVsRazorPages",
+                            "title":  "MVC vs Razor Pages"
+                        },
+                        {
+                            "url":  "/RazorPages/02-PageModelAndRouting",
+                            "title":  "PageModel and Routing"
+                        },
+                        {
+                            "url":  "/RazorPages/03-TagHelpers",
+                            "title":  "Tag Helpers"
+                        },
+                        {
+                            "url":  "/RazorPages/04-FormsAndModelBinding",
+                            "title":  "Forms and Model Binding"
+                        },
+                        {
+                            "url":  "/RazorPages/05-ValidationDataAnnotations",
+                            "title":  "Validation and Data Annotations"
+                        },
+                        {
+                            "url":  "/RazorPages/06-PartialsAndLayouts",
+                            "title":  "Partials and Layouts"
+                        },
+                        {
+                            "url":  "/RazorPages/07-DependencyInjection",
+                            "title":  "Dependency Injection in Razor Pages"
+                        },
+                        {
+                            "url":  "/RazorPages/08-FullCrudProject",
+                            "title":  "Full CRUD Project with Razor Pages"
+                        }
+                    ]
+    },
+    {
+        "slug":  "AspNetCoreRestApis",
+        "title":  "ASP.NET Core \u0026 REST APIs",
+        "lessons":  [
+                        {
+                            "url":  "/AspNetCoreRestApis/01-WhatIsApi",
+                            "title":  "What is an API?"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/02-WhatIsRest",
+                            "title":  "API vs REST: The Ultimate Guide"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/03-CreatingWebApi",
+                            "title":  "Creating Your First Web API"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/04-HttpMethods",
+                            "title":  "Mastering HTTP Methods"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/05-JsonAndSerialization",
+                            "title":  "JSON \u0026 Serialization"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/06-ConsumingApi",
+                            "title":  "Consuming an API with HttpClient"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/07-RoutingAndParameters",
+                            "title":  "Routing \u0026 Parameters"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/08-StatusCodes",
+                            "title":  "Status Codes \u0026 Errors"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/09-DependencyInjection",
+                            "title":  "Dependency Injection"
+                        },
+                        {
+                            "url":  "/AspNetCoreRestApis/10-SecuringApis",
+                            "title":  "Securing Your API"
+                        }
+                    ]
+    },
+    {
+        "slug":  "SqlServer",
+        "title":  "SQL Server Management — Starter to Master",
+        "lessons":  [
+                        {
+                            "url":  "/SqlServer/01-InstallingSqlServerSsms",
+                            "title":  "SSMS Interface Tour 🗄️"
+                        },
+                        {
+                            "url":  "/SqlServer/02-DatabasesAndTables",
+                            "title":  "Databases \u0026 Tables 🗄️"
+                        },
+                        {
+                            "url":  "/SqlServer/03-DataTypesConstraints",
+                            "title":  "Data Types \u0026 Constraints 🛡️"
+                        },
+                        {
+                            "url":  "/SqlServer/04-SelectWhereOrderBy",
+                            "title":  "SELECT, WHERE, ORDER BY 🔍"
+                        },
+                        {
+                            "url":  "/SqlServer/05-Joins",
+                            "title":  "Joins 🔗"
+                        },
+                        {
+                            "url":  "/SqlServer/06-InsertUpdateDelete",
+                            "title":  "INSERT, UPDATE, DELETE ✏️"
+                        },
+                        {
+                            "url":  "/SqlServer/07-StoredProcedures",
+                            "title":  "Stored Procedures"
+                        },
+                        {
+                            "url":  "/SqlServer/08-FunctionsAndViews",
+                            "title":  "Functions \u0026 Views"
+                        },
+                        {
+                            "url":  "/SqlServer/09-IndexesPerformance",
+                            "title":  "Indexes \u0026 Performance"
+                        },
+                        {
+                            "url":  "/SqlServer/10-Transactions",
+                            "title":  "Transactions"
+                        },
+                        {
+                            "url":  "/SqlServer/11-FreeSqlServerSetup",
+                            "title":  "Free SQL Server ☁️"
+                        }
+                    ]
+    },
+    {
+        "slug":  "VsSqlConnection",
+        "title":  "Visual Studio + SQL Connection",
+        "lessons":  [
+                        {
+                            "url":  "/VsSqlConnection/01-ConnectionStrings",
+                            "title":  "Connection Strings"
+                        },
+                        {
+                            "url":  "/VsSqlConnection/02-AdoNetBasics",
+                            "title":  "ADO.NET Basics"
+                        },
+                        {
+                            "url":  "/VsSqlConnection/03-InsertDeleteUpdateExample",
+                            "title":  "Insert / Delete / Update — Full Example"
+                        },
+                        {
+                            "url":  "/VsSqlConnection/04-DataReaderVsDataAdapter",
+                            "title":  "DataReader vs DataAdapter"
+                        },
+                        {
+                            "url":  "/VsSqlConnection/05-EntityFrameworkCoreIntro",
+                            "title":  "Entity Framework Core (Intro)"
+                        }
+                    ]
+    },
+    {
+        "slug":  "RdlcReports",
+        "title":  "RDLC Reports in Windows Forms",
+        "lessons":  [
+                        {
+                            "url":  "/RdlcReports/01-WhatIsRdlc",
+                            "title":  "What is RDLC?"
+                        },
+                        {
+                            "url":  "/RdlcReports/02-CreatingDataset",
+                            "title":  "Creating Dataset for RDLC Reports"
+                        },
+                        {
+                            "url":  "/RdlcReports/03-DesigningReport",
+                            "title":  "Designing RDLC Reports"
+                        },
+                        {
+                            "url":  "/RdlcReports/04-BindingReportToForm",
+                            "title":  "Binding RDLC Report to Windows Form"
+                        },
+                        {
+                            "url":  "/RdlcReports/05-FullReportProjectWithSql",
+                            "title":  "Full Report Project with SQL Server"
+                        }
+                    ]
+    },
+    {
+        "slug":  "WindowsForms",
+        "title":  "Windows Forms — Starter to Master",
+        "lessons":  [
+                        {
+                            "url":  "/WindowsForms/01-CreatingWinFormsProject",
+                            "title":  "Your First WinForms App 🚀"
+                        },
+                        {
+                            "url":  "/WindowsForms/02-ControlsBasics",
+                            "title":  "Controls Basics 🧩"
+                        },
+                        {
+                            "url":  "/WindowsForms/03-EventHandling",
+                            "title":  "Event Handling ⚡"
+                        },
+                        {
+                            "url":  "/WindowsForms/04-MenusAndDialogs",
+                            "title":  "Menus \u0026 Dialogs 📋"
+                        },
+                        {
+                            "url":  "/WindowsForms/05-DataBinding",
+                            "title":  "Data Binding 🔗"
+                        },
+                        {
+                            "url":  "/WindowsForms/06-MultiFormApps",
+                            "title":  "Multi-Form Applications"
+                        },
+                        {
+                            "url":  "/WindowsForms/07-CrudProjectWalkthrough",
+                            "title":  "Full CRUD Project Walkthrough"
+                        },
+                        {
+                            "url":  "/WindowsForms/CSharpRefresher",
+                            "title":  "C# Essentials 🚀"
+                        },
+                        {
+                            "url":  "/WindowsForms/FullProject",
+                            "title":  "Full WinForms Project"
+                        }
+                    ]
+    },
+    {
+        "slug":  "DotNetMaui",
+        "title":  ".NET MAUI - Cross-Platform App Development",
+        "lessons":  [
+                        {
+                            "url":  "/DotNetMaui/01-WhatIsMaui",
+                            "title":  "What is .NET MAUI?"
+                        },
+                        {
+                            "url":  "/DotNetMaui/02-EnvironmentSetup",
+                            "title":  "Setting Up .NET MAUI Development Environment"
+                        },
+                        {
+                            "url":  "/DotNetMaui/03-XamlBasics",
+                            "title":  "XAML Basics in .NET MAUI"
+                        },
+                        {
+                            "url":  "/DotNetMaui/04-LayoutsAndControls",
+                            "title":  "Layouts and Controls in .NET MAUI"
+                        },
+                        {
+                            "url":  "/DotNetMaui/05-ShellNavigation",
+                            "title":  "Shell Navigation in .NET MAUI"
+                        },
+                        {
+                            "url":  "/DotNetMaui/06-MvvmPattern",
+                            "title":  "MVVM Pattern in .NET MAUI"
+                        },
+                        {
+                            "url":  "/DotNetMaui/07-ConnectingToApiOrDb",
+                            "title":  "Connecting to API or Database in .NET MAUI"
+                        },
+                        {
+                            "url":  "/DotNetMaui/08-PublishingMauiApp",
+                            "title":  "Publishing Your .NET MAUI Application"
+                        }
+                    ]
+    },
+    {
+        "slug":  "WebsiteDevelopment",
+        "title":  "Website Development",
+        "lessons":  [
+                        {
+                            "url":  "/WebsiteDevelopment/01-PlanningAWebsite",
+                            "title":  "Planning A Website"
+                        },
+                        {
+                            "url":  "/WebsiteDevelopment/02-ProjectStructureBestPractices",
+                            "title":  "Project Structure Best Practices"
+                        },
+                        {
+                            "url":  "/WebsiteDevelopment/03-ResponsiveDesignBootstrap",
+                            "title":  "Responsive Design with Bootstrap"
+                        },
+                        {
+                            "url":  "/WebsiteDevelopment/04-GitWorkflow",
+                            "title":  "Git Workflow for Team Collaboration"
+                        }
+                    ]
+    },
+    {
+        "slug":  "Seo",
+        "title":  "SEO Guide",
+        "lessons":  [
+                        {
+                            "url":  "/Seo/01-SeoFundamentals",
+                            "title":  "SEO Fundamentals"
+                        },
+                        {
+                            "url":  "/Seo/02-MetaTagsTitleDescription",
+                            "title":  "Meta Tags, Title \u0026 Description"
+                        },
+                        {
+                            "url":  "/Seo/03-SitemapAndRobotsTxt",
+                            "title":  "Sitemap and Robots.txt"
+                        },
+                        {
+                            "url":  "/Seo/04-SemanticHtmlHeadings",
+                            "title":  "Semantic HTML \u0026 Headings"
+                        },
+                        {
+                            "url":  "/Seo/05-PageSpeedCoreWebVitals",
+                            "title":  "Page Speed \u0026 Core Web Vitals"
+                        },
+                        {
+                            "url":  "/Seo/06-GoogleSearchConsole",
+                            "title":  "Google Search Console"
+                        }
+                    ]
+    },
+    {
+        "slug":  "Security",
+        "title":  "Web Application Security",
+        "lessons":  [
+                        {
+                            "url":  "/Security/01-HttpsAndCertificates",
+                            "title":  "HTTPS and SSL Certificates"
+                        },
+                        {
+                            "url":  "/Security/02-AuthenticationIdentity",
+                            "title":  "Authentication \u0026 Identity"
+                        },
+                        {
+                            "url":  "/Security/03-SqlInjectionPrevention",
+                            "title":  "SQL Injection Prevention"
+                        },
+                        {
+                            "url":  "/Security/04-XssCsrfProtection",
+                            "title":  "XSS and CSRF Protection"
+                        },
+                        {
+                            "url":  "/Security/05-SecurityHeaders",
+                            "title":  "Security Headers"
+                        },
+                        {
+                            "url":  "/Security/06-SecretsManagement",
+                            "title":  "Secrets Management"
+                        }
+                    ]
+    },
+    {
+        "slug":  "Deployment",
+        "title":  "Deploy Your C# Projects for Free",
+        "lessons":  [
+                        {
+                            "url":  "/Deployment/01-PreparingForDeployment",
+                            "title":  "Preparing Your Application for Deployment"
+                        },
+                        {
+                            "url":  "/Deployment/02-FreeHostingOptions",
+                            "title":  "Free Hosting Options for ASP.NET Core"
+                        },
+                        {
+                            "url":  "/Deployment/03-DeployingToAzureFree",
+                            "title":  "Deploying to Azure for Free"
+                        },
+                        {
+                            "url":  "/Deployment/04-FreeCustomDomainOptions",
+                            "title":  "Free Custom Domain Options"
+                        },
+                        {
+                            "url":  "/Deployment/05-CiCdGithubActions",
+                            "title":  "CI/CD with GitHub Actions"
+                        }
+                    ]
+    },
+    {
+        "slug":  "DevOps",
+        "title":  "🚀 DevOps Learning Hub",
+        "lessons":  [
+                        {
+                            "url":  "/DevOps/01-WhatIsDevOps",
+                            "title":  "What is DevOps?"
+                        },
+                        {
+                            "url":  "/DevOps/02-DockerBasics",
+                            "title":  "🐳 Docker Basics"
+                        },
+                        {
+                            "url":  "/DevOps/03-CICDPipelines",
+                            "title":  "🌍 Real Client Scenario"
+                        },
+                        {
+                            "url":  "/DevOps/04-KubernetesIntro",
+                            "title":  "☸️ Kubernetes Intro"
+                        },
+                        {
+                            "url":  "/DevOps/05-TerraformIntro",
+                            "title":  "🏗️ Terraform Intro"
+                        },
+                        {
+                            "url":  "/DevOps/06-Monitoring",
+                            "title":  "📊 Monitoring"
+                        },
+                        {
+                            "url":  "/DevOps/07-RealClientScenario",
+                            "title":  "🌍 Real Client Scenario"
+                        }
+                    ]
+    },
+    {
+        "slug":  "AWS",
+        "title":  "AWS Cloud Mastery",
+        "lessons":  [
+                        {
+                            "url":  "/AWS/Databases",
+                            "title":  "AWS Databases"
+                        },
+                        {
+                            "url":  "/AWS/Deployment",
+                            "title":  "AWS Deployment"
+                        },
+                        {
+                            "url":  "/AWS/EC2",
+                            "title":  "EC2 - Virtual Servers"
+                        },
+                        {
+                            "url":  "/AWS/GettingStarted",
+                            "title":  "Getting Started with AWS"
+                        },
+                        {
+                            "url":  "/AWS/Lambda",
+                            "title":  "Lambda - Serverless Computing"
+                        },
+                        {
+                            "url":  "/AWS/Networking",
+                            "title":  "AWS Networking"
+                        },
+                        {
+                            "url":  "/AWS/Quiz",
+                            "title":  "AWS Cloud Quiz"
+                        },
+                        {
+                            "url":  "/AWS/S3",
+                            "title":  "S3 - Cloud Storage"
+                        },
+                        {
+                            "url":  "/AWS/Security",
+                            "title":  "AWS Security \u0026 IAM"
+                        }
+                    ]
+    },
+    {
+        "slug":  "ProjectWorkflow",
+        "title":  "Professional Project Workflow",
+        "lessons":  [
+                        {
+                            "url":  "/ProjectWorkflow/01-UnderstandingRequirements",
+                            "title":  "Understanding Project Requirements"
+                        },
+                        {
+                            "url":  "/ProjectWorkflow/02-PlanningAndArchitecture",
+                            "title":  "Planning and Architecture"
+                        },
+                        {
+                            "url":  "/ProjectWorkflow/03-GitBranchingStrategy",
+                            "title":  "Git Branching Strategy"
+                        },
+                        {
+                            "url":  "/ProjectWorkflow/04-CodingStandards",
+                            "title":  "Coding Standards and Best Practices"
+                        },
+                        {
+                            "url":  "/ProjectWorkflow/05-TestingAndDelivering",
+                            "title":  "Testing and Delivering"
+                        }
+                    ]
+    },
+    {
+        "slug":  "ExtraTopics",
+        "title":  "Extra Topics — Bonus Skills",
+        "lessons":  [
+                        {
+                            "url":  "/ExtraTopics/01-GitAndGitHub",
+                            "title":  "Git \u0026 GitHub"
+                        },
+                        {
+                            "url":  "/ExtraTopics/02-UnitTestingXunit",
+                            "title":  "Unit Testing with xUnit"
+                        },
+                        {
+                            "url":  "/ExtraTopics/03-DesignPatterns",
+                            "title":  "Design Patterns"
+                        },
+                        {
+                            "url":  "/ExtraTopics/04-AsyncAwaitDeepDive",
+                            "title":  "Async/Await Deep Dive"
+                        },
+                        {
+                            "url":  "/ExtraTopics/05-RestApisWebApi",
+                            "title":  "REST APIs with Web API"
+                        },
+                        {
+                            "url":  "/ExtraTopics/06-NugetPackages",
+                            "title":  "NuGet Packages"
+                        }
+                    ]
+    }
+]

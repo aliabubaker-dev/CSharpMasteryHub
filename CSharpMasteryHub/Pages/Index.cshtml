@@ -1,618 +1,225 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "C# Mastery Hub - Learn C# Step by Step";
+    ViewData["Title"] = "Learn C# from the Beginning | C# Mastery Hub";
 }
 
-<!-- ===== HERO SECTION ===== -->
-<section class="hero-section" data-aos="fade-up" data-aos-duration="800">
-    <div class="container">
-        <div class="row align-items-center min-vh-75 py-5">
-            <div class="col-lg-8 mx-auto text-center">
-                <div class="hero-badge mb-3" data-aos="zoom-in" data-aos-delay="200">
-                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
-                        <i class="fas fa-graduation-cap me-1"></i> Free & Complete Course
-                    </span>
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<div class="home-page">
+    <section class="home-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="home-eyebrow"><span class="home-eyebrow-dot"></span>Free learning paths. Start at your own pace.</div>
+                    <h1>Learn C#.<br /><span>Build something real.</span></h1>
+                    <p class="home-hero-copy">New to coding? You’re in the right place. Learn C# and .NET in simple English, practice with real examples, and move from your first line of code to useful apps.</p>
+                    <div class="home-hero-actions">
+                        <a class="home-btn home-btn-primary" href="/DotNetCourse">Start the beginner course <i class="fas fa-arrow-right"></i></a>
+                        <a class="home-btn home-btn-secondary" href="#learning-path">Explore all topics</a>
+                    </div>
+                    <div class="home-trust-row" aria-label="Course benefits">
+                        <span><i class="fas fa-check"></i> No experience needed</span>
+                        <span><i class="fas fa-check"></i> Free to use</span>
+                        <span><i class="fas fa-check"></i> Learn step by step</span>
+                    </div>
                 </div>
-                <h1 class="display-2 fw-bold mb-4" data-aos="fade-up" data-aos-delay="400">
-                    Master C# from <span class="text-warning">Zero</span> to <span class="text-success">Hero</span>
-                </h1>
-                <p class="lead mb-4" style="font-size: 1.25rem;" data-aos="fade-up" data-aos-delay="600">
-                    Your complete free guide to learning C# programming. From fundamentals to professional development,
-                    with .NET, ASP.NET Core, SQL Server, MAUI, and more.
-                </p>
-                <div class="d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="800">
-                    <a href="/GettingStarted" class="btn btn-primary-custom btn-lg pulse-btn">
-                        <i class="fas fa-rocket me-2"></i>Start Learning
+
+                <div class="col-lg-6">
+                    <div class="home-code-card" aria-label="Example of colorful C# code in Visual Studio style">
+                        <div class="home-code-topbar">
+                            <div class="home-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="home-code-tab"><i class="fas fa-file-code"></i> Program.cs</div>
+                            <span class="home-code-lang">C#</span>
+                        </div>
+                        <div class="home-code-body">
+                            <div class="home-code-line"><span class="home-line-no">1</span><code><span class="home-comment">// Your first C# program</span></code></div>
+                            <div class="home-code-line"><span class="home-line-no">2</span><code><span class="home-keyword">string</span> <span class="home-variable">name</span> = <span class="home-string">"future developer"</span>;</code></div>
+                            <div class="home-code-line"><span class="home-line-no">3</span><code></code></div>
+                            <div class="home-code-line"><span class="home-line-no">4</span><code><span class="home-type">Console</span>.<span class="home-method">WriteLine</span>(<span class="home-string">$"Hello, {name}!"</span>);</code></div>
+                        </div>
+                        <div class="home-code-output">
+                            <div><i class="fas fa-play"></i><span>Program output</span></div>
+                            <code>Hello, future developer!</code>
+                        </div>
+                        <div class="home-code-note"><i class="fas fa-lightbulb"></i> Small steps. Real code. No experience required.</div>
+                    </div>
+                    <div class="home-hero-float"><span class="home-float-icon"><i class="fas fa-seedling"></i></span><span><strong>Start from zero</strong><small>Grow your skills one lesson at a time</small></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-start-section" aria-labelledby="start-heading">
+        <div class="container">
+            <div class="home-section-heading">
+                <div>
+                    <span class="home-section-kicker">A good place to begin</span>
+                    <h2 id="start-heading">Choose the path that fits you</h2>
+                    <p>Not sure where to start? Pick the option that sounds most like you.</p>
+                </div>
+            </div>
+            <div class="row g-3 g-lg-4">
+                <div class="col-md-4">
+                    <a class="home-start-card home-start-featured" href="/DotNetCourse">
+                        <span class="home-card-icon home-icon-purple"><i class="fas fa-seedling"></i></span>
+                        <span class="home-card-step">BEST FOR BEGINNERS</span>
+                        <h3>I’m new to coding</h3>
+                        <p>Start at zero, learn in order, and check your understanding as you go.</p>
+                        <span class="home-card-link">Start the beginner course <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="/DevOps" class="btn btn-warning btn-lg">
-                        <i class="fas fa-infinity me-2"></i>Learn DevOps
+                </div>
+                <div class="col-md-4">
+                    <a class="home-start-card" href="/CSharpFundamentals">
+                        <span class="home-card-icon home-icon-blue"><i class="fas fa-code"></i></span>
+                        <span class="home-card-step">LEARN THE BASICS</span>
+                        <h3>I want to learn C#</h3>
+                        <p>Practice variables, choices, loops, methods, and the building blocks of C#.</p>
+                        <span class="home-card-link">Explore C# fundamentals <i class="fas fa-arrow-right"></i></span>
                     </a>
-                    <a href="#learning-path" class="btn btn-outline-light btn-lg">
-                        <i class="fas fa-road me-2"></i>View Learning Path
+                </div>
+                <div class="col-md-4">
+                    <a class="home-start-card" href="/AspNetCoreRestApis">
+                        <span class="home-card-icon home-icon-green"><i class="fas fa-globe"></i></span>
+                        <span class="home-card-step">MAKE A WEB APP</span>
+                        <h3>I want to build for the web</h3>
+                        <p>See how C# can power websites and APIs that share information.</p>
+                        <span class="home-card-link">Explore web development <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ===== COMPANY BANNER ===== -->
-<section class="company-banner py-2 bg-primary bg-opacity-10 border-top border-bottom border-primary">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-12 text-center">
-                <a href="https://crossplatformdev.com" target="_blank" class="text-decoration-none d-inline-flex align-items-center gap-2">
-                    <img src="~/img/logo-icon.png" alt="CrossPlatformDev" height="25">
-                    <span class="fw-semibold text-dark">CrossPlatformDev</span>
-                    <span class="text-muted small">|</span>
-                    <span class="text-muted small">Custom Websites, Mobile Apps &amp; Business Systems</span>
-                    <i class="fas fa-external-link-alt text-primary small"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== STATS SECTION ===== -->
-<section class="stats-section py-4">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
-                <div class="stat-box text-center p-3 rounded-3 bg-white shadow-sm">
-                    <div class="stat-number display-4 fw-bold text-primary" data-count="19">0</div>
-                    <div class="stat-label text-muted">Topics Covered</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
-                <div class="stat-box text-center p-3 rounded-3 bg-white shadow-sm">
-                    <div class="stat-number display-4 fw-bold text-primary" data-count="120">0</div>
-                    <div class="stat-label text-muted">Lessons</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
-                <div class="stat-box text-center p-3 rounded-3 bg-white shadow-sm">
-                    <div class="stat-number display-4 fw-bold text-success">100%</div>
-                    <div class="stat-label text-muted">Free Access</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
-                <div class="stat-box text-center p-3 rounded-3 bg-white shadow-sm">
-                    <div class="stat-number display-4 fw-bold text-warning">24/7</div>
-                    <div class="stat-label text-muted">Available</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== LEARNING PATH ===== -->
-<section id="learning-path" class="learning-path-section py-5">
-    <div class="container">
-        <div class="section-header text-center mb-5" data-aos="fade-up">
-            <h2 class="display-5 fw-bold">Your Learning Path</h2>
-            <p class="lead text-muted">Follow this step-by-step journey from beginner to professional developer</p>
-            <div class="mt-3 d-flex justify-content-center gap-3 flex-wrap">
-                <span class="badge bg-success p-2 px-3">Beginner</span>
-                <span class="badge bg-warning text-dark p-2 px-3">Intermediate</span>
-                <span class="badge bg-danger p-2 px-3">Advanced</span>
-                <span class="badge bg-primary p-2 px-3">19 Topics</span>
-            </div>
-        </div>
-
-        <!-- Learning Path Timeline -->
-        <div class="learning-path-timeline">
-            <!-- Level 1: Beginner -->
-            <div class="level-section mb-5" data-aos="fade-up">
-                <div class="level-header d-flex align-items-center gap-3 mb-4">
-                    <div class="level-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center">
-                        <i class="fas fa-seedling fa-lg"></i>
-                    </div>
-                    <h3 class="fw-bold mb-0 text-success">Level 1: <span class="text-dark">Beginner</span></h3>
-                    <span class="badge bg-success ms-auto">Start Here!</span>
-                </div>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-info">
-                            <a href="/GettingStarted" class="text-decoration-none">
-                                <div class="step-number bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-2">1</div>
-                                <h5 class="fw-bold text-dark">Getting Started</h5>
-                                <p class="text-muted small">Install Visual Studio, SQL Server, Git, and all necessary tools.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">4 Lessons</span>
-                                    <span class="badge bg-success">Beginner</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-primary">
-                            <a href="/CSharpFundamentals" class="text-decoration-none">
-                                <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">2</div>
-                                <h5 class="fw-bold text-dark">C# Fundamentals</h5>
-                                <p class="text-muted small">Variables, data types, control flow, loops, methods, and more.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">13 Lessons</span>
-                                    <span class="badge bg-success">Beginner</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-success">
-                            <a href="/ConsoleApp" class="text-decoration-none">
-                                <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-2">3</div>
-                                <h5 class="fw-bold text-dark">Console Applications</h5>
-                                <p class="text-muted small">Build console apps with input/output, file handling, and projects.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">4 Lessons</span>
-                                    <span class="badge bg-success">Beginner</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                                        <!-- NEW: ASP.NET Core & REST APIs Card -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-info">
-                            <a href="/AspNetCoreRestApis" class="text-decoration-none">
-                                <div class="step-number bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-2">4</div>
-                                <h5 class="fw-bold text-dark">ASP.NET Core & REST APIs</h5>
-                                <p class="text-muted small">Go from zero to hero with APIs. Learn REST, HTTP, and build your own APIs using C#.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">6 Lessons</span>
-                                    <span class="badge bg-success">Beginner to Intermediate</span>
-                                    <span class="badge bg-warning text-dark">New!</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <section id="learning-path" class="home-path-section" aria-labelledby="path-heading">
+        <div class="container">
+            <div class="home-section-heading home-section-heading-centered">
+                <span class="home-section-kicker">Explore the hub</span>
+                <h2 id="path-heading">A clear path from basics to bigger projects</h2>
+                <p>Start with the foundations. Explore the next topics whenever you’re ready.</p>
             </div>
 
-            <!-- Level 2: Intermediate -->
-            <div class="level-section mb-5" data-aos="fade-up">
-                <div class="level-header d-flex align-items-center gap-3 mb-4">
-                    <div class="level-icon bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center">
-                        <i class="fas fa-cogs fa-lg"></i>
-                    </div>
-                    <h3 class="fw-bold mb-0 text-warning">Level 2: <span class="text-dark">Intermediate</span></h3>
-                    <span class="badge bg-warning text-dark ms-auto">Getting Stronger!</span>
+            <div class="row g-3 g-lg-4">
+                <div class="col-lg-4">
+                    <section class="home-topic-group">
+                        <div class="home-topic-heading">
+                            <span class="home-level-number home-level-beginner">01</span>
+                            <div><span class="home-topic-level">BEGINNER</span><h3>Start with C#</h3></div>
+                        </div>
+                        <p class="home-topic-intro">Get comfortable with code and learn the core ideas first.</p>
+                        <div class="home-topic-links">
+                            <a class="home-topic-link home-topic-link-featured" href="/DotNetCourse"><span><i class="fas fa-graduation-cap"></i>Complete beginner course</span><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a class="home-topic-link" href="/GettingStarted"><span>Getting Started</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/CSharpFundamentals"><span>C# Fundamentals</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/ConsoleApp"><span>Console Applications</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/ClassesAndOOP"><span>Classes &amp; Objects</span><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </section>
                 </div>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-warning">
-                            <a href="/ClassesAndOOP" class="text-decoration-none">
-                                <div class="step-number bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center mb-2">4</div>
-                                <h5 class="fw-bold text-dark">Classes &amp; OOP</h5>
-                                <p class="text-muted small">Master OOP with classes, inheritance, polymorphism, and SOLID.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">11 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
+                <div class="col-lg-4">
+                    <section class="home-topic-group">
+                        <div class="home-topic-heading">
+                            <span class="home-level-number home-level-building">02</span>
+                            <div><span class="home-topic-level">BUILD APPS</span><h3>Make useful things</h3></div>
                         </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-info">
-                            <a href="/WindowsForms" class="text-decoration-none">
-                                <div class="step-number bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-2">5</div>
-                                <h5 class="fw-bold text-dark">Windows Forms</h5>
-                                <p class="text-muted small">Create desktop apps with controls, events, data binding, and CRUD.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">7 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
+                        <p class="home-topic-intro">Use your C# skills to build web, desktop, and data apps.</p>
+                        <div class="home-topic-links">
+                            <a class="home-topic-link" href="/AspNetCoreRestApis"><span>ASP.NET Core &amp; APIs</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/RazorPages"><span>Razor Pages</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/WindowsForms"><span>Windows Forms</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/SqlServer"><span>SQL Server</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/SqlServerMastery"><span>SQL Server Mastery</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/VsSqlConnection"><span>Visual Studio &amp; SQL</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/RdlcReports"><span>RDLC Reports</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/DotNetMaui"><span>.NET MAUI</span><i class="fas fa-arrow-right"></i></a>
                         </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="350">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-danger">
-                            <a href="/RazorPages" class="text-decoration-none">
-                                <div class="step-number bg-danger text-white rounded-circle d-flex align-items-center justify-content-center mb-2">6</div>
-                                <h5 class="fw-bold text-dark">ASP.NET Core</h5>
-                                <p class="text-muted small">Build web apps with Razor Pages, routing, validation, and CRUD.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">8 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-secondary">
-                            <a href="/SqlServer" class="text-decoration-none">
-                                <div class="step-number bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">7</div>
-                                <h5 class="fw-bold text-dark">SQL Server</h5>
-                                <p class="text-muted small">Master databases, tables, joins, stored procedures, and performance.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">10 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="450">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-primary">
-                            <a href="/VsSqlConnection" class="text-decoration-none">
-                                <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">8</div>
-                                <h5 class="fw-bold text-dark">VS &amp; SQL Connection</h5>
-                                <p class="text-muted small">Connect SQL Server to VS. ADO.NET, EF Core, and CRUD operations.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">5 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-success">
-                            <a href="/RdlcReports" class="text-decoration-none">
-                                <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-2">9</div>
-                                <h5 class="fw-bold text-dark">RDLC Reports</h5>
-                                <p class="text-muted small">Create professional reports in Windows Forms with SQL integration.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">5 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="550">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-warning">
-                            <a href="/DotNetMaui" class="text-decoration-none">
-                                <div class="step-number bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center mb-2">10</div>
-                                <h5 class="fw-bold text-dark">.NET MAUI</h5>
-                                <p class="text-muted small">Build cross-platform mobile/desktop apps with .NET MAUI.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">8 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                    </section>
                 </div>
-            </div>
-
-            <!-- Level 3: Advanced -->
-            <div class="level-section mb-5" data-aos="fade-up">
-                <div class="level-header d-flex align-items-center gap-3 mb-4">
-                    <div class="level-icon bg-danger text-white rounded-circle d-flex align-items-center justify-content-center">
-                        <i class="fas fa-rocket fa-lg"></i>
-                    </div>
-                    <h3 class="fw-bold mb-0 text-danger">Level 3: <span class="text-dark">Advanced</span></h3>
-                    <span class="badge bg-danger ms-auto">Master Level!</span>
-                </div>
-                <div class="row g-4">
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-danger">
-                            <a href="/WebsiteDevelopment" class="text-decoration-none">
-                                <div class="step-number bg-danger text-white rounded-circle d-flex align-items-center justify-content-center mb-2">11</div>
-                                <h5 class="fw-bold text-dark">Website Development</h5>
-                                <p class="text-muted small">Planning, structure, responsive design, and Git workflow.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">4 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
+                <div class="col-lg-4">
+                    <section class="home-topic-group">
+                        <div class="home-topic-heading">
+                            <span class="home-level-number home-level-growing">03</span>
+                            <div><span class="home-topic-level">KEEP GROWING</span><h3>Explore more skills</h3></div>
                         </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="650">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-secondary">
-                            <a href="/Seo" class="text-decoration-none">
-                                <div class="step-number bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">12</div>
-                                <h5 class="fw-bold text-dark">SEO Guide</h5>
-                                <p class="text-muted small">Master SEO, meta tags, sitemaps, page speed, and Google Console.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">6 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
+                        <p class="home-topic-intro">Go deeper into security, delivery, cloud, and real projects.</p>
+                        <div class="home-topic-links">
+                            <a class="home-topic-link" href="/WebsiteDevelopment"><span>Website Development</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/Security"><span>Security</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/Seo"><span>SEO Guide</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/ProjectWorkflow"><span>Project Workflow</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/ExtraTopics"><span>Extra Topics</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/Deployment"><span>Deployment</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/AWS"><span>AWS Cloud</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/DevOps"><span>DevOps Learning Hub</span><i class="fas fa-arrow-right"></i></a>
+                            <a class="home-topic-link" href="/WindowsForms/FullProject"><span>Full WinForms Project</span><i class="fas fa-arrow-right"></i></a>
                         </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="700">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-success">
-                            <a href="/Security" class="text-decoration-none">
-                                <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-2">13</div>
-                                <h5 class="fw-bold text-dark">Security</h5>
-                                <p class="text-muted small">HTTPS, authentication, SQL injection prevention, security headers.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">6 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="750">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-primary">
-                            <a href="/ProjectWorkflow" class="text-decoration-none">
-                                <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">14</div>
-                                <h5 class="fw-bold text-dark">Project Workflow</h5>
-                                <p class="text-muted small">Requirements, Git branching, coding standards, and delivery.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">5 Lessons</span>
-                                    <span class="badge bg-warning text-dark">Intermediate</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="800">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-warning">
-                            <a href="/ExtraTopics" class="text-decoration-none">
-                                <div class="step-number bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center mb-2">15</div>
-                                <h5 class="fw-bold text-dark">Extra Topics</h5>
-                                <p class="text-muted small">Git, unit testing, design patterns, async/await, REST APIs.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">6 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="850">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4 border-info">
-                            <a href="/Deployment" class="text-decoration-none">
-                                <div class="step-number bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-2">16</div>
-                                <h5 class="fw-bold text-dark">Deployment</h5>
-                                <p class="text-muted small">Deploy for free using Azure, GitHub Actions, Netlify, and Vercel.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">5 Lessons</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="900">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4" style="border-color: #FF9900 !important;">
-                            <a href="/AWS" class="text-decoration-none">
-                                <div class="step-number rounded-circle d-flex align-items-center justify-content-center mb-2" style="background-color: #FF9900; color: #232F3E;">17</div>
-                                <h5 class="fw-bold text-dark">AWS Cloud</h5>
-                                <p class="text-muted small">Master Amazon Web Services. EC2, S3, Lambda, networking, databases, security, and deployment.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">8 Modules</span>
-                                    <span class="badge" style="background-color: #FF9900; color: #232F3E;">Free Tier</span>
-                                    <span class="badge bg-success">Beginner to Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ===== Full WinForms Project ===== -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="950">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4" style="border-color: #6f42c1 !important;">
-                            <a href="/WindowsForms/FullProject" class="text-decoration-none">
-                                <div class="step-number rounded-circle d-flex align-items-center justify-content-center mb-2" style="background-color: #6f42c1; color: #fff;">18</div>
-                                <h5 class="fw-bold text-dark">Full WinForms Project</h5>
-                                <p class="text-muted small">Build a complete project using all 29 WinForms controls. Step-by-step guide from opening Visual Studio to the final product.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">1 Project</span>
-                                    <span class="badge" style="background-color: #6f42c1; color: #fff;">All Controls</span>
-                                    <span class="badge bg-danger">Advanced</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- ===== NEW: DevOps Learning Hub ===== -->
-                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="1000">
-                        <div class="path-card h-100 p-4 rounded-3 bg-white shadow-sm border-start border-4" style="border-color: #6366F1 !important;">
-                            <a href="/DevOps" class="text-decoration-none">
-                                <div class="step-number rounded-circle d-flex align-items-center justify-content-center mb-2" style="background-color: #6366F1; color: #fff;">19</div>
-                                <h5 class="fw-bold text-dark">DevOps Learning Hub</h5>
-                                <p class="text-muted small">Master Docker, CI/CD, Kubernetes, Terraform, and monitoring with real client scenarios in simple English.</p>
-                                <div class="d-flex gap-2">
-                                    <span class="badge bg-primary">7 Lessons</span>
-                                    <span class="badge" style="background-color: #6366F1; color: #fff;">New!</span>
-                                    <span class="badge bg-success">Project</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Progress Indicator -->
-        <div class="progress-indicator mt-5 text-center" data-aos="fade-up">
-            <div class="p-4 bg-primary bg-opacity-10 rounded-4">
-                <h5 class="fw-bold mb-2"><i class="fas fa-trophy text-warning me-2"></i>Track Your Progress</h5>
-                <p class="text-muted small mb-0">Complete each topic and mark it as done. Watch your progress grow!</p>
-                <div class="mt-3">
-                    <div class="progress mx-auto" style="height: 10px; max-width: 500px;">
-                        <div class="progress-bar bg-success" style="width: 0%;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    <span class="text-muted small" id="progressText">0% Complete</span>
+    <section class="home-practice-section" aria-labelledby="practice-heading">
+        <div class="container">
+            <div class="home-section-heading">
+                <div>
+                    <span class="home-section-kicker">Learn by doing</span>
+                    <h2 id="practice-heading">Practice makes it stick</h2>
+                    <p>Use a quick activity to review what you’ve learned.</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a class="home-practice-card" href="/Challenges"><span class="home-practice-icon"><i class="fas fa-puzzle-piece"></i></span><span><strong>Code Challenges</strong><small>Try small problems and practice your skills.</small></span><i class="fas fa-arrow-right home-practice-arrow"></i></a>
+                </div>
+                <div class="col-md-4">
+                    <a class="home-practice-card" href="/QuizArena"><span class="home-practice-icon"><i class="fas fa-bolt"></i></span><span><strong>Quiz Arena</strong><small>Check what you remember with quick quizzes.</small></span><i class="fas fa-arrow-right home-practice-arrow"></i></a>
+                </div>
+                <div class="col-md-4">
+                    <a class="home-practice-card" href="/CheatSheet"><span class="home-practice-icon"><i class="fas fa-file-code"></i></span><span><strong>C# Cheat Sheet</strong><small>Find a short example when you need a reminder.</small></span><i class="fas fa-arrow-right home-practice-arrow"></i></a>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- ===== FINAL CTA ===== -->
-<section class="final-cta py-5" data-aos="fade-up">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <div class="p-5 bg-gradient-primary rounded-4" style="background: linear-gradient(135deg, #512BD4, #0D6EFD);">
-                    <h3 class="text-white fw-bold mb-3">Ready to Become a C# Master?</h3>
-                    <p class="text-white-50 mb-4">Start your journey today with our complete free guide. No registration required.</p>
-                    <div class="d-flex justify-content-center gap-3 flex-wrap">
-                        <a href="/CSharpFundamentals/01-Introduction" class="btn btn-warning btn-lg pulse-btn">
-                            <i class="fas fa-arrow-right me-2"></i>Start First Lesson
-                        </a>
-                        <a href="/DevOps" class="btn btn-light btn-lg">
-                            <i class="fas fa-infinity me-2"></i>Learn DevOps
-                        </a>
-                    </div>
+    <section class="home-progress-section" aria-labelledby="progress-heading">
+        <div class="container">
+            <div id="progressDashboard" class="progress-indicator cmh-dashboard home-progress-card" data-aos="fade-up">
+                <div class="home-progress-placeholder">
+                    <span class="home-card-icon home-icon-purple"><i class="fas fa-chart-line"></i></span>
+                    <div><h2 id="progress-heading">Your learning progress</h2><p>Your progress appears here as you explore lessons.</p></div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<style>
-    .learning-path-timeline {
-        position: relative;
-        padding-left: 20px;
-    }
-
-    .level-section {
-        position: relative;
-        padding-left: 20px;
-    }
-
-        .level-section::before {
-            content: '';
-            position: absolute;
-            left: 3px;
-            top: 50px;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(to bottom, #198754, #ffc107, #dc3545);
-            border-radius: 2px;
-            opacity: 0.3;
-        }
-
-    .level-icon {
-        width: 50px;
-        height: 50px;
-        flex-shrink: 0;
-    }
-
-    .path-card {
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-
-        .path-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.12) !important;
-        }
-
-        .path-card .step-number {
-            width: 35px;
-            height: 35px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .path-card a {
-            display: block;
-            color: inherit;
-        }
-
-            .path-card a:hover {
-                text-decoration: none;
-            }
-
-    .progress-indicator .progress {
-        background-color: #e9ecef;
-    }
-
-    .progress-indicator .progress-bar {
-        transition: width 0.5s ease;
-    }
-
-    .hero-section {
-        background: linear-gradient(135deg, rgba(81, 43, 212, 0.05), rgba(13, 110, 253, 0.05));
-        border-bottom: 1px solid rgba(81, 43, 212, 0.1);
-    }
-
-    .pulse-btn {
-        animation: pulse 2s infinite;
-    }
-
-    @@keyframes pulse {
-        0% {
-            box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
-        }
-
-        70% {
-            box-shadow: 0 0 0 15px rgba(255, 193, 7, 0);
-        }
-
-        100% {
-            box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
-        }
-    }
-
-    .stat-box {
-        transition: all 0.3s ease;
-        border: 1px solid rgba(0,0,0,0.05);
-    }
-
-        .stat-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
-        }
-
-    @@media (max-width: 768px) {
-        .hero-section h1 {
-            font-size: 2.2rem;
-        }
-
-        .level-header h3 {
-            font-size: 1.2rem;
-        }
-
-        .level-icon {
-            width: 40px;
-            height: 40px;
-        }
-
-        .path-card {
-            padding: 1.25rem !important;
-        }
-
-            .path-card h5 {
-                font-size: 1rem;
-            }
-    }
-
-    @@media (max-width: 576px) {
-        .hero-section h1 {
-            font-size: 1.8rem;
-        }
-
-        .level-section::before {
-            display: none;
-        }
-
-        .path-card .step-number {
-            width: 30px;
-            height: 30px;
-            font-size: 0.8rem;
-        }
-    }
-</style>
+    <section class="home-final-cta">
+        <div class="container">
+            <div class="home-cta-panel">
+                <div>
+                    <span class="home-section-kicker">Your next step</span>
+                    <h2>Every developer starts with one line.</h2>
+                    <p>Begin with a small lesson today. No signup and no coding experience required.</p>
+                </div>
+                <a class="home-btn home-btn-light" href="/DotNetCourse">Start learning C# <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <a class="home-company-link" href="https://crossplatformdev.com" target="_blank" rel="noopener noreferrer">
+                <img src="~/img/logo-icon.png" alt="" width="22" height="22" />
+                <span>Built by CrossPlatformDev</span>
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </section>
+</div>
 
 @section Scripts {
     <script>
-        // Initialize AOS animations
-        AOS.init({
-            once: true,
-            offset: 50,
-            duration: 600
-        });
-
-        // Animate numbers
-        document.addEventListener('DOMContentLoaded', function() {
-            const numbers = document.querySelectorAll('.stat-number[data-count]');
-            numbers.forEach(num => {
-                const target = parseInt(num.dataset.count);
-                let current = 0;
-                const increment = target / 50;
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        num.textContent = target + (target > 10 ? '+' : '');
-                        clearInterval(timer);
-                    } else {
-                        num.textContent = Math.floor(current);
-                    }
-                }, 30);
-            });
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof AOS !== 'undefined') {
+                AOS.refresh();
+            }
         });
     </script>
 }

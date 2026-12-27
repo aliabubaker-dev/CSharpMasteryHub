@@ -111,6 +111,35 @@ public class SeoService
             Description = "Learn to deploy your ASP.NET Core applications for free.",
             Keywords = "free deployment, Azure deployment"
         };
+
+        // Interactive tools
+        _pageSeo["/CheatSheet"] = new SeoMetadata
+        {
+            Title = "C# Cheat Sheet - 24 Copy-Paste Code Recipes",
+            Description = "Searchable C# quick reference covering LINQ, async/await, pattern matching, Razor Pages, and EF Core with one-click copy.",
+            Keywords = "C# cheat sheet, C# snippets, LINQ examples, C# quick reference"
+        };
+
+        _pageSeo["/QuizArena"] = new SeoMetadata
+        {
+            Title = "Quiz Arena - Timed C# Quiz Blitz",
+            Description = "Test your C# skills in a 90-second timed quiz with instant explanations, streaks, and a personal best score.",
+            Keywords = "C# quiz, timed C# trivia, C# practice test, .NET quiz game"
+        };
+
+        _pageSeo["/DotNetCourse"] = new SeoMetadata
+        {
+            Title = "Complete .NET Course - Learn .NET from Start to Finish",
+            Description = "A complete beginner-to-job .NET course in plain English: 14 modules covering C#, async, EF Core, ASP.NET Core, security, testing, Docker, and deployment with runnable code examples and a knowledge check.",
+            Keywords = "learn .NET, complete .NET course, .NET tutorial for beginners, ASP.NET Core course, EF Core tutorial, C# course"
+        };
+
+        _pageSeo["/SqlServerMastery"] = new SeoMetadata
+        {
+            Title = "SQL Server Mastery - Practice-Gated Course from Start to Master",
+            Description = "Learn SQL Server management and T-SQL from zero to master in plain English: 12 hands-on modules with real practice labs that must be passed and confirmed before you can advance.",
+            Keywords = "SQL Server course, learn SQL Server, T-SQL practice, SSMS tutorial, SQL Server administration, database mastery"
+        };
     }
 
     public SeoMetadata GetSeoForPage(string path)

@@ -109,16 +109,7 @@
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const progress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-            const totalLessons = document.querySelectorAll('.lesson-card').length;
-            const completedLessons = Object.values(progress).filter(v => v === true).length;
-            const percentage = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
-
-            const progressBar = document.getElementById('mauiProgress');
-            if (progressBar) {
-                progressBar.style.width = percentage + '%';
-                progressBar.textContent = percentage + '%';
-            }
+            if (window.CMHProgress) window.CMHProgress.refresh();
         });
     </script>
 }

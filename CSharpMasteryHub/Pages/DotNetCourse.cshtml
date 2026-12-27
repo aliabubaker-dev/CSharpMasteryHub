@@ -1,0 +1,282 @@
+@page
+@model CSharpMasteryHub.Pages.DotNetCourseModel
+@{
+    ViewData["Title"] = "Learn C# and .NET from the Beginning";
+}
+
+<div class="container py-4 dnc-page">
+    <section class="dnc-hero" data-aos="fade-up">
+        <span class="dnc-hero-badge"><i class="fas fa-graduation-cap"></i> No experience needed</span>
+        <h1>Your first steps into coding</h1>
+        <p class="dnc-hero-lead">Learn C# and .NET one small step at a time. Start with the basics, write real code in Visual Studio, and build toward websites and apps. Every new word is explained in simple English.</p>
+        <div class="dnc-hero-meta">
+            <span class="dnc-hero-chip"><i class="fas fa-list-ol"></i>@Model.Modules.Count short lessons</span>
+            <span class="dnc-hero-chip"><i class="fas fa-code"></i>Real C# examples</span>
+            <span class="dnc-hero-chip"><i class="fas fa-palette"></i>Visual Studio colors</span>
+            <span class="dnc-hero-chip"><i class="fas fa-heart"></i>Beginner friendly</span>
+        </div>
+        <div class="progress mt-4 dnc-hero-progress">
+            <div class="progress-bar bg-success" id="dncHeroBar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <small id="dncHeroProgressText" class="d-block mt-2 dnc-hero-progress-label">0 of @Model.Modules.Count lessons done (0%)</small>
+        <div class="dnc-hero-actions">
+            <a href="#m1" class="dnc-btn-primary"><i class="fas fa-play"></i> Start with lesson 1</a>
+            <a href="#dncQuiz" class="dnc-btn-ghost"><i class="fas fa-circle-question"></i> Try a quick quiz</a>
+        </div>
+    </section>
+
+    <section class="dnc-intro-card mt-4" data-aos="fade-up">
+        <h2 class="dnc-overview-title">A gentle path from your first line to real apps</h2>
+        <p class="dnc-overview-copy">You do not need to know anything about computers or programming to begin. Start at lesson 1 and follow the lessons in order. You can try every example in Visual Studio, where the colors help you see the different parts of your code.</p>
+        <div class="dnc-flow">
+            <div class="dnc-flow-step"><i class="fas fa-seedling"></i><strong>1. Start at zero</strong><small>Learn the basic words and set up Visual Studio.</small></div>
+            <div class="dnc-flow-step"><i class="fas fa-terminal"></i><strong>2. Write small programs</strong><small>Print messages, save values, and make choices.</small></div>
+            <div class="dnc-flow-step"><i class="fas fa-puzzle-piece"></i><strong>3. Put ideas together</strong><small>Use loops, methods, lists, and classes.</small></div>
+            <div class="dnc-flow-step"><i class="fas fa-globe"></i><strong>4. Build real apps</strong><small>Make a web page, then learn where to go next.</small></div>
+        </div>
+        <div class="dnc-callout note mt-3">
+            <strong><i class="fas fa-lightbulb"></i>How to use the course</strong>
+            Read one lesson, type the example in Visual Studio, and press the green **Start** button. Then try the small exercise at the end. It is okay to go slowly, repeat a lesson, and make mistakes.
+        </div>
+    </section>
+
+    <div class="dnc-layout">
+        <aside class="dnc-sidebar" aria-label="Course lessons">
+            <div class="dnc-sidebar-head">
+                <h6><i class="fas fa-list-check me-2"></i>Your lessons</h6>
+                <span class="dnc-sidebar-pct">0%</span>
+            </div>
+            <div class="progress"><div class="progress-bar bg-success dnc-sidebar-bar" role="progressbar" style="width:0%"></div></div>
+            <ul class="dnc-toc">
+                @foreach (var module in Model.Modules)
+                {
+                    <li data-toc="@module.Id">
+                        <a href="#@module.Id">
+                            <span class="dnc-toc-num">@module.Number</span>
+                            <span class="dnc-toc-text">@module.Title</span>
+                            <span class="dnc-toc-time">@module.Minutes min</span>
+                        </a>
+                    </li>
+                }
+                <li><a href="#dncQuiz"><span class="dnc-toc-num"><i class="fas fa-question"></i></span><span class="dnc-toc-text">Quick quiz</span></a></li>
+                <li><a href="#dncGlossary"><span class="dnc-toc-num"><i class="fas fa-book"></i></span><span class="dnc-toc-text">Word guide</span></a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="dnc-mobile-bar">
+                <label for="dncMobileJump" class="form-label small fw-bold mb-1">Jump to a lesson</label>
+                <select id="dncMobileJump" class="form-select">
+                    @foreach (var module in Model.Modules)
+                    {
+                        <option value="@module.Id">@module.Number. @module.Title</option>
+                    }
+                    <option value="dncQuiz">Quick quiz</option>
+                    <option value="dncGlossary">Word guide</option>
+                </select>
+            </div>
+
+            @for (var index = 0; index < Model.Modules.Count; index++)
+            {
+                var module = Model.Modules[index];
+                <article class="dnc-module" id="@module.Id" data-module-id="@module.Id" data-lesson-number="@module.Number">
+                    <div class="dnc-lock-message" hidden aria-live="polite">
+                        <i class="fas fa-lock"></i>
+                        <div><strong>This lesson is locked for now.</strong><span>Finish the lesson before this one and pass its short test to unlock it.</span></div>
+                    </div>
+                    <div class="dnc-module-head">
+                        <div class="dnc-module-num">@module.Number</div>
+                        <div>
+                            <span class="dnc-module-stage">@module.Stage</span>
+                            <h2>@module.Title</h2>
+                            <p>@module.Summary</p>
+                            <div class="dnc-module-tags">
+                                <span class="dnc-tag">@module.Level</span>
+                                <span class="dnc-tag dnc-tag-muted"><i class="fas fa-clock me-1"></i>@module.Minutes min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dnc-lesson-content">
+                    @foreach (var lesson in module.Sections)
+                    {
+                        @if (lesson.Kind == "text")
+                        {
+                            <section class="dnc-lesson-section">
+                                <h3>@lesson.Heading</h3>
+                                @foreach (var paragraph in lesson.Paragraphs)
+                                {
+                                    <p>@Html.Raw(Model.Inline(paragraph))</p>
+                                }
+                            </section>
+                        }
+                        else if (lesson.Kind == "steps")
+                        {
+                            <section class="dnc-lesson-section">
+                                <h3>@lesson.Heading</h3>
+                                <ol class="dnc-step-list">
+                                    @foreach (var item in lesson.Items)
+                                    {
+                                        <li>@Html.Raw(Model.Inline(item))</li>
+                                    }
+                                </ol>
+                            </section>
+                        }
+                        else if (lesson.Kind == "code" && lesson.Sample is not null)
+                        {
+                            <section class="dnc-lesson-section">
+                                <h3>@lesson.Heading</h3>
+                                <div class="dnc-code-wrap">
+                                    <div class="dnc-code-bar"><span><i class="fas fa-file-code me-2"></i>@lesson.Sample.FileName</span><button type="button" class="dnc-copy-btn"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                    @Html.Raw(Model.Highlight(lesson.Sample.Code, lesson.Sample.Language))
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(lesson.Sample.Caption))
+                                {
+                                    <p class="dnc-code-caption"><i class="fas fa-circle-info"></i>@Html.Raw(Model.Inline(lesson.Sample.Caption))</p>
+                                }
+                            </section>
+                        }
+                        else if (lesson.Kind == "table")
+                        {
+                            <section class="dnc-lesson-section">
+                                <h3>@lesson.Heading</h3>
+                                <div class="dnc-table-wrap">
+                                    <table class="dnc-table">
+                                        <thead><tr>@foreach (var header in lesson.Headers) { <th>@Html.Raw(Model.Inline(header))</th> }</tr></thead>
+                                        <tbody>
+                                            @foreach (var row in lesson.Rows)
+                                            {
+                                                <tr>@foreach (var cell in row) { <td>@Html.Raw(Model.Inline(cell))</td> }</tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        }
+                        else if (lesson.Kind == "callout")
+                        {
+                            <div class="dnc-callout @lesson.Tone">
+                                <strong><i class="fas fa-lightbulb"></i>@lesson.Title</strong>
+                                @foreach (var paragraph in lesson.Paragraphs)
+                                {
+                                    <p>@Html.Raw(Model.Inline(paragraph))</p>
+                                }
+                            </div>
+                        }
+                        else if (lesson.Kind == "try")
+                        {
+                            <section class="dnc-try-card">
+                                <span class="dnc-try-label"><i class="fas fa-wand-magic-sparkles"></i>@lesson.Heading</span>
+                                <h3>@lesson.Title</h3>
+                                <ol>
+                                    @foreach (var item in lesson.Items)
+                                    {
+                                        <li>@Html.Raw(Model.Inline(item))</li>
+                                    }
+                                </ol>
+                            </section>
+                        }
+                    }
+
+                    <section class="dnc-lesson-test" data-lesson-test data-pass-needed="2" hidden>
+                        <div class="dnc-lesson-test-head">
+                            <span class="dnc-try-label"><i class="fas fa-circle-check"></i>Lesson check</span>
+                            <h3>Show what you learned</h3>
+                            <p>Answer all three questions. Get at least 2 right to pass. You can try again if you need to.</p>
+                        </div>
+                        @for (var questionIndex = 0; questionIndex < module.Test.Count; questionIndex++)
+                        {
+                            var question = module.Test[questionIndex];
+                            <div class="dnc-lesson-question" data-correct="@question.CorrectIndex">
+                                <div class="dnc-lesson-question-title"><span>@(questionIndex + 1)</span>@question.Question</div>
+                                <div class="dnc-lesson-options">
+                                    @for (var optionIndex = 0; optionIndex < question.Options.Length; optionIndex++)
+                                    {
+                                        <button type="button" class="dnc-lesson-option" data-option-index="@optionIndex">@question.Options[optionIndex]</button>
+                                    }
+                                </div>
+                                <div class="dnc-lesson-explain"><i class="fas fa-lightbulb me-2"></i>@question.Explanation</div>
+                            </div>
+                        }
+                        <div class="dnc-lesson-test-result" data-test-result aria-live="polite"></div>
+                        <button type="button" class="dnc-done-btn dnc-test-retry" data-test-retry hidden><i class="fas fa-rotate-right me-2"></i>Try the test again</button>
+                    </section>
+                    </div>
+
+                    <div class="dnc-module-foot">
+                        <button type="button" class="dnc-done-btn" data-complete-lesson="@module.Id" aria-pressed="false"><i class="fas fa-circle-check me-2"></i>I finished this lesson</button>
+                        @if (index + 1 < Model.Modules.Count)
+                        {
+                            var nextModule = Model.Modules[index + 1];
+                            <span class="dnc-module-next">Next: <a href="#@nextModule.Id">@nextModule.Title <i class="fas fa-arrow-right ms-1"></i></a></span>
+                        }
+                        else
+                        {
+                            <span class="dnc-module-next"><a href="#dncQuiz">Take the quick quiz <i class="fas fa-arrow-right ms-1"></i></a></span>
+                        }
+                    </div>
+                </article>
+            }
+
+            <section class="dnc-quiz-card" id="dncQuiz">
+                <div class="dnc-quiz-head">
+                    <div>
+                        <h2><i class="fas fa-circle-question me-2"></i>Quick knowledge check</h2>
+                        <p class="text-muted small mb-0">No pressure. Pick an answer to see a short explanation.</p>
+                    </div>
+                    <button type="button" class="dnc-done-btn" id="dncQuizRetryTop"><i class="fas fa-rotate-right me-2"></i>Start again</button>
+                </div>
+                <div id="dncQuizQuestions">
+                    @for (int i = 0; i < Model.QuizQuestions.Count; i++)
+                    {
+                        var question = Model.QuizQuestions[i];
+                        <div class="dnc-quiz-q" data-correct="@question.CorrectIndex">
+                            <div class="dnc-quiz-q-title"><span>@(i + 1)</span>@question.Question</div>
+                            <div class="dnc-options">
+                                @foreach (var option in question.Options)
+                                {
+                                    <button type="button" class="dnc-option">@option</button>
+                                }
+                            </div>
+                            <div class="dnc-explain"><i class="fas fa-lightbulb me-2"></i>@question.Explanation</div>
+                        </div>
+                    }
+                </div>
+                <div class="dnc-quiz-result" id="dncQuizResult" style="display: none;"></div>
+            </section>
+
+            <section class="dnc-glossary-card" id="dncGlossary">
+                <div class="dnc-quiz-head">
+                    <div>
+                        <h2><i class="fas fa-book-open me-2"></i>New words, simply explained</h2>
+                        <p class="text-muted small mb-0">Use this whenever you meet a word you do not know.</p>
+                    </div>
+                </div>
+                <input type="search" id="dncGlossaryFilter" class="dnc-filter" placeholder="Search a word..." aria-label="Search the word guide" />
+                <div class="dnc-glossary-grid">
+                    @foreach (var term in Model.Glossary)
+                    {
+                        <div class="dnc-gloss-item"><strong>@term.Term</strong><p>@term.Meaning</p></div>
+                    }
+                </div>
+            </section>
+
+            <section class="dnc-finish" id="dncFinish">
+                <h2><i class="fas fa-flag-checkered me-2"></i>You have started learning to code!</h2>
+                <p>Keep practicing with small projects. You do not need to rush or learn every topic at once.</p>
+                <div class="dnc-roadmap">
+                    <div class="dnc-roadmap-step"><span>1</span><strong>Practice C# basics</strong><p>Make a calculator, a quiz, or a simple to-do list.</p></div>
+                    <div class="dnc-roadmap-step"><span>2</span><strong>Build a small website</strong><p>Start with one page and add one feature at a time.</p></div>
+                    <div class="dnc-roadmap-step"><span>3</span><strong>Save information</strong><p>Learn about files and databases when you are ready.</p></div>
+                    <div class="dnc-roadmap-step"><span>4</span><strong>Keep exploring</strong><p>Try testing, login, and publishing after the basics feel comfortable.</p></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div class="dnc-reading-bar" id="dncReadingBar"></div>
+
+@section Scripts {
+    <script src="~/js/dotnet-course.js" asp-append-version="true"></script>
+}

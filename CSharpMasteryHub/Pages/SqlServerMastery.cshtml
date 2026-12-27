@@ -1,0 +1,574 @@
+@page
+@model CSharpMasteryHub.Pages.SqlServerMasteryModel
+@{
+    ViewData["Title"] = "SQL Server Mastery - Practice-Gated Course from Start to Master";
+}
+
+<div class="container py-4 sqlc-page">
+
+    <!-- ===== HERO ===== -->
+    <section class="sqlc-hero" data-aos="fade-up">
+        <span class="sqlc-badge"><i class="fas fa-database"></i> Start to Master · Practice-Gated</span>
+        <h1>SQL Server Mastery, Step by Step</h1>
+        <p class="sqlc-hero-lead">
+            Learn SQL Server Management from zero to confident administrator and query writer in plain English.
+            Every module ends with real practice. You must pass the practice and confirm it before the next module unlocks.
+        </p>
+        <div class="sqlc-chips">
+            <span class="sqlc-chip"><i class="fas fa-layer-group"></i>@Model.Modules.Count Modules</span>
+            <span class="sqlc-chip"><i class="fas fa-clock"></i>~4 Hours</span>
+            <span class="sqlc-chip"><i class="fas fa-terminal"></i>24 Practice Checks</span>
+            <span class="sqlc-chip"><i class="fas fa-shield-check"></i>Write Real T-SQL</span>
+            <span class="sqlc-chip"><i class="fas fa-lock-open"></i>Confirm to Unlock</span>
+        </div>
+        <div class="sqlc-rule-banner">
+            <strong><i class="fas fa-circle-exclamation me-2"></i>How the gate works:</strong>
+            Read the lesson, write and check your SQL in the Practice Lab, then tick the confirmation box.
+            Only then does the next module unlock. Locked modules stay hidden until you earn them.
+        </div>
+        <div class="sqlc-hero-progress">
+            <div class="progress sqlc-hero-track">
+                <div class="progress-bar sqlc-hero-bar" id="sqlcHeroBar" role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="sqlc-hero-count" id="sqlcHeroCount">0 of @Model.Modules.Count modules confirmed (0%)</div>
+        </div>
+    </section>
+
+    <!-- ===== SAMPLE DATABASE SCHEMA ===== -->
+    <section class="sqlc-schema mt-4" data-aos="fade-up">
+        <h2><i class="fas fa-table me-2" style="color: var(--cmh-primary);"></i>Your Practice Database (used in every module)</h2>
+        <p class="text-muted small mb-0">
+            All examples and practice tasks use this small shop database. Create these tables in SQL Server Management Studio (SSMS) as you follow along —
+            hands-on typing is how you truly learn.
+        </p>
+        <div class="sqlc-schema-grid">
+            <div class="sqlc-table-card">
+                <strong>Users</strong>
+                <code>UserId INT PK · Name NVARCHAR(50)<br />City NVARCHAR(50) · Age INT<br />Email NVARCHAR(100) UNIQUE</code>
+            </div>
+            <div class="sqlc-table-card">
+                <strong>Orders</strong>
+                <code>OrderId INT PK · UserId INT FK<br />OrderDate DATE · Total DECIMAL(10,2)<br />Status NVARCHAR(20)</code>
+            </div>
+            <div class="sqlc-table-card">
+                <strong>Products</strong>
+                <code>ProductId INT PK · Name NVARCHAR(50)<br />Price DECIMAL(10,2)<br />Category NVARCHAR(30)</code>
+            </div>
+            <div class="sqlc-table-card">
+                <strong>OrderItems</strong>
+                <code>OrderItemId INT PK · OrderId INT FK<br />ProductId INT FK · Quantity INT</code>
+            </div>
+        </div>
+        <div class="sqlc-callout tip mt-3">
+            <strong><i class="fas fa-lightbulb"></i>Try it for real</strong>
+            Install <strong>SQL Server Developer Edition</strong> (free) and <strong>SSMS</strong> (free), connect to <code>localhost</code> with Windows Authentication,
+            then run the CREATE DATABASE and CREATE TABLE scripts from Modules 1 and 2. Everything in this course is standard T-SQL that works on SQL Server 2016 through 2026.
+        </div>
+    </section>
+
+    <div class="sqlc-layout">
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sqlc-sidebar">
+            <div class="sqlc-sidebar-head">
+                <h6><i class="fas fa-list-check me-2"></i>Course Path</h6>
+                <span class="sqlc-sidebar-pct">0%</span>
+            </div>
+            <div class="progress" style="height: 7px;"><div class="progress-bar bg-success sqlc-sidebar-bar" role="progressbar" style="width:0%"></div></div>
+            <ul class="sqlc-toc">
+                @for (int i = 0; i < Model.Modules.Count; i++)
+                {
+                    var m = Model.Modules[i];
+                    <li data-toc="@m.Id">
+                        <a href="#@m.Id">
+                            <span class="sqlc-toc-num">@m.Number</span>
+                            <span class="sqlc-toc-text">@m.Title</span>
+                            <span class="sqlc-toc-icon"></span>
+                        </a>
+                    </li>
+                }
+                <li><a href="#sqlcReference"><span class="sqlc-toc-num"><i class="fas fa-book"></i></span><span class="sqlc-toc-text">Quick Reference</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- ===== MODULES ===== -->
+        <main>
+            <div class="sqlc-mobile-bar">
+                <label for="sqlcMobileJump" class="form-label small fw-bold mb-1" style="color: var(--cmh-text-muted);">Jump to an unlocked module</label>
+                <select id="sqlcMobileJump" class="form-select"></select>
+            </div>
+
+            @for (int mi = 0; mi < Model.Modules.Count; mi++)
+            {
+                var module = Model.Modules[mi];
+                <article class="sqlc-module" id="@module.Id" data-module-id="@module.Id" data-title="@module.Title">
+                    <div class="sqlc-module-head">
+                        <div class="sqlc-module-num">@module.Number</div>
+                        <div>
+                            <h2>@module.Title</h2>
+                            <p>@module.Summary</p>
+                            <div class="sqlc-tags">
+                                <span class="sqlc-tag">@module.Level</span>
+                                <span class="sqlc-tag sqlc-tag-muted"><i class="fas fa-clock me-1"></i>@module.Minutes min</span>
+                                <span class="sqlc-tag sqlc-tag-muted"><i class="fas fa-flask me-1"></i>@module.Tasks.Count practice checks</span>
+                            </div>
+                        </div>
+                        <span class="sqlc-state-pill">Practice to unlock</span>
+                    </div>
+
+                    <div class="sqlc-body">
+                        @if (mi == 0)
+                        {
+                            <h3>What is a database, really?</h3>
+                            <p>
+                                A database is an organized place to store information so you can find, change, and protect it easily.
+                                A spreadsheet is a tiny database; SQL Server is a professional one that handles millions of rows, many users at once,
+                                security, backups, and crash recovery.
+                            </p>
+                            <p>
+                                <strong>SQL Server</strong> is the database management system (DBMS). <strong>T-SQL</strong> (Transact-SQL) is the language you use to talk to it.
+                                People often say "SQL" when they mean T-SQL. On this page you will learn both how to <em>write queries</em> and how to <em>manage the server</em>.
+                            </p>
+
+                            <h3>The words you will see in SSMS</h3>
+                            <div class="sqlc-table-wrap">
+                                <table class="sqlc-table">
+                                    <thead><tr><th>Word</th><th>Simple meaning</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Instance</strong></td><td>One installed copy of SQL Server running on a machine, e.g. <code>localhost</code> or <code>.\SQLEXPRESS</code>. One instance can hold many databases.</td></tr>
+                                        <tr><td><strong>Database</strong></td><td>A container of tables, views, stored procedures, users, and keys, e.g. <code>TrainingDB</code>.</td></tr>
+                                        <tr><td><strong>Schema</strong></td><td>A folder inside a database that groups objects. Default is <code>dbo</code> (say <code>dbo.Users</code>).</td></tr>
+                                        <tr><td><strong>Table</strong></td><td>Rows (records) and columns (fields), like a spreadsheet sheet.</td></tr>
+                                        <tr><td><strong>SSMS</strong></td><td>SQL Server Management Studio — the free visual tool where you write queries and manage servers.</td></tr>
+                                        <tr><td><strong>GO</strong></td><td>Not T-SQL! It is an SSMS command that sends the previous batch of statements to the server.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h3>Connect and create your first database</h3>
+                            <p>Open SSMS, connect with <strong>Windows Authentication</strong>, then open a New Query window and run:</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Connect &amp; check version</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s1-connect"]</code></pre>
+                            </div>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Create your training database</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s1-createdb"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout note">
+                                <strong><i class="fas fa-lightbulb"></i>Always know your current database</strong>
+                                <code>USE TrainingDB;</code> sets which database your queries run against. If you forget it, your query might run in <code>master</code> and fail with "object not found". Check the dropdown at the top of SSMS before pressing F5.
+                            </div>
+                        }
+                        else if (mi == 1)
+                        {
+                            <h3>Choose the right data type</h3>
+                            <p>Picking the right type keeps data clean and saves space. Never store everything as text — numbers and dates need their own types so you can sort, calculate, and validate them.</p>
+                            <div class="sqlc-table-wrap">
+                                <table class="sqlc-table">
+                                    <thead><tr><th>Type</th><th>Use for</th><th>Example</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>INT</code></td><td>Whole numbers, IDs</td><td><code>42</code></td></tr>
+                                        <tr><td><code>DECIMAL(10,2)</code></td><td>Money and exact decimals (10 digits total, 2 after the dot)</td><td><code>49.99</code></td></tr>
+                                        <tr><td><code>NVARCHAR(50)</code></td><td>Unicode text up to 50 characters (supports Arabic, emoji, any language)</td><td><code>N'Cairo'</code></td></tr>
+                                        <tr><td><code>CHAR(2)</code></td><td>Fixed-length codes like country abbreviations</td><td><code>'EG'</code></td></tr>
+                                        <tr><td><code>DATE</code> / <code>DATETIME2</code></td><td>Date only / date and time with high precision</td><td><code>'2026-01-15'</code></td></tr>
+                                        <tr><td><code>BIT</code></td><td>True / false (1 or 0)</td><td><code>1</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h3>Constraints = rules the database enforces</h3>
+                            <ul>
+                                <li><strong>PRIMARY KEY</strong> — unique, not null, identifies each row. SQL Server creates a clustered index on it by default.</li>
+                                <li><strong>IDENTITY(1,1)</strong> — auto-increments the number (1, 2, 3...) so you do not generate IDs yourself.</li>
+                                <li><strong>NOT NULL</strong> — the column must always have a value.</li>
+                                <li><strong>UNIQUE</strong> — no duplicate values allowed (e.g. email addresses).</li>
+                                <li><strong>CHECK</strong> — a rule like <code>Age &gt;= 0</code> or <code>Price &gt; 0</code>.</li>
+                                <li><strong>DEFAULT</strong> — a value used when INSERT leaves the column out.</li>
+                                <li><strong>FOREIGN KEY</strong> — points to a row in another table so you cannot create an order for a user who does not exist.</li>
+                            </ul>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Create Users</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s2-users"]</code></pre>
+                            </div>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Create Orders (with FK)</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s2-orders"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout warn">
+                                <strong><i class="fas fa-triangle-exclamation"></i>Always use NVARCHAR for user text</strong>
+                                <code>VARCHAR</code> cannot store Arabic, Cyrillic, or many symbols correctly. Prefix Unicode string literals with <code>N</code> (for example <code>N'Cairo'</code>) so SQL Server does not lose characters.
+                            </div>
+                        }
+                        else if (mi == 2)
+                        {
+                            <h3>INSERT: add rows</h3>
+                            <p>Always write the column list explicitly. If you skip it, SQL Server assigns values by column position — and a future table change can silently corrupt your data.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>INSERT rows</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s3-insert"]</code></pre>
+                            </div>
+                            <p>Notice that <code>UserId</code> and <code>CreatedAt</code> are not in the INSERT — SQL Server fills them automatically with IDENTITY and DEFAULT. String values go in single quotes <code>'...'</code>; numbers do not.</p>
+
+                            <h3>SELECT: read rows</h3>
+                            <p><code>SELECT</code> is the most-used command in SQL. Pick named columns, use <code>AS</code> for readable headers, and <code>DISTINCT</code> to remove duplicates.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>SELECT basics</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s3-select"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout tip">
+                                <strong><i class="fas fa-check"></i>Practical habit</strong>
+                                Before you write an UPDATE or DELETE, write the same condition as a SELECT first. If the SELECT returns exactly the rows you expect, the change is safe.
+                            </div>
+                        }
+                        else if (mi == 3)
+                        {
+                            <h3>WHERE: filter rows</h3>
+                            <p><code>WHERE</code> narrows down the rows you get back. Combine conditions with <code>AND</code> (both true), <code>OR</code> (either true), and parentheses to control the order — just like math.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>WHERE filters</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s4-where"]</code></pre>
+                            </div>
+                            <div class="sqlc-table-wrap">
+                                <table class="sqlc-table">
+                                    <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code></td><td>Equal, not equal, greater, less...</td><td><code>Age &gt;= 25</code></td></tr>
+                                        <tr><td><code>IN (...)</code></td><td>Matches any value in a list</td><td><code>City IN ('Cairo','Alex')</code></td></tr>
+                                        <tr><td><code>BETWEEN a AND b</code></td><td>Inclusive range</td><td><code>Age BETWEEN 20 AND 40</code></td></tr>
+                                        <tr><td><code>LIKE</code></td><td>Pattern match (<code>%</code> = any characters, <code>_</code> = one character)</td><td><code>Name LIKE 'A%'</code></td></tr>
+                                        <tr><td><code>IS NULL</code></td><td>Missing value (never use <code>= NULL</code>)</td><td><code>Email IS NULL</code></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h3>ORDER BY, TOP, and paging</h3>
+                            <p><code>ORDER BY</code> sorts the result. <code>ASC</code> is ascending (small to big) and is the default; <code>DESC</code> is descending. <code>TOP</code> limits the number of rows; <code>OFFSET/FETCH</code> gives you "page 2" of results.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Sorting &amp; paging</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s4-sort"]</code></pre>
+                            </div>
+                        }
+                        else if (mi == 4)
+                        {
+                            <h3>UPDATE: change existing rows</h3>
+                            <p>The syntax is <code>UPDATE Table SET Column = Value WHERE Condition</code>. <code>@@ROWCOUNT</code> tells you how many rows changed — if it is 0, your WHERE did not match anything; if it is 10,000 when you expected 1, stop and check immediately.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Safe UPDATE</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s5-update"]</code></pre>
+                            </div>
+
+                            <h3>DELETE vs TRUNCATE</h3>
+                            <p><code>DELETE FROM Table WHERE ...</code> removes specific rows, logs each row, can use a WHERE, and can be rolled back inside a transaction. <code>TRUNCATE TABLE</code> removes every row fast, resets the IDENTITY counter, and cannot have a WHERE. Use DELETE for normal work.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>DELETE</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s5-delete"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout warn">
+                                <strong><i class="fas fa-triangle-exclamation"></i>The two scariest mistakes in SQL</strong>
+                                Running <code>UPDATE</code> or <code>DELETE</code> with no <code>WHERE</code>. In SSMS you can turn on <em>Tools → Options → SQL Editor → Query Execution → "Ask before executing UPDATE/DELETE without WHERE"</em>, or wrap risky statements in a transaction so you can ROLLBACK.
+                            </div>
+                        }
+                        else if (mi == 5)
+                        {
+                            <h3>Built-in functions</h3>
+                            <p>Functions transform values in your results. <code>UPPER</code>, <code>LEN</code>, <code>TRIM</code>, and <code>CONCAT</code> handle text; <code>GETDATE</code>, <code>DATEADD</code>, and <code>DATEDIFF</code> handle dates; <code>ROUND</code> and <code>ABS</code> handle numbers.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>String, date &amp; NULL functions</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s6-func"]</code></pre>
+                            </div>
+                            <p><strong>NULL is not zero and not empty text</strong> — it means "unknown". <code>ISNULL(x, 0)</code> or <code>COALESCE(x, y, 0)</code> turns NULL into a safe value. <code>COALESCE</code> is standard SQL and accepts several fallbacks.</p>
+
+                            <h3>CASE: if/else inside a query</h3>
+                            <p><code>CASE WHEN condition THEN result ... ELSE result END</code> lets you label or bucket rows directly in SQL. Always finish with <code>END</code> and give it an alias with <code>AS</code>.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>CASE expression</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s6-case"]</code></pre>
+                            </div>
+                        }
+                        else if (mi == 6)
+                        {
+                            <h3>Why JOINs exist</h3>
+                            <p>Normalized databases split data across tables so nothing is stored twice. Users live in <code>Users</code>, orders in <code>Orders</code>, and <code>Orders.UserId</code> points back to <code>Users.UserId</code>. A <code>JOIN</code> stitches them back together for a query.</p>
+                            <div class="sqlc-table-wrap">
+                                <table class="sqlc-table">
+                                    <thead><tr><th>JOIN type</th><th>What it returns</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>INNER JOIN</code></td><td>Only rows that have a match in BOTH tables (default if you just write JOIN).</td></tr>
+                                        <tr><td><code>LEFT JOIN</code></td><td>All rows from the left table; NULLs for unmatched right-side columns. Use when you want "all users, even without orders".</td></tr>
+                                        <tr><td><code>RIGHT JOIN</code></td><td>All rows from the right table. Usually you can just flip the table order and use LEFT JOIN.</td></tr>
+                                        <tr><td><code>FULL OUTER JOIN</code></td><td>All rows from both tables, matched where possible.</td></tr>
+                                        <tr><td><code>CROSS JOIN</code></td><td>Every row × every row (Cartesian product). Use carefully.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>INNER JOIN with aliases</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s7-inner"]</code></pre>
+                            </div>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>LEFT JOIN &amp; multiple JOINs</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s7-left"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout note">
+                                <strong><i class="fas fa-lightbulb"></i>ON vs WHERE with LEFT JOIN</strong>
+                                Put join-matching rules in <code>ON</code> and filtering of the final result in <code>WHERE</code>. Putting a right-table condition like <code>WHERE o.Status = 'Paid'</code> on a LEFT JOIN turns it into an INNER JOIN because NULL rows fail the test.
+                            </div>
+                        }
+                        else if (mi == 7)
+                        {
+                            <h3>Aggregate functions</h3>
+                            <p>Aggregates collapse many rows into one answer: <code>COUNT(*)</code> counts rows, <code>COUNT(column)</code> ignores NULLs, <code>SUM</code> adds numbers, <code>AVG</code> averages, <code>MIN</code>/<code>MAX</code> find extremes.</p>
+                            <p><code>GROUP BY</code> makes one group per distinct value: "revenue <em>per city</em>", "orders <em>per user</em>". Every non-aggregated column in SELECT must appear in GROUP BY. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>GROUP BY + HAVING</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s8-group"]</code></pre>
+                            </div>
+
+                            <h3>CTEs and subqueries</h3>
+                            <p>A <strong>CTE</strong> (<code>WITH Name AS (SELECT ...)</code>) is a named temporary result for one query. It breaks a complicated query into readable steps. A <strong>subquery</strong> is a SELECT nested inside another query; <code>EXISTS</code> checks whether related rows exist and is often faster than <code>IN</code> for large sets.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>CTE example</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s8-cte"]</code></pre>
+                            </div>
+                        }
+                        else if (mi == 8)
+                        {
+                            <h3>Relationships that protect your data</h3>
+                            <p>A <strong>FOREIGN KEY</strong> stops you from inserting an order with a <code>UserId</code> that does not exist, and stops you from deleting a user who still has orders (unless you choose <code>ON DELETE CASCADE</code> to delete children, or <code>ON DELETE SET NULL</code> to detach them).</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Junction table with two FKs</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s9-fk"]</code></pre>
+                            </div>
+
+                            <h3>Normalization in plain English</h3>
+                            <p>Normalization means organizing tables so each fact is stored once. That prevents update bugs: if a user moves city, you change one row in <code>Users</code>, not 500 order rows.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>1NF / 2NF / 3NF</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s9-junction"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout tip">
+                                <strong><i class="fas fa-check"></i>Design checklist</strong>
+                                Every table has a primary key · foreign keys are declared explicitly · no comma-separated lists in one column (like <code>'1,2,3'</code>) · many-to-many uses a junction table · dates and money use proper types.
+                            </div>
+                        }
+                        else if (mi == 9)
+                        {
+                            <h3>What an index really is</h3>
+                            <p>Without an index, finding a row means scanning the whole table. An index is a sorted lookup structure (like a book index) that lets SQL Server jump straight to matching rows. A <strong>clustered index</strong> defines the physical order of the table (one per table, usually the primary key). A <strong>nonclustered index</strong> is a separate structure with pointers back to the rows.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Create an index</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s10-index"]</code></pre>
+                            </div>
+                            <p><code>INCLUDE (Total, Status)</code> makes it a <strong>covering index</strong> for queries that select those columns — SQL Server can answer without visiting the table at all. But every index slows down INSERT/UPDATE/DELETE and uses disk space, so index columns you actually filter or join on, not everything.</p>
+
+                            <h3>Measure, do not guess</h3>
+                            <p>Turn on <code>SET STATISTICS IO</code> and <code>TIME</code>, and view the execution plan with <strong>Ctrl+M</strong> in SSMS. Look for big table scans, key lookups, and warnings. Write <strong>SARGable</strong> predicates: put the bare column on the left of the comparison so an index can be used.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Measure query cost</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s10-stats"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout warn">
+                                <strong><i class="fas fa-triangle-exclamation"></i>Common index killers</strong>
+                                <code>WHERE YEAR(OrderDate) = 2026</code>, <code>WHERE LOWER(Name) = 'ada'</code>, leading wildcards <code>LIKE '%abc'</code>, and implicit conversions (comparing an INT column to a string <code>'101'</code>) all prevent efficient index seeks.
+                            </div>
+                        }
+                        else if (mi == 10)
+                        {
+                            <h3>ACID in simple words</h3>
+                            <p>A <strong>transaction</strong> groups several statements into one all-or-nothing unit. ACID means: <strong>A</strong>tomic (all succeed or all undo), <strong>C</strong>onsistent (rules still hold), <strong>I</strong>solated (concurrent users do not see half-finished work), <strong>D</strong>urable (once committed, it survives a crash).</p>
+                            <ul>
+                                <li><code>BEGIN TRANSACTION</code> — start the unit of work.</li>
+                                <li><code>COMMIT TRANSACTION</code> — make all changes permanent.</li>
+                                <li><code>ROLLBACK TRANSACTION</code> — undo everything since BEGIN.</li>
+                            </ul>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Money transfer transaction</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s11-tran"]</code></pre>
+                            </div>
+
+                            <h3>Error handling &amp; isolation levels</h3>
+                            <p>Wrap transactions in <code>TRY/CATCH</code>, turn on <code>XACT_ABORT ON</code>, roll back if <code>@@TRANCOUNT &gt; 0</code>, then <code>THROW</code>. Keep transactions short — long ones hold locks and block other users.</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>TRY / CATCH pattern</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s11-trycatch"]</code></pre>
+                            </div>
+                            <div class="sqlc-table-wrap">
+                                <table class="sqlc-table">
+                                    <thead><tr><th>Isolation level</th><th>Behavior</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><code>READ COMMITTED</code> (default)</td><td>Cannot read uncommitted changes. Safe for most apps.</td></tr>
+                                        <tr><td><code>READ UNCOMMITTED</code> / <code>NOLOCK</code></td><td>Can read "dirty" half-changed data and return duplicate/missing rows. Avoid on financial or critical queries.</td></tr>
+                                        <tr><td><code>REPEATABLE READ</code> / <code>SERIALIZABLE</code></td><td>Stronger guarantees, more blocking.</td></tr>
+                                        <tr><td><code>SNAPSHOT</code></td><td>Readers see a consistent version without blocking writers (requires <code>ALLOW_SNAPSHOT_ISOLATION ON</code>).</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <h3>Security: least privilege</h3>
+                            <p>A <strong>login</strong> lets someone connect to the server; a <strong>database user</strong> maps that login to one database; <strong>roles</strong> grant permissions. Give apps only what they need — typically <code>db_datareader</code> and <code>db_datawriter</code>, never <code>sysadmin</code> or <code>db_owner</code> in production. Keep Windows/Entra authentication where possible, use strong passwords, and enable encryption (TLS, TDE, Always Encrypted for sensitive columns).</p>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Login, user &amp; role</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s12-security"]</code></pre>
+                            </div>
+
+                            <h3>Backup &amp; restore: your real job as admin</h3>
+                            <p>A database is never safe until you have tested a restore. Know these three backup types:</p>
+                            <ul>
+                                <li><strong>Full backup</strong> — everything in the database. The foundation.</li>
+                                <li><strong>Differential backup</strong> — only changes since the last full backup. Speeds up restores.</li>
+                                <li><strong>Transaction log backup</strong> — every log record since the last log backup, allowing point-in-time recovery (only in <code>FULL</code> recovery model).</li>
+                            </ul>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>BACKUP DATABASE &amp; LOG</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s12-backup"]</code></pre>
+                            </div>
+
+                            <h3>Everyday management</h3>
+                            <ul>
+                                <li><strong>SQL Server Agent</strong> schedules backups, index maintenance, and cleanup jobs.</li>
+                                <li><strong>DBCC CHECKDB</strong> verifies database integrity weekly.</li>
+                                <li><strong>DMVs</strong> (<code>sys.dm_exec_requests</code>, <code>sys.dm_os_wait_stats</code>) show live blocking, slow queries, and health.</li>
+                                <li><strong>Alerts</strong> on disk space, backup failures, and long-running transactions — do not wait for users to tell you the site is down.</li>
+                            </ul>
+                            <div class="sqlc-code">
+                                <div class="sqlc-code-bar"><span>Health checks</span><button type="button" class="sqlc-copy"><i class="fas fa-copy me-1"></i>Copy</button></div>
+                                <pre><code>@Model.Snippets["s12-check"]</code></pre>
+                            </div>
+                            <div class="sqlc-callout tip">
+                                <strong><i class="fas fa-trophy"></i>Mastery habit</strong>
+                                Take a backup, delete a test row, then restore to a <em>different</em> database name and verify the row is back. Do this once and you will never panic during a real outage.
+                            </div>
+                        }
+
+                        <!-- ===== PRACTICE LAB (GATE) ===== -->
+                        <section class="sqlc-lab">
+                            <div class="sqlc-lab-head">
+                                <i class="fas fa-flask"></i>
+                                <h4>Practice Lab — Module @module.Number</h4>
+                            </div>
+                            <p class="sqlc-lab-sub">
+                                Pass every check below, then confirm that you practiced. The next module stays locked until you do.
+                            </p>
+                            <div class="sqlc-lab-meter">Practice checks passed: 0 / @module.Tasks.Count</div>
+
+                            @{
+                                int taskNo = 0;
+                            }
+                            @foreach (var task in module.Tasks)
+                            {
+                                taskNo++;
+                                <div class="sqlc-task" data-task-id="@task.Id">
+                                    <div class="sqlc-task-title"><span>@taskNo</span>@task.Prompt</div>
+                                    @if (task.Type == "choice")
+                                    {
+                                        <div class="sqlc-options">
+                                            @for (int o = 0; o < task.Options.Length; o++)
+                                            {
+                                                <button type="button" class="sqlc-option">@task.Options[o]</button>
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <textarea class="sqlc-sql-editor" spellcheck="false" placeholder="@task.Starter">@task.Starter</textarea>
+                                        <div class="sqlc-task-actions">
+                                            <button type="button" class="sqlc-btn sqlc-btn-check"><i class="fas fa-play me-1"></i>Check my SQL</button>
+                                            <button type="button" class="sqlc-btn sqlc-btn-hint"><i class="fas fa-lightbulb me-1"></i>Hint</button>
+                                            <button type="button" class="sqlc-btn sqlc-btn-solution"><i class="fas fa-eye me-1"></i>Show solution</button>
+                                        </div>
+                                        <div class="sqlc-solution"><pre>@task.Solution</pre></div>
+                                    }
+                                    <div class="sqlc-feedback"></div>
+                                </div>
+                            }
+
+                            <div class="sqlc-confirm-box">
+                                <label class="sqlc-confirm-label">
+                                    <input type="checkbox" class="sqlc-confirm-check" />
+                                    <span>I completed every practice task in Module @module.Number with my own effort and understand it. Unlock the next module.</span>
+                                </label>
+                                <button type="button" class="sqlc-confirm-btn" disabled>
+                                    <i class="fas fa-lock-open me-2"></i>Confirm &amp; unlock next module
+                                </button>
+                            </div>
+                        </section>
+
+                        <div class="sqlc-module-foot mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <span class="small text-muted"><i class="fas fa-shield-check me-1"></i>Practice confirmed to advance</span>
+                            @if (mi < Model.Modules.Count - 1)
+                            {
+                                <a href="#@Model.Modules[mi + 1].Id" class="sqlc-next-btn fw-bold" style="color: var(--cmh-primary); text-decoration: none;">
+                                    Next: @Model.Modules[mi + 1].Title <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- LOCK PANEL (shown until previous module is confirmed) -->
+                    <div class="sqlc-lock-panel">
+                        <div class="sqlc-lock-icon"><i class="fas fa-lock"></i></div>
+                        <h4>Module @module.Number is locked</h4>
+                        <p>
+                            Finish the Practice Lab and confirm Module @(module.Number == 1 ? 1 : module.Number - 1) first.
+                            Real skill comes from writing SQL, not just reading it.
+                        </p>
+                        <button type="button" class="sqlc-unlock-jump" data-target="@(mi == 0 ? module.Id : Model.Modules[mi - 1].Id)">
+                            <i class="fas fa-arrow-left me-2"></i>Go to Module @(module.Number == 1 ? 1 : module.Number - 1) practice
+                        </button>
+                    </div>
+                </article>
+            }
+
+            <!-- ===== FINISH BANNER ===== -->
+            <section class="sqlc-finish" id="sqlcFinish">
+                <i class="fas fa-trophy fa-3x mb-3" style="color: #ffc107;"></i>
+                <h2>You completed SQL Server Mastery!</h2>
+                <p>
+                    You created databases, wrote safe queries, joined and summarized data, tuned indexes, handled transactions,
+                    and practiced backups and security — module by module, with real SQL. That is a genuine start-to-master foundation.
+                </p>
+                <p class="small text-muted mb-3">Your next step: restore a real backup on your own machine and build a small app that talks to SQL Server.</p>
+                <div class="dnc-next-links justify-content-center">
+                    <a href="/SqlServer"><i class="fas fa-database"></i> SQL Server Lessons</a>
+                    <a href="/VsSqlConnection"><i class="fas fa-plug"></i> Connect SQL Server to Visual Studio</a>
+                    <a href="/AspNetCoreRestApis"><i class="fas fa-network-wired"></i> Build APIs with SQL Server</a>
+                    <a href="/CheatSheet"><i class="fas fa-file-code"></i> C# Cheat Sheet</a>
+                </div>
+            </section>
+
+            <!-- ===== QUICK REFERENCE ===== -->
+            <section class="sqlc-schema mt-4" id="sqlcReference">
+                <h2><i class="fas fa-book me-2" style="color: var(--cmh-primary);"></i>Quick Command Reference</h2>
+                <div class="sqlc-table-wrap mt-3">
+                    <table class="sqlc-table">
+                        <thead><tr><th>Task</th><th>Command / keyword</th></tr></thead>
+                        <tbody>
+                            <tr><td>Create / use / delete database</td><td><code>CREATE DATABASE</code> · <code>USE</code> · <code>DROP DATABASE</code></td></tr>
+                            <tr><td>Create / change / delete table</td><td><code>CREATE TABLE</code> · <code>ALTER TABLE</code> · <code>DROP TABLE</code></td></tr>
+                            <tr><td>Add / read / change / remove rows</td><td><code>INSERT</code> · <code>SELECT</code> · <code>UPDATE</code> · <code>DELETE</code></td></tr>
+                            <tr><td>Filter / sort / limit</td><td><code>WHERE</code> · <code>ORDER BY</code> · <code>TOP</code> · <code>OFFSET/FETCH</code></td></tr>
+                            <tr><td>Combine tables</td><td><code>INNER JOIN</code> · <code>LEFT JOIN</code> · <code>ON</code></td></tr>
+                            <tr><td>Summarize</td><td><code>COUNT</code> · <code>SUM</code> · <code>AVG</code> · <code>GROUP BY</code> · <code>HAVING</code></td></tr>
+                            <tr><td>Speed up</td><td><code>CREATE INDEX</code> · <code>SET STATISTICS IO ON</code> · execution plan (Ctrl+M)</td></tr>
+                            <tr><td>Keep data safe</td><td><code>BEGIN TRAN</code> · <code>COMMIT</code> · <code>ROLLBACK</code> · <code>TRY/CATCH</code></td></tr>
+                            <tr><td>Protect &amp; recover</td><td><code>CREATE LOGIN</code> · <code>GRANT</code> · <code>BACKUP DATABASE</code> · <code>RESTORE DATABASE</code> · <code>DBCC CHECKDB</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="sqlc-reset">
+                    <button type="button" id="sqlcResetBtn"><i class="fas fa-rotate-left me-1"></i>Reset all course progress &amp; practice</button>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div class="sqlc-reading-bar" id="sqlcReadingBar"></div>
+<script id="sqlCourseRules" type="application/json">@Html.Raw(Model.RulesJson)</script>
+
+@section Scripts {
+    <script src="~/js/sql-course.js" asp-append-version="true"></script>
+}

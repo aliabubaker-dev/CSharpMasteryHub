@@ -15,6 +15,7 @@ builder.Services.AddScoped<QuizService>();
 builder.Services.AddScoped<ChallengeService>();
 builder.Services.AddScoped<DiscussionService>();
 builder.Services.AddScoped<NewsletterService>();
+builder.Services.AddSingleton<LessonCatalogService>();
 
 var app = builder.Build();
 

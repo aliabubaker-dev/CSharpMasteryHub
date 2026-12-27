@@ -1,0 +1,296 @@
+/* ============================================================
+   C# MASTERY HUB — LIGHT / DARK THEME SYSTEM
+   Applied via <html data-theme="light|dark"> and persisted
+   in localStorage under "cmhTheme".
+   ============================================================ */
+
+:root {
+    --cmh-bg: #f5f7fa;
+    --cmh-surface: #ffffff;
+    --cmh-surface-alt: #f8f9fa;
+    --cmh-surface-hover: #f1f3f9;
+    --cmh-border: #e5e9f2;
+    --cmh-text: #212529;
+    --cmh-text-strong: #1a1a2e;
+    --cmh-text-muted: #6c757d;
+    --cmh-primary: #512BD4;
+    --cmh-primary-soft: rgba(81, 43, 212, 0.10);
+    --cmh-shadow: 0 2px 15px rgba(15, 23, 42, 0.05);
+    --cmh-shadow-hover: 0 10px 30px rgba(15, 23, 42, 0.10);
+    --cmh-code-bg: #1a1a2e;
+    --cmh-code-text: #e2e8f0;
+    --cmh-navbar-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --cmh-progress-track: #e9ecef;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    --cmh-bg: #0d1117;
+    --cmh-surface: #161c28;
+    --cmh-surface-alt: #1c2432;
+    --cmh-surface-hover: #232d3f;
+    --cmh-border: #2b3648;
+    --cmh-text: #dce3ee;
+    --cmh-text-strong: #f3f6fb;
+    --cmh-text-muted: #9aa8bd;
+    --cmh-primary: #a78bfa;
+    --cmh-primary-soft: rgba(167, 139, 250, 0.14);
+    --cmh-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    --cmh-shadow-hover: 0 12px 34px rgba(0, 0, 0, 0.42);
+    --cmh-code-bg: #0b0f19;
+    --cmh-code-text: #d6e2f5;
+    --cmh-navbar-bg: linear-gradient(135deg, #0b0e18 0%, #161c2e 55%, #1c2442 100%);
+    --cmh-progress-track: #273143;
+    color-scheme: dark;
+}
+
+/* ===== BASE SURFACES ===== */
+body {
+    background-color: var(--cmh-bg) !important;
+    color: var(--cmh-text) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] .fw-bold,
+html[data-theme="dark"] strong {
+    color: var(--cmh-text-strong);
+}
+
+html[data-theme="dark"] .text-dark {
+    color: var(--cmh-text-strong) !important;
+}
+
+html[data-theme="dark"] .text-muted {
+    color: var(--cmh-text-muted) !important;
+}
+
+html[data-theme="dark"] .text-primary {
+    color: var(--cmh-primary) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-light,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .lesson-card,
+html[data-theme="dark"] .sidebar-nav,
+html[data-theme="dark"] .progress-section,
+html[data-theme="dark"] .feature-box,
+html[data-theme="dark"] .path-card,
+html[data-theme="dark"] .cs-card,
+html[data-theme="dark"] .arena-panel,
+html[data-theme="dark"] .arena-rule,
+html[data-theme="dark"] .arena-result-box,
+html[data-theme="dark"] .cs-pill,
+html[data-theme="dark"] .progress-indicator > div {
+    background-color: var(--cmh-surface) !important;
+    border-color: var(--cmh-border) !important;
+    color: var(--cmh-text) !important;
+    box-shadow: var(--cmh-shadow) !important;
+}
+
+html[data-theme="dark"] .path-card[style*="bg-white"],
+html[data-theme="dark"] [style*="background-color: white"],
+html[data-theme="dark"] [style*="background-color: rgb(255, 255, 255)"] {
+    background-color: var(--cmh-surface) !important;
+}
+
+html[data-theme="dark"] .card.bg-light,
+html[data-theme="dark"] .bg-light {
+    background-color: var(--cmh-surface-alt) !important;
+}
+
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .popover,
+html[data-theme="dark"] .tooltip-inner {
+    background-color: var(--cmh-surface) !important;
+    border-color: var(--cmh-border) !important;
+    color: var(--cmh-text) !important;
+}
+
+html[data-theme="dark"] .table,
+html[data-theme="dark"] .table > :not(caption) > * > * {
+    color: var(--cmh-text) !important;
+    border-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] .table-light,
+html[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-bg: var(--cmh-surface-alt);
+    --bs-table-color: var(--cmh-text);
+    background-color: var(--cmh-surface-alt) !important;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .input-group-text,
+html[data-theme="dark"] .form-check-input {
+    background-color: var(--cmh-surface-alt) !important;
+    border-color: var(--cmh-border) !important;
+    color: var(--cmh-text) !important;
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+    color: var(--cmh-text-muted) !important;
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+    background-color: var(--cmh-surface-hover) !important;
+    border-color: var(--cmh-primary) !important;
+    color: var(--cmh-text-strong) !important;
+    box-shadow: 0 0 0 3px var(--cmh-primary-soft) !important;
+}
+
+html[data-theme="dark"] .breadcrumb {
+    background-color: transparent !important;
+}
+
+html[data-theme="dark"] .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--cmh-text-muted) !important;
+}
+
+html[data-theme="dark"] .breadcrumb-item.active {
+    color: var(--cmh-text-muted) !important;
+}
+
+html[data-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.navbar-brand) {
+    color: #b39dff;
+}
+
+html[data-theme="dark"] .lesson-card a,
+html[data-theme="dark"] .path-card a {
+    color: inherit !important;
+}
+
+html[data-theme="dark"] .lesson-card h5,
+html[data-theme="dark"] .sidebar-nav .nav-link.active,
+html[data-theme="dark"] .sidebar-nav .nav-link:hover,
+html[data-theme="dark"] .cs-card-title {
+    color: #b39dff !important;
+}
+
+html[data-theme="dark"] .sidebar-nav .nav-link {
+    color: var(--cmh-text-muted) !important;
+}
+
+html[data-theme="dark"] .sidebar-nav .nav-item {
+    border-bottom-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] .lesson-card .card-number {
+    background: linear-gradient(135deg, #7c4dff, #512BD4) !important;
+}
+
+html[data-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, rgba(81, 43, 212, 0.14), rgba(13, 110, 253, 0.10)) !important;
+    border-bottom-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] pre,
+html[data-theme="dark"] .cs-code,
+html[data-theme="dark"] .cs-code-window {
+    background: var(--cmh-code-bg) !important;
+    color: var(--cmh-code-text) !important;
+    border-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] .cs-code-bar {
+    background: #131b2b !important;
+}
+
+html[data-theme="dark"] .cs-cta,
+html[data-theme="dark"] .cs-hero-stats,
+html[data-theme="dark"] .arena-lead {
+    color: var(--cmh-text) !important;
+}
+
+html[data-theme="dark"] .cs-hero,
+html[data-theme="dark"] .arena-hero {
+    border-bottom-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] .dropdown-menu {
+    background: var(--cmh-surface) !important;
+    border-color: var(--cmh-border) !important;
+}
+
+html[data-theme="dark"] .dropdown-item {
+    color: var(--cmh-text) !important;
+}
+
+html[data-theme="dark"] .dropdown-item:hover,
+html[data-theme="dark"] .dropdown-item:focus {
+    background: var(--cmh-primary-soft) !important;
+    color: var(--cmh-text-strong) !important;
+}
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .progress-section .progress {
+    background-color: var(--cmh-progress-track) !important;
+}
+
+html[data-theme="dark"] .navbar-collapse {
+    background: var(--cmh-navbar-bg) !important;
+}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+.navbar-custom .theme-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #FFC107;
+    transition: all 0.25s ease;
+}
+
+.navbar-custom .theme-toggle:hover {
+    background: rgba(255, 193, 7, 0.18);
+    border-color: #FFC107;
+    transform: rotate(-15deg) scale(1.06);
+    color: #FFC107 !important;
+}
+
+.navbar-custom .theme-toggle i {
+    font-size: 1rem;
+}
+
+/* Navbar progress pill */
+.navbar-custom .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 50px;
+    padding: 0.3rem 0.75rem;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.navbar-custom .progress-pill:hover {
+    background: rgba(25, 135, 84, 0.35);
+    border-color: #20c997;
+    color: #fff !important;
+    text-decoration: none;
+}
+
+.navbar-custom .progress-pill.active::after {
+    display: none;
+}

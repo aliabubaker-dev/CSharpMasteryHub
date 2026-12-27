@@ -17433,6 +17433,12 @@ public class QuizService
         return new List<QuizQuestion>();
     }
 
+    public List<string> GetAllTopics() =>
+        _quizzes.Where(kvp => kvp.Value.Count > 0).Select(kvp => kvp.Key).ToList();
+
+    public List<QuizQuestion> GetAllQuestions() =>
+        _quizzes.Values.SelectMany(questions => questions).ToList();
+
     public QuizResult EvaluateQuiz(List<QuizQuestion> questions, List<int> userAnswers)
     {
         var result = new QuizResult

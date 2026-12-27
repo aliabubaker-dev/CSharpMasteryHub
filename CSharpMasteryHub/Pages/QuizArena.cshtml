@@ -1,0 +1,482 @@
+@page
+@model QuizArenaModel
+@{
+    ViewData["Title"] = "Quiz Arena - Timed C# Blitz";
+}
+
+<script id="arenaData" type="application/json">@Html.Raw(Model.QuestionsJson)</script>
+
+<!-- ===== HERO ===== -->
+<section class="arena-hero" data-aos="fade-up">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-9 mx-auto text-center">
+                <span class="arena-badge mb-3 d-inline-block">
+                    <i class="fas fa-bolt me-2"></i>90-Second Challenge
+                </span>
+                <h1 class="display-4 fw-bold text-white mb-3">
+                    Welcome to the <span class="arena-accent">Quiz Arena</span>
+                </h1>
+                <p class="arena-lead mb-4">
+                    Ten rapid-fire C# questions against the clock. Pick a topic, build a streak,
+                    learn from instant explanations, and beat your personal best.
+                </p>
+                <div class="arena-hero-stats">
+                    <span><i class="fas fa-brain me-1"></i>@Model.QuestionCount questions in the bank</span>
+                    <span><i class="fas fa-stopwatch me-1"></i>90 seconds</span>
+                    <span><i class="fas fa-trophy me-1"></i>Best: <strong id="arenaBestHero">--</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="arena-shell mx-auto" style="max-width: 860px;">
+
+        <!-- ===== START SCREEN ===== -->
+        <div id="arenaStart" class="arena-panel p-4 p-md-5" data-aos="fade-up">
+            <div class="text-center mb-4">
+                <div class="arena-orb mx-auto mb-3"><i class="fas fa-gamepad fa-2x"></i></div>
+                <h2 class="fw-bold mb-2">Ready for a Blitz?</h2>
+                <p class="text-muted mb-0">Choose your battlefield and hit start.</p>
+            </div>
+
+            <div class="row g-3 align-items-end mb-4">
+                <div class="col-md-8">
+                    <label for="arenaTopic" class="form-label fw-semibold small text-uppercase text-muted">Question Pool</label>
+                    <select id="arenaTopic" class="form-select arena-select">
+                        <option value="all">Mixed Topics (all @Model.QuestionCount questions)</option>
+                        @foreach (var topic in Model.Topics)
+                        {
+                            <option value="@topic.Name">@topic.Label (@topic.Count questions)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 d-grid">
+                    <button type="button" class="btn arena-btn-primary btn-lg" id="arenaStartBtn">
+                        <i class="fas fa-play me-2"></i>Start Blitz
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3 arena-rules">
+                <div class="col-md-4">
+                    <div class="arena-rule p-3 rounded-3">
+                        <i class="fas fa-list-ol text-primary mb-2"></i>
+                        <h6 class="fw-bold mb-1">10 Questions</h6>
+                        <small class="text-muted">Fresh shuffle every round</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="arena-rule p-3 rounded-3">
+                        <i class="fas fa-stopwatch text-warning mb-2"></i>
+                        <h6 class="fw-bold mb-1">90 Seconds</h6>
+                        <small class="text-muted">Beat the clock for bonus glory</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="arena-rule p-3 rounded-3">
+                        <i class="fas fa-lightbulb text-success mb-2"></i>
+                        <h6 class="fw-bold mb-1">Instant Feedback</h6>
+                        <small class="text-muted">Explanation after every answer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PLAY SCREEN ===== -->
+        <div id="arenaPlay" class="d-none" data-aos="fade-up">
+            <div class="arena-hud p-3 p-md-4 mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                    <div class="hud-stat">
+                        <span class="hud-label"><i class="fas fa-stopwatch me-1"></i>Time</span>
+                        <strong class="hud-value" id="arenaTime">01:30</strong>
+                    </div>
+                    <div class="hud-stat text-center">
+                        <span class="hud-label"><i class="fas fa-check-circle me-1"></i>Correct</span>
+                        <strong class="hud-value text-success" id="arenaScore">0</strong>
+                    </div>
+                    <div class="hud-stat text-center">
+                        <span class="hud-label"><i class="fas fa-fire me-1"></i>Streak</span>
+                        <strong class="hud-value text-warning" id="arenaStreak">0</strong>
+                    </div>
+                    <div class="hud-stat text-end">
+                        <span class="hud-label"><i class="fas fa-hashtag me-1"></i>Question</span>
+                        <strong class="hud-value" id="arenaProgress">1 / 10</strong>
+                    </div>
+                </div>
+                <div class="progress arena-timer-track" style="height: 8px;">
+                    <div class="progress-bar arena-timer-bar" id="arenaTimerBar" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="arena-panel p-4 p-md-5">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="arena-topic-tag" id="arenaQuestionTopic">Topic</span>
+                    <span class="text-muted small" id="arenaQuestionNumber">Question 1</span>
+                </div>
+                <h4 class="fw-bold mb-4" id="arenaQuestionText">Loading question...</h4>
+                <div class="d-grid gap-2" id="arenaOptions"></div>
+
+                <div class="arena-feedback d-none mt-4 p-3 rounded-3" id="arenaFeedback">
+                    <div class="fw-bold mb-1" id="arenaFeedbackTitle"></div>
+                    <div class="small" id="arenaFeedbackText"></div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="button" class="btn arena-btn-primary px-4 d-none" id="arenaNextBtn">
+                        Next Question <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SUMMARY SCREEN ===== -->
+        <div id="arenaEnd" class="arena-panel p-4 p-md-5 text-center d-none" data-aos="zoom-in">
+            <div class="arena-trophy mx-auto mb-3"><i class="fas fa-trophy fa-3x"></i></div>
+            <h2 class="fw-bold mb-1" id="arenaGrade">Round Complete!</h2>
+            <p class="text-muted mb-4" id="arenaEndSubtitle">Here is how you did.</p>
+            <div class="row g-3 justify-content-center mb-4">
+                <div class="col-4">
+                    <div class="arena-result-box p-3 rounded-3">
+                        <div class="display-5 fw-bold text-primary" id="arenaFinalPercent">0%</div>
+                        <small class="text-muted">Score</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="arena-result-box p-3 rounded-3">
+                        <div class="display-5 fw-bold text-success" id="arenaFinalCorrect">0/10</div>
+                        <small class="text-muted">Correct</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="arena-result-box p-3 rounded-3">
+                        <div class="display-5 fw-bold text-warning" id="arenaFinalBest">0%</div>
+                        <small class="text-muted">Personal Best</small>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <button type="button" class="btn arena-btn-primary btn-lg px-4" id="arenaReplayBtn">
+                    <i class="fas fa-rotate-right me-2"></i>Play Again
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-lg px-4" id="arenaChangeBtn">
+                    Change Topic
+                </button>
+            </div>
+            <div class="mt-4">
+                <a href="/Quiz" class="text-decoration-none small fw-semibold">
+                    <i class="fas fa-list-check me-1"></i>Browse topic-by-topic quizzes
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .arena-hero {
+        background: radial-gradient(circle at 80% 20%, rgba(81, 43, 212, 0.35), transparent 50%),
+                    linear-gradient(135deg, #0a0a14 0%, #1a1a2e 50%, #0f3460 100%);
+        border-bottom: 3px solid rgba(81, 43, 212, 0.55);
+        margin-top: -40px;
+        padding-top: 100px;
+    }
+    .arena-badge {
+        background: rgba(255, 193, 7, 0.14);
+        border: 1px solid rgba(255, 193, 7, 0.4);
+        color: #FFC107;
+        border-radius: 50px;
+        padding: 0.45rem 1.15rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .arena-accent {
+        background: linear-gradient(90deg, #FFC107, #FF6B6B);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .arena-lead { color: rgba(255, 255, 255, 0.78); font-size: 1.08rem; max-width: 700px; margin-inline: auto; }
+    .arena-hero-stats {
+        display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap;
+        color: rgba(255, 255, 255, 0.85); font-size: 0.92rem;
+    }
+
+    .arena-panel {
+        background: #fff;
+        border: 1px solid #e6e9f2;
+        border-radius: 20px;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+    .arena-orb {
+        width: 72px; height: 72px; border-radius: 22px;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #512BD4, #0D6EFD);
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(81, 43, 212, 0.35);
+    }
+    .arena-trophy {
+        width: 90px; height: 90px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #FFC107, #FF8C00);
+        color: #fff;
+        box-shadow: 0 14px 35px rgba(255, 193, 7, 0.4);
+    }
+    .arena-btn-primary {
+        background: linear-gradient(135deg, #512BD4, #0D6EFD);
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 12px;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 24px rgba(81, 43, 212, 0.3);
+    }
+        .arena-btn-primary:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(81, 43, 212, 0.45);
+        }
+    .arena-select { border-radius: 12px; padding: 0.75rem 1rem; border: 2px solid #e2e6f0; }
+        .arena-select:focus { border-color: #512BD4; box-shadow: 0 0 0 3px rgba(81, 43, 212, 0.15); }
+    .arena-rule { background: #f7f8fc; border: 1px solid #eceef6; }
+        .arena-rule i { font-size: 1.3rem; }
+        .arena-rule h6 { color: #1a1a2e; }
+
+    .arena-hud {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-radius: 16px;
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+    .hud-label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.55); font-weight: 600; }
+    .hud-value { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .arena-timer-track { background: rgba(255,255,255,0.12); border-radius: 50px; overflow: hidden; }
+    .arena-timer-bar { background: linear-gradient(90deg, #FFC107, #198754); transition: width 1s linear, background 0.4s ease; }
+        .arena-timer-bar.danger { background: linear-gradient(90deg, #FF6B6B, #DC3545); }
+
+    .arena-topic-tag {
+        background: rgba(81, 43, 212, 0.1);
+        color: #512BD4;
+        border-radius: 50px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .arena-option {
+        text-align: left;
+        background: #f8f9fd;
+        border: 2px solid #e5e8f2;
+        border-radius: 12px;
+        padding: 0.9rem 1.15rem;
+        font-size: 0.98rem;
+        font-weight: 500;
+        color: #1a1a2e;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+        .arena-option:hover:not(:disabled) { border-color: #512BD4; background: #f1edff; transform: translateX(4px); }
+        .arena-option:disabled { cursor: default; }
+        .arena-option .opt-letter {
+            width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #e8eaf4; color: #512BD4; font-weight: 800; font-size: 0.82rem;
+        }
+        .arena-option.correct { border-color: #198754; background: #e8f7ef; color: #146c43; }
+        .arena-option.correct .opt-letter { background: #198754; color: #fff; }
+        .arena-option.wrong { border-color: #DC3545; background: #fdecee; color: #b02a37; }
+        .arena-option.wrong .opt-letter { background: #DC3545; color: #fff; }
+        .arena-option.muted { opacity: 0.6; }
+
+    .arena-feedback { animation: arenaSlide 0.3s ease-out; }
+        .arena-feedback.is-correct { background: #e8f7ef; border: 1px solid #b7e4cb; color: #146c43; }
+        .arena-feedback.is-wrong { background: #fdecee; border: 1px solid #f5c2c7; color: #b02a37; }
+    @@keyframes arenaSlide {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .arena-result-box { background: #f7f8fc; border: 1px solid #eceef6; }
+
+    @@media (max-width: 768px) {
+        .arena-hero { padding-top: 85px; }
+        .arena-hero h1 { font-size: 2rem; }
+        .hud-value { font-size: 1.2rem; }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        (function () {
+            const bank = JSON.parse(document.getElementById('arenaData').textContent || '[]');
+            const DURATION = 90;
+            const ROUND_SIZE = 10;
+            const BEST_KEY = 'csMasteryArenaBest';
+
+            const el = id => document.getElementById(id);
+            const screens = { start: el('arenaStart'), play: el('arenaPlay'), end: el('arenaEnd') };
+
+            let round = [];
+            let index = 0;
+            let correct = 0;
+            let streak = 0;
+            let bestStreak = 0;
+            let answered = false;
+            let secondsLeft = DURATION;
+            let timerId = null;
+
+            function shuffle(arr) {
+                const copy = arr.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            function friendlyTopic(topic) {
+                if (!topic) return 'C#';
+                return topic.replace('WindowsForms_', 'WinForms: ').replaceAll('_', ' ');
+            }
+
+            function getBest() { return parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; }
+            function setBest(value) { localStorage.setItem(BEST_KEY, String(value)); }
+
+            function refreshBestLabel() {
+                const best = getBest();
+                el('arenaBestHero').textContent = best > 0 ? best + '%' : '--';
+            }
+
+            function showScreen(name) {
+                Object.keys(screens).forEach(k => screens[k].classList.toggle('d-none', k !== name));
+            }
+
+            function updateHud() {
+                const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+                const secs = String(secondsLeft % 60).padStart(2, '0');
+                el('arenaTime').textContent = mins + ':' + secs;
+                el('arenaTimerBar').style.width = (secondsLeft / DURATION * 100) + '%';
+                el('arenaTimerBar').classList.toggle('danger', secondsLeft <= 20);
+                el('arenaScore').textContent = correct;
+                el('arenaStreak').textContent = streak;
+                el('arenaProgress').textContent = (index + 1) + ' / ' + round.length;
+            }
+
+            function stopTimer() {
+                if (timerId) { clearInterval(timerId); timerId = null; }
+            }
+
+            function renderQuestion() {
+                const q = round[index];
+                answered = false;
+                el('arenaQuestionTopic').textContent = friendlyTopic(q.Topic);
+                el('arenaQuestionNumber').textContent = 'Question ' + (index + 1) + ' of ' + round.length;
+                el('arenaQuestionText').textContent = q.Question;
+                el('arenaFeedback').className = 'arena-feedback d-none mt-4 p-3 rounded-3';
+                el('arenaNextBtn').classList.add('d-none');
+
+                const container = el('arenaOptions');
+                container.innerHTML = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.Options.forEach((option, i) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'arena-option';
+                    btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span></span>';
+                    btn.querySelector('span:last-child').textContent = option;
+                    btn.addEventListener('click', () => answer(i, q));
+                    container.appendChild(btn);
+                });
+                updateHud();
+            }
+
+            function answer(chosen, q) {
+                if (answered) return;
+                answered = true;
+                const isCorrect = chosen === q.CorrectAnswer;
+                if (isCorrect) { correct++; streak++; bestStreak = Math.max(bestStreak, streak); }
+                else { streak = 0; }
+
+                const buttons = Array.from(el('arenaOptions').children);
+                buttons.forEach((btn, i) => {
+                    btn.disabled = true;
+                    if (i === q.CorrectAnswer) btn.classList.add('correct');
+                    else if (i === chosen) btn.classList.add('wrong');
+                    else btn.classList.add('muted');
+                });
+
+                const feedback = el('arenaFeedback');
+                feedback.className = 'arena-feedback mt-4 p-3 rounded-3 ' + (isCorrect ? 'is-correct' : 'is-wrong');
+                el('arenaFeedbackTitle').innerHTML = isCorrect
+                    ? '<i class="fas fa-check-circle me-2"></i>Correct!' + (streak >= 3 ? ' <span class="badge bg-warning text-dark ms-1">' + streak + 'x streak!</span>' : '')
+                    : '<i class="fas fa-xmark-circle me-2"></i>Not quite — the answer was ' + ['A','B','C','D'][q.CorrectAnswer];
+                el('arenaFeedbackText').textContent = q.Explanation || '';
+
+                const nextBtn = el('arenaNextBtn');
+                nextBtn.classList.remove('d-none');
+                nextBtn.innerHTML = index === round.length - 1
+                    ? 'See Results <i class="fas fa-flag-checkered ms-2"></i>'
+                    : 'Next Question <i class="fas fa-arrow-right ms-2"></i>';
+                updateHud();
+            }
+
+            function finishRound(timedOut) {
+                stopTimer();
+                const total = round.length;
+                const percent = total > 0 ? Math.round(correct / total * 100) : 0;
+                const best = Math.max(getBest(), percent);
+                setBest(best);
+                refreshBestLabel();
+
+                el('arenaGrade').textContent = percent >= 90 ? 'C# Arena Champion!'
+                    : percent >= 70 ? 'Sharp Skills!'
+                    : percent >= 50 ? 'Solid Effort!'
+                    : 'Keep Practicing!';
+                el('arenaEndSubtitle').textContent = timedOut
+                    ? 'Time is up! Best streak this round: ' + bestStreak + '.'
+                    : 'You answered ' + correct + ' of ' + total + ' correctly. Best streak: ' + bestStreak + '.';
+                el('arenaFinalPercent').textContent = percent + '%';
+                el('arenaFinalCorrect').textContent = correct + '/' + total;
+                el('arenaFinalBest').textContent = best + '%';
+                showScreen('end');
+            }
+
+            function startRound() {
+                const topic = el('arenaTopic').value;
+                const pool = bank.filter(q => topic === 'all' || q.Topic === topic);
+                if (pool.length === 0) return;
+                round = shuffle(pool).slice(0, Math.min(ROUND_SIZE, pool.length));
+                index = 0;
+                correct = 0;
+                streak = 0;
+                bestStreak = 0;
+                secondsLeft = DURATION;
+                showScreen('play');
+                renderQuestion();
+                stopTimer();
+                timerId = setInterval(() => {
+                    secondsLeft--;
+                    updateHud();
+                    if (secondsLeft <= 0) finishRound(true);
+                }, 1000);
+            }
+
+            el('arenaStartBtn').addEventListener('click', startRound);
+            el('arenaReplayBtn').addEventListener('click', startRound);
+            el('arenaChangeBtn').addEventListener('click', () => showScreen('start'));
+            el('arenaNextBtn').addEventListener('click', () => {
+                if (index === round.length - 1) finishRound(false);
+                else { index++; renderQuestion(); }
+            });
+
+            refreshBestLabel();
+        })();
+    </script>
+}

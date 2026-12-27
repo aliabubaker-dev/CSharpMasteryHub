@@ -32,8 +32,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Fix for dropdown toggles on mobile - use Bootstrap's native behavior
-    // Just ensure the navbar stays open when dropdown is toggled
+    // Close the mobile menu after a destination is chosen from a dropdown.
+    document.querySelectorAll('.navbar-collapse .dropdown-item').forEach(item => {
+        item.addEventListener('click', function () {
+            if (navbarCollapse && navbarCollapse.classList.contains('show') && window.innerWidth < 992) {
+                bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+            }
+        });
+    });
+
+    // Let Bootstrap handle dropdown toggles natively.
     document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
         toggle.addEventListener('click', function (e) {
             // Don't stop propagation - let Bootstrap handle it
@@ -134,71 +142,11 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // ===== SCROLL EFFECT FOR NAVBAR =====
-let lastScroll = 0;
-window.addEventListener('scroll', function () {
-    const navbar = document.querySelector('.navbar-custom');
-    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-
-    if (currentScroll > 100) {
-        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
-        navbar.style.padding = '0.5rem 0';
-    } else {
-        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
-        navbar.style.padding = '0.8rem 0';
-    }
-
-    lastScroll = currentScroll;
-});
+// Handled via the .scrolled class in _Layout.cshtml + glass-navbar.css.
 
 // ===== PROGRESS TRACKING =====
-function saveProgress(page, completed) {
-    const progress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    progress[page] = completed;
-    localStorage.setItem('lessonProgress', JSON.stringify(progress));
-    updateProgressBar();
-}
-
-function getProgress(page) {
-    const progress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    return progress[page] || false;
-}
-
-function updateProgressBar() {
-    const progressBar = document.querySelector('#fundamentalsProgress');
-    if (!progressBar) return;
-
-    const progress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    const totalLessons = document.querySelectorAll('.lesson-card').length;
-    const completedLessons = Object.values(progress).filter(v => v === true).length;
-    const percentage = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
-
-    progressBar.style.width = percentage + '%';
-    progressBar.textContent = percentage + '%';
-}
-
-// Initialize progress indicators
-document.addEventListener('DOMContentLoaded', function () {
-    updateProgressBar();
-
-    document.querySelectorAll('.mark-complete').forEach(btn => {
-        const page = btn.dataset.page;
-        if (getProgress(page)) {
-            btn.classList.add('completed');
-            btn.textContent = '✓ Completed';
-        }
-
-        btn.addEventListener('click', function () {
-            const page = this.dataset.page;
-            const completed = !getProgress(page);
-            saveProgress(page, completed);
-            this.classList.toggle('completed');
-            this.textContent = completed ? '✓ Completed' : 'Mark as Complete';
-            updateProgressBar();
-        });
-    });
-});
-
-
+// Handled by ~/js/progress.js (unified theme + progress engine).
+// Legacy helpers getProgress() / saveProgress() remain available there.
 
 // ===== NEWSLETTER FORM =====
 document.addEventListener('DOMContentLoaded', function () {

@@ -1,0 +1,318 @@
+@page
+@model CheatSheetModel
+@{
+    ViewData["Title"] = "C# Cheat Sheet - 24 Copy-Paste Recipes";
+}
+
+<!-- ===== HERO ===== -->
+<section class="cs-hero" data-aos="fade-up">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-9 mx-auto text-center">
+                <span class="cs-badge mb-3 d-inline-block">
+                    <i class="fas fa-code me-2"></i>Developer Quick Reference
+                </span>
+                <h1 class="display-4 fw-bold text-white mb-3">
+                    The <span class="cs-accent">C# Cheat Sheet</span>
+                </h1>
+                <p class="cs-lead mb-4">
+                    Twenty-four battle-tested snippets for everyday C# — from LINQ and pattern matching
+                    to async/await, Razor Pages, and EF Core. Search, filter, and copy in one click.
+                </p>
+                <div class="cs-search-wrap mx-auto">
+                    <i class="fas fa-search cs-search-icon"></i>
+                    <input type="search" id="csSearch" class="form-control cs-search"
+                           placeholder="Try 'LINQ', 'async', 'switch', 'parameterized'..."
+                           aria-label="Search snippets" autocomplete="off">
+                    <kbd class="cs-kbd">/</kbd>
+                </div>
+                <div class="cs-hero-stats mt-4">
+                    <span><i class="fas fa-layer-group me-1"></i>@Model.Categories.Count categories</span>
+                    <span><i class="fas fa-file-code me-1"></i>@Model.Snippets.Count snippets</span>
+                    <span><i class="fas fa-copy me-1"></i>One-click copy</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FILTERS + GRID ===== -->
+<section class="container py-5">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" data-aos="fade-up">
+        <div class="cs-filters" id="csFilters" role="group" aria-label="Filter by category">
+            <button type="button" class="cs-pill active" data-filter="all">
+                <i class="fas fa-th me-1"></i>All <span class="cs-pill-count">@Model.Snippets.Count</span>
+            </button>
+            @foreach (var category in Model.Categories)
+            {
+                var count = Model.Snippets.Count(s => s.Category == category.Name);
+                <button type="button" class="cs-pill" data-filter="@category.Name">
+                    <i class="fas @category.Icon me-1"></i>@category.Name <span class="cs-pill-count">@count</span>
+                </button>
+            }
+        </div>
+        <span class="cs-results text-muted small" id="csResults">Showing @Model.Snippets.Count snippets</span>
+    </div>
+
+    <div class="row g-4" id="csGrid">
+        @foreach (var snippet in Model.Snippets)
+        {
+            var category = Model.Categories.First(c => c.Name == snippet.Category);
+            var levelClass = snippet.Level switch
+            {
+                "Beginner" => "bg-success",
+                "Intermediate" => "bg-primary",
+                "Advanced" => "bg-danger",
+                _ => "bg-warning text-dark"
+            };
+            <div class="col-md-6 col-xl-4 cs-item" data-category="@snippet.Category" data-aos="fade-up">
+                <article class="cs-card h-100 d-flex flex-column">
+                    <div class="cs-card-head d-flex align-items-start justify-content-between gap-2">
+                        <span class="cs-category-tag"><i class="fas @category.Icon me-1"></i>@snippet.Category</span>
+                        <span class="badge @levelClass cs-level">@snippet.Level</span>
+                    </div>
+                    <h5 class="cs-card-title mt-3 mb-1">@snippet.Title</h5>
+                    <p class="cs-card-summary mb-3">@snippet.Summary</p>
+                    <div class="cs-code-window mt-auto">
+                        <div class="cs-code-bar">
+                            <div class="cs-dots"><span></span><span></span><span></span></div>
+                            <span class="cs-code-label">C#</span>
+                            <button type="button" class="cs-copy-btn" title="Copy snippet" aria-label="Copy @snippet.Title">
+                                <i class="fas fa-copy"></i><span>Copy</span>
+                            </button>
+                        </div>
+                        <pre class="cs-code mb-0"><code>@snippet.Code</code></pre>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+
+    <div class="cs-empty text-center py-5 d-none" id="csEmpty">
+        <i class="fas fa-magnifying-glass fa-3x text-muted mb-3 d-block"></i>
+        <h5 class="fw-bold">No snippets found</h5>
+        <p class="text-muted mb-3">Try a different keyword or clear the category filter.</p>
+        <button type="button" class="btn btn-primary" id="csReset">Show all snippets</button>
+    </div>
+
+    <!-- ===== NEXT STEPS ===== -->
+    <div class="cs-cta mt-5 p-4 p-md-5 rounded-4 text-center" data-aos="fade-up">
+        <h3 class="fw-bold mb-2"><i class="fas fa-brain text-warning me-2"></i>Ready to test what you learned?</h3>
+        <p class="text-muted mb-4">Jump into a timed quiz blitz or solve a hands-on code challenge.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/QuizArena" class="btn btn-warning btn-lg px-4">
+                <i class="fas fa-bolt me-2"></i>Enter Quiz Arena
+            </a>
+            <a href="/Challenges" class="btn btn-outline-primary btn-lg px-4">
+                <i class="fas fa-puzzle-piece me-2"></i>Code Challenges
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cs-hero {
+        background: radial-gradient(circle at 20% 20%, rgba(255, 193, 7, 0.14), transparent 45%),
+                    linear-gradient(135deg, #1a1a2e 0%, #512BD4 55%, #0D6EFD 100%);
+        border-bottom: 3px solid rgba(255, 193, 7, 0.35);
+        margin-top: -40px;
+        padding-top: 100px;
+    }
+
+    .cs-badge {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #FFC107;
+        border-radius: 50px;
+        padding: 0.45rem 1.1rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+    }
+
+    .cs-accent { color: #FFC107; }
+    .cs-lead { color: rgba(255, 255, 255, 0.82); font-size: 1.1rem; max-width: 720px; margin-inline: auto; }
+
+    .cs-search-wrap { position: relative; max-width: 620px; }
+    .cs-search-icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #512BD4; z-index: 2; }
+    .cs-search {
+        border: none;
+        border-radius: 50px;
+        padding: 0.95rem 3.4rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        font-size: 1rem;
+    }
+        .cs-search:focus { box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.35), 0 12px 40px rgba(0, 0, 0, 0.25); }
+    .cs-kbd {
+        position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+        background: #eef0f6; color: #6c757d; border: 1px solid #d7dbe6;
+        border-radius: 6px; padding: 2px 8px; font-size: 0.8rem;
+    }
+
+    .cs-hero-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+    .cs-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cs-pill {
+        border: 1px solid #dfe3ee;
+        background: #fff;
+        color: #495057;
+        border-radius: 50px;
+        padding: 0.45rem 0.95rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.25s ease;
+        cursor: pointer;
+    }
+        .cs-pill:hover { border-color: #512BD4; color: #512BD4; transform: translateY(-2px); }
+        .cs-pill.active {
+            background: linear-gradient(135deg, #512BD4, #0D6EFD);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(81, 43, 212, 0.3);
+        }
+    .cs-pill-count { opacity: 0.7; font-size: 0.78rem; margin-left: 3px; }
+
+    .cs-card {
+        background: #fff;
+        border: 1px solid #e7eaf3;
+        border-radius: 16px;
+        padding: 1.35rem;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        overflow: hidden;
+    }
+        .cs-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(81, 43, 212, 0.35);
+            box-shadow: 0 18px 40px rgba(81, 43, 212, 0.12);
+        }
+    .cs-category-tag { color: #512BD4; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cs-level { font-size: 0.7rem; border-radius: 50px; padding: 0.35rem 0.6rem; }
+    .cs-card-title { font-size: 1.08rem; font-weight: 700; color: #1a1a2e; }
+    .cs-card-summary { font-size: 0.88rem; color: #6c757d; line-height: 1.55; }
+
+    .cs-code-window {
+        background: #0f172a;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #1e293b;
+    }
+    .cs-code-bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 0.55rem 0.8rem;
+        background: #16213e;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .cs-dots { display: flex; gap: 5px; }
+    .cs-dots span { width: 9px; height: 9px; border-radius: 50%; background: #ff5f56; }
+    .cs-dots span:nth-child(2) { background: #ffbd2e; }
+    .cs-dots span:nth-child(3) { background: #27c93f; }
+    .cs-code-label { color: #94a3b8; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; }
+    .cs-copy-btn {
+        margin-left: auto;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: #e2e8f0;
+        border-radius: 7px;
+        font-size: 0.74rem;
+        padding: 0.25rem 0.6rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+        .cs-copy-btn:hover { background: #512BD4; border-color: #512BD4; color: #fff; }
+        .cs-copy-btn.copied { background: #198754; border-color: #198754; color: #fff; }
+    .cs-code {
+        color: #e2e8f0;
+        font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+        font-size: 0.78rem;
+        line-height: 1.6;
+        padding: 0.95rem 1rem;
+        overflow-x: auto;
+        max-height: 265px;
+        tab-size: 4;
+    }
+
+    .cs-cta {
+        background: linear-gradient(135deg, rgba(81, 43, 212, 0.07), rgba(13, 110, 253, 0.07));
+        border: 1px solid rgba(81, 43, 212, 0.15);
+    }
+
+    @@media (max-width: 768px) {
+        .cs-hero { padding-top: 85px; }
+        .cs-hero h1 { font-size: 2rem; }
+        .cs-kbd { display: none; }
+        .cs-search { padding: 0.85rem 1.2rem 0.85rem 3rem; font-size: 0.92rem; }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        (function () {
+            const search = document.getElementById('csSearch');
+            const pills = Array.from(document.querySelectorAll('.cs-pill'));
+            const items = Array.from(document.querySelectorAll('.cs-item'));
+            const results = document.getElementById('csResults');
+            const empty = document.getElementById('csEmpty');
+            let activeCategory = 'all';
+
+            function applyFilters() {
+                const query = search.value.trim().toLowerCase();
+                let visible = 0;
+
+                items.forEach(item => {
+                    const matchesCategory = activeCategory === 'all' || item.dataset.category === activeCategory;
+                    const matchesQuery = !query || item.textContent.toLowerCase().includes(query);
+                    item.classList.toggle('d-none', !(matchesCategory && matchesQuery));
+                    if (matchesCategory && matchesQuery) visible++;
+                });
+
+                results.textContent = 'Showing ' + visible + ' of ' + items.length + ' snippets';
+                empty.classList.toggle('d-none', visible !== 0);
+            }
+
+            search.addEventListener('input', applyFilters);
+            pills.forEach(pill => pill.addEventListener('click', () => {
+                pills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeCategory = pill.dataset.filter;
+                applyFilters();
+            }));
+
+            document.getElementById('csReset').addEventListener('click', () => {
+                search.value = '';
+                activeCategory = 'all';
+                pills.forEach((p, i) => p.classList.toggle('active', i === 0));
+                applyFilters();
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === '/' && document.activeElement !== search && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+                    e.preventDefault();
+                    search.focus();
+                }
+            });
+
+            document.querySelectorAll('.cs-copy-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const code = btn.closest('.cs-code-window').querySelector('code').textContent;
+                    try {
+                        await navigator.clipboard.writeText(code);
+                    } catch (err) {
+                        const ta = document.createElement('textarea');
+                        ta.value = code;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                    }
+                    btn.classList.add('copied');
+                    btn.innerHTML = '<i class="fas fa-check me-1"></i>Copied!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        btn.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                    }, 1600);
+                });
+            });
+        })();
+    </script>
+}

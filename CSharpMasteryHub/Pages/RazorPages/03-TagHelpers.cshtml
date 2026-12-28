@@ -1,103 +1,48 @@
 ﻿@page
 @model TagHelpersModel
 @{
-    ViewData["Title"] = "Tag Helpers";
+    ViewData["Title"] = "Razor syntax, pages, and URLs";
 }
+<div class="container razor-course-page">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 3</li></ol></nav>
+            <article class="lesson-content">
+                <div class="razor-lesson-meta"><span>LESSON 03</span><span>Beginner</span><span>About 18 minutes</span></div>
+                <h1>Razor syntax, pages, and URLs</h1>
+                <p class="razor-lesson-lead">Connect the page you see to the C# code that prepares it. Learn how a page gets its address and how Razor shows a value.</p>
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-9">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/RazorPages">Razor Pages</a></li>
-                    <li class="breadcrumb-item active">Tag Helpers</li>
-                </ol>
-            </nav>
+                <h2>Connect the two files</h2>
+                <p>In <code>Index.cshtml</code>, the <code>@@page</code> line tells ASP.NET Core that this file is a page. The <code>@@model</code> line connects it to the matching C# PageModel class.</p>
+                <div class="razor-code-card"><div class="razor-code-title">Pages/Index.cshtml</div><pre><code>@@page
+@@model IndexModel
 
-            <div class="lesson-content">
-                <h1 class="display-4 mb-3">Tag Helpers</h1>
-                <div class="d-flex gap-3 mb-4">
-                    <span class="badge bg-warning text-dark">Intermediate</span>
-                    <span class="badge bg-info text-dark">20 min read</span>
-                    <span class="badge bg-primary">Lesson 3 of 8</span>
-                </div>
-
-                <h2>What are Tag Helpers?</h2>
-                <p>Tag Helpers are server-side components that participate in HTML rendering. They provide a more HTML-friendly way to generate dynamic content.</p>
-
-                <h2>Common Tag Helpers</h2>
-
-                <h3>Anchor Tag Helper</h3>
-                <pre><code>&lt;a asp-page="/Products/Details" asp-route-id="5"&gt;
-    View Product
-&lt;/a&gt;
-
-// Outputs: &lt;a href="/Products/Details/5"&gt;View Product&lt;/a&gt;</code></pre>
-
-                <h3>Form Tag Helper</h3>
-                <pre><code>&lt;form asp-page="/Products/Create" method="post"&gt;
-    &lt;!-- Form fields --&gt;
-&lt;/form&gt;
-
-// Outputs: &lt;form action="/Products/Create" method="post"&gt;</code></pre>
-
-                <h3>Input Tag Helper</h3>
-                <pre><code>&lt;input asp-for="Product.Name" /&gt;
-&lt;input asp-for="Product.Price" /&gt;
-&lt;textarea asp-for="Product.Description"&gt;&lt;/textarea&gt;
-
-// Generates appropriate input types with value binding</code></pre>
-
-                <h3>Label Tag Helper</h3>
-                <pre><code>&lt;label asp-for="Product.Name"&gt;&lt;/label&gt;
-// Outputs: &lt;label for="Product_Name"&gt;Name&lt;/label&gt;</code></pre>
-
-                <h3>Select Tag Helper</h3>
-                <pre><code>&lt;select asp-for="Product.CategoryId" asp-items="Model.Categories"&gt;
-&lt;/select&gt;</code></pre>
-
-                <h3>Validation Tag Helpers</h3>
-                <pre><code>&lt;span asp-validation-for="Product.Name" class="text-danger"&gt;&lt;/span&gt;
-&lt;div asp-validation-summary="ModelOnly" class="text-danger"&gt;&lt;/div&gt;</code></pre>
-
-                <h2>Custom Tag Helpers</h2>
-                <pre><code>// TagHelpers/EmailTagHelper.cs
-public class EmailTagHelper : TagHelper
+&lt;h1&gt;Welcome!&lt;/h1&gt;
+&lt;p&gt;Today is @@Model.Today.&lt;/p&gt;</code></pre></div>
+                <div class="razor-code-card"><div class="razor-code-title">Pages/Index.cshtml.cs</div><pre><code>public class IndexModel : PageModel
 {
-    public string Address { get; set; }
-    
-    public override void Process(TagHelperContext context, TagHelperOutput output)
+    public string Today { get; private set; } = "";
+
+    public void OnGet()
     {
-        output.TagName = "a";
-        output.Attributes.SetAttribute("href", $"mailto:{Address}");
-        output.Content.SetContent(Address);
+        Today = DateTime.Today.ToShortDateString();
     }
-}
+}</code></pre></div>
+                <p><code>OnGet</code> runs when someone opens the page with a normal browser request. <code>Model.Today</code> prints the value prepared by the PageModel.</p>
 
-// Usage
-&lt;email address="support@example.com"&gt;&lt;/email&gt;</code></pre>
+                <h2>How does a URL find a page?</h2>
+                <p>By default, the folders under <code>Pages</code> help make the address. For example:</p>
+                <div class="razor-code-card"><div class="razor-code-title">Page file → browser address</div><pre><code>Pages/Index.cshtml             → /
+Pages/About.cshtml             → /About
+Pages/Products/Index.cshtml    → /Products
+Pages/Products/Details.cshtml  → /Products/Details</code></pre></div>
+                <p>A route can also include a value such as an ID. The next lessons will show how to use route values in a form and a database page.</p>
 
-                <div class="card bg-info bg-opacity-10 mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="fas fa-key me-2"></i>Key Takeaway</h5>
-                        <p>Tag Helpers provide a clean, HTML-friendly way to generate dynamic content in Razor Pages.</p>
-                    </div>
-                </div>
-
-                <div class="mt-5 d-flex justify-content-between">
-                    <a href="/RazorPages/02-PageModelAndRouting" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>Previous Lesson
-                    </a>
-                    <a href="/RazorPages/04-FormsAndModelBinding" class="btn btn-primary-custom">
-                        Next Lesson <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
-            </div>
+                <div class="razor-callout"><strong>Razor's @@ symbol</strong><p>In a page, a single <code>@@</code> starts C# code. For example, <code>@@Model.Today</code> prints a value. In a C# file, you do not need the extra Razor symbol.</p></div>
+                <section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a <code>Message</code> property to your PageModel.</li><li>Give it a friendly message inside <code>OnGet</code>.</li><li>Print the property in your page using <code>@@Model.Message</code>.</li></ol></section>
+                <div class="razor-page-next"><a href="/RazorPages/02-PageModelAndRouting"><i class="fas fa-arrow-left"></i> Previous: create your app</a><a href="/RazorPages/04-FormsAndModelBinding">Next: forms <i class="fas fa-arrow-right"></i></a></div>
+            </article>
         </div>
-        <div class="col-lg-3">
-            @await Html.PartialAsync("_SidebarNav", Model.SidebarNav)
-        </div>
+        <aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside>
     </div>
 </div>
-@await Html.PartialAsync("_QuizButton", "RazorPages_Lesson3")

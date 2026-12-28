@@ -1,0 +1,36 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Handle errors and keep useful logs";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 14</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 14</span><span>Advanced</span><span>About 18 minutes</span></div>
+<h1>Handle errors and keep useful logs</h1>
+<p class="razor-lesson-lead">Errors happen in every app. Give visitors a calm message and keep a useful record that helps you find the problem.</p>
+<h2>Show a friendly error page</h2>
+<p>During development, detailed errors help you learn. On a published website, use a general error page instead of showing private server details to everyone.</p>
+<div class="razor-code-card"><div class="razor-code-title">Program.cs — common production setup</div><pre><code>if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}</code></pre></div>
+<h2>Write a log message</h2>
+<p>ASP.NET Core can provide a logger to your PageModel. Use a message that helps you understand what happened without writing private data.</p>
+<div class="razor-code-card"><div class="razor-code-title">PageModel logging</div><pre><code>private readonly ILogger&lt;IndexModel&gt; _logger;
+
+public IndexModel(ILogger&lt;IndexModel&gt; logger)
+{
+    _logger = logger;
+}
+
+public void OnGet()
+{
+    _logger.LogInformation("The home page was opened.");
+}</code></pre></div>
+<p>Use <code>LogInformation</code> for normal events, <code>LogWarning</code> for something unexpected, and <code>LogError</code> for a failure that needs attention.</p>
+<div class="razor-callout"><strong>Never log secrets</strong><p>Do not write passwords, access tokens, or full payment details to logs. Logs may be stored and read by other people who support the app.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add an information log when a task is saved.</li><li>Add an error log if the database save fails.</li><li>Make sure the message does not contain a password or private form value.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/13-FileUploads"><i class="fas fa-arrow-left"></i> Previous: file uploads</a><a href="/RazorPages/15-AsyncAndHttp">Next: async pages <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

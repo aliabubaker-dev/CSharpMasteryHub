@@ -1,0 +1,37 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Save form answers to a database";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 9</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 09</span><span>Intermediate</span><span>About 20 minutes</span></div>
+<h1>Save form answers to a database</h1>
+<p class="razor-lesson-lead">After a form passes validation, you can save its answer so the app remembers it later. This lesson joins the form and database ideas from the Razor Pages course.</p>
+<h2>Connect a valid form to EF Core</h2>
+<p>Inject your database context into the PageModel. Add the new entity, save changes, and redirect to a page that confirms the result.</p>
+<div class="razor-code-card"><div class="razor-code-title">Save a request</div><pre><code>[BindProperty]
+public RequestInput Input { get; set; } = new();
+
+public async Task&lt;IActionResult&gt; OnPostAsync()
+{
+    if (!ModelState.IsValid)
+        return Page();
+
+    var request = new ContactRequest
+    {
+        Name = Input.Name,
+        Email = Input.Email,
+        Message = Input.Message
+    };
+
+    _db.ContactRequests.Add(request);
+    await _db.SaveChangesAsync();
+    return RedirectToPage("Thanks");
+}</code></pre></div>
+<p>Only copy values the visitor is allowed to set. The database can set its own ID, owner, or creation time.</p>
+<div class="razor-callout"><strong>Save only valid data</strong><p>Always check the model first. If values are not valid, return the page so the visitor can correct the form.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Make a form with a title and a message.</li><li>Validate both fields.</li><li>Save a valid request and show a thank-you page.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/08-ListsAndChoices"><i class="fas fa-arrow-left"></i> Previous: choices and lists</a><a href="/FormsMastery/10-UpdateDeleteAndRedirect">Next: edit and confirm saves <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

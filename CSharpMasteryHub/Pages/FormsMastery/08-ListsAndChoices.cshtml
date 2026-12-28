@@ -1,0 +1,24 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Dropdowns, checkboxes, and lists";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 8</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 08</span><span>Intermediate</span><span>About 20 minutes</span></div>
+<h1>Dropdowns, checkboxes, and lists</h1>
+<p class="razor-lesson-lead">Some questions need a choice instead of a text box. Choose the field that makes the answer easiest to understand.</p>
+<h2>One choice or many?</h2>
+<ul><li>Use a dropdown for one choice from a longer list.</li><li>Use radio buttons when the visitor picks one of a few choices.</li><li>Use checkboxes when the visitor can pick several choices.</li></ul>
+<div class="razor-code-card"><div class="razor-code-title">A dropdown backed by a PageModel list</div><pre><code>&lt;label asp-for="Input.CategoryId"&gt;Category&lt;/label&gt;
+&lt;select asp-for="Input.CategoryId" asp-items="Model.CategoryOptions"&gt;
+    &lt;option value=""&gt;Choose a category&lt;/option&gt;
+&lt;/select&gt;</code></pre></div>
+<p>Build the options in the PageModel and send them to the page. Check on the server that the chosen ID is real and that the visitor is allowed to use it.</p>
+<h2>Many answers in one form</h2>
+<p>For a list of repeated fields, make sure each input has a name that points to the right item. For a beginner project, it is often easier to add one row at a time instead of building a complex dynamic form.</p>
+<div class="razor-callout"><strong>Do not trust an ID just because it came from a dropdown</strong><p>A visitor can change a submitted value. Confirm that the selected category or item exists and is allowed for this user.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a dropdown with three categories.</li><li>Add a radio group for a contact preference.</li><li>Add a checkbox that asks for permission to contact the visitor.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/07-ValidationFeedback"><i class="fas fa-arrow-left"></i> Previous: validation messages</a><a href="/FormsMastery/09-SavingFormData">Next: save form answers <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

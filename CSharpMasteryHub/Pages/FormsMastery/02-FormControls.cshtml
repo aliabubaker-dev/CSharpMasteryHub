@@ -1,0 +1,23 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Text boxes, buttons, and labels";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 2</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 02</span><span>Beginner</span><span>About 16 minutes</span></div>
+<h1>Text boxes, buttons, and labels</h1>
+<p class="razor-lesson-lead">Choose a field that fits the answer. Good labels and simple grouping make a form easier for everyone to use.</p>
+<h2>Pick the right field</h2>
+<ul><li><code>text</code> for a name or short answer.</li><li><code>email</code> for an email address. Phones can show a helpful keyboard.</li><li><code>number</code> for a number, such as an amount.</li><li><code>date</code> for a date.</li><li><code>checkbox</code> when someone can select more than one choice.</li><li><code>radio</code> when someone picks one choice from a small group.</li><li><code>select</code> when someone chooses one item from a longer list.</li></ul>
+<h2>Always give a field a label</h2>
+<div class="razor-code-card"><div class="razor-code-title">Plain HTML</div><pre><code>&lt;label for="email"&gt;Your email address&lt;/label&gt;
+&lt;input id="email" name="Email" type="email" /&gt;
+
+&lt;button type="submit"&gt;Send message&lt;/button&gt;</code></pre></div>
+<p>The label's <code>for</code> value must match the input's <code>id</code>. In Razor Pages, Tag Helpers can create this connection for you.</p>
+<div class="razor-callout"><strong>Make the page friendly</strong><p>Put fields in a clear order. Say which fields are required. Do not ask for information you do not really need.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Sketch a form for a visitor to request a callback.</li><li>Choose a field type for the name, phone, best time, and contact preference.</li><li>Write a clear label for each field.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/01-UnderstandingForms"><i class="fas fa-arrow-left"></i> Previous: how forms work</a><a href="/FormsMastery/03-GetAndPost">Next: GET and POST <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

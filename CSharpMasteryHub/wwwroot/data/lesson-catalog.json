@@ -152,42 +152,28 @@
                     ]
     },
     {
-        "slug":  "RazorPages",
-        "title":  "ASP.NET Core Razor Pages",
-        "lessons":  [
-                        {
-                            "url":  "/RazorPages/01-MvcVsRazorPages",
-                            "title":  "MVC vs Razor Pages"
-                        },
-                        {
-                            "url":  "/RazorPages/02-PageModelAndRouting",
-                            "title":  "PageModel and Routing"
-                        },
-                        {
-                            "url":  "/RazorPages/03-TagHelpers",
-                            "title":  "Tag Helpers"
-                        },
-                        {
-                            "url":  "/RazorPages/04-FormsAndModelBinding",
-                            "title":  "Forms and Model Binding"
-                        },
-                        {
-                            "url":  "/RazorPages/05-ValidationDataAnnotations",
-                            "title":  "Validation and Data Annotations"
-                        },
-                        {
-                            "url":  "/RazorPages/06-PartialsAndLayouts",
-                            "title":  "Partials and Layouts"
-                        },
-                        {
-                            "url":  "/RazorPages/07-DependencyInjection",
-                            "title":  "Dependency Injection in Razor Pages"
-                        },
-                        {
-                            "url":  "/RazorPages/08-FullCrudProject",
-                            "title":  "Full CRUD Project with Razor Pages"
-                        }
-                    ]
+        "slug": "RazorPages",
+        "title": "ASP.NET Core Razor Pages — Beginner to Advanced",
+        "lessons": [
+            { "url": "/RazorPages/01-MvcVsRazorPages", "title": "What Razor Pages are" },
+            { "url": "/RazorPages/02-PageModelAndRouting", "title": "Create your first web app" },
+            { "url": "/RazorPages/03-TagHelpers", "title": "Razor syntax, pages, and URLs" },
+            { "url": "/RazorPages/04-FormsAndModelBinding", "title": "Forms and model binding" },
+            { "url": "/RazorPages/05-ValidationDataAnnotations", "title": "Check user input" },
+            { "url": "/RazorPages/06-PartialsAndLayouts", "title": "Layouts, shared parts, and styles" },
+            { "url": "/RazorPages/07-DependencyInjection", "title": "Databases and EF Core" },
+            { "url": "/RazorPages/08-FullCrudProject", "title": "Build a small CRUD app" },
+            { "url": "/RazorPages/09-SearchAndPaging", "title": "Search, sort, and page results" },
+            { "url": "/RazorPages/10-TempDataAndState", "title": "TempData, session, and cookies" },
+            { "url": "/RazorPages/11-LoginAndAuthorization", "title": "Login and control access" },
+            { "url": "/RazorPages/12-WebSecurity", "title": "Keep your web app safer" },
+            { "url": "/RazorPages/13-FileUploads", "title": "Upload and download files" },
+            { "url": "/RazorPages/14-ErrorsAndLogging", "title": "Handle errors and keep useful logs" },
+            { "url": "/RazorPages/15-AsyncAndHttp", "title": "Async pages and web requests" },
+            { "url": "/RazorPages/16-TestingRazorPages", "title": "Test your Razor Pages app" },
+            { "url": "/RazorPages/17-PublishRazorPages", "title": "Publish your website" },
+            { "url": "/RazorPages/18-CapstoneAndNextSteps", "title": "Capstone: build a small website" }
+        ]
     },
     {
         "slug":  "AspNetCoreRestApis",
@@ -656,5 +642,27 @@
                             "title":  "NuGet Packages"
                         }
                     ]
+    },
+    {
+        "slug": "FormsMastery",
+        "title": "Forms Mastery — ASP.NET Core Razor Pages",
+        "lessons": [
+            { "url": "/FormsMastery/01-UnderstandingForms", "title": "How forms work" },
+            { "url": "/FormsMastery/02-FormControls", "title": "Text boxes, buttons, and labels" },
+            { "url": "/FormsMastery/03-GetAndPost", "title": "GET and POST, simply explained" },
+            { "url": "/FormsMastery/04-RazorPageForms", "title": "Make your first Razor Pages form" },
+            { "url": "/FormsMastery/05-ModelBindingAndHandlers", "title": "Receive form values in C#" },
+            { "url": "/FormsMastery/06-InputModelsAndValidation", "title": "Make form rules" },
+            { "url": "/FormsMastery/07-ValidationFeedback", "title": "Show helpful validation messages" },
+            { "url": "/FormsMastery/08-ListsAndChoices", "title": "Dropdowns, checkboxes, and lists" },
+            { "url": "/FormsMastery/09-SavingFormData", "title": "Save form answers to a database" },
+            { "url": "/FormsMastery/10-UpdateDeleteAndRedirect", "title": "Edit, delete, and confirm saves" },
+            { "url": "/FormsMastery/11-SecureForms", "title": "Protect forms and user data" },
+            { "url": "/FormsMastery/12-FileUploadForms", "title": "Build a safe file upload form" },
+            { "url": "/FormsMastery/13-MultiStepForms", "title": "Build a multi-step form" },
+            { "url": "/FormsMastery/14-AjaxAndProgressiveEnhancement", "title": "Forms with JavaScript" },
+            { "url": "/FormsMastery/15-TestingForms", "title": "Test your forms" },
+            { "url": "/FormsMastery/16-AccessibleFormsCapstone", "title": "Capstone: a polished request form" }
+        ]
     }
 ]

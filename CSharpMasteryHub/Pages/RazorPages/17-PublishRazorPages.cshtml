@@ -1,0 +1,22 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Publish your website";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 17</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 17</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Publish your website</h1>
+<p class="razor-lesson-lead">Publishing prepares your app so it can run on a web host. The steps are build, test, publish, and configure the live app safely.</p>
+<h2>Make a Release build</h2>
+<p>Run these commands in the project folder. They create a publish folder with the files your host needs.</p>
+<div class="razor-code-card"><div class="razor-code-title">Terminal</div><pre><code>dotnet test
+dotnet publish -c Release -o ./publish</code></pre></div>
+<h2>Set live settings safely</h2>
+<ul><li>Use a real database and a strong connection string provided by your host.</li><li>Set the app to Production so visitors do not see development error pages.</li><li>Use HTTPS and store secrets in protected environment settings, not in source files.</li><li>Check logs after the app starts and test the important pages.</li></ul>
+<p>A host may offer a Git connection, an app service, or a container. Follow its current guide for the exact deploy steps; hosting screens can change.</p>
+<div class="razor-callout"><strong>Do not publish your local secrets</strong><p>Before you upload or commit files, make sure passwords, private keys, and real connection strings are not included.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Run <code>dotnet test</code>.</li><li>Publish to a local folder using Release mode.</li><li>Review the output and write down which setting your live host must provide.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/16-TestingRazorPages"><i class="fas fa-arrow-left"></i> Previous: testing</a><a href="/RazorPages/18-CapstoneAndNextSteps">Next: capstone project <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

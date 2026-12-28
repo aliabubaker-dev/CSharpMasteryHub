@@ -1,0 +1,19 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Capstone: a polished request form";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 16</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 16</span><span>Advanced</span><span>About 26 minutes</span></div>
+<h1>Capstone: a polished request form</h1>
+<p class="razor-lesson-lead">Put the course together by building a request form that is clear, checked, saved, secure, and comfortable to use.</p>
+<h2>Build the project in small steps</h2>
+<div class="razor-capstone-list"><div><span>1</span><strong>Plan the questions</strong><p>Ask only for the information your request really needs.</p></div><div><span>2</span><strong>Build the page</strong><p>Add labels, fields, a submit button, and a clear form layout.</p></div><div><span>3</span><strong>Bind and validate</strong><p>Use an input model, validation rules, and helpful error messages.</p></div><div><span>4</span><strong>Save safely</strong><p>Check sign-in and permission, then save allowed values to the database.</p></div><div><span>5</span><strong>Test and finish</strong><p>Test good and bad answers, check keyboard access, and publish the app.</p></div></div>
+<h2>Make the form easier for people</h2>
+<ul><li>Use a visible label for every field.</li><li>Put related questions together with a clear heading.</li><li>Show errors next to the field and in a summary.</li><li>Let someone use the form with a keyboard.</li><li>Keep the visitor's good answers when another answer needs fixing.</li></ul>
+<section class="razor-practice"><h2>Your final checklist</h2><ol><li>Can a new person complete the form without asking you what a field means?</li><li>Does the server reject bad values and save good ones?</li><li>Can the visitor see a clear success message after sending?</li><li>Are access checks, anti-forgery, and tests in place?</li></ol></section>
+<div class="razor-callout"><strong>You have the full form workflow now</strong><p>Read the form, choose controls, receive values, validate, save, protect, test, and improve it. Use these steps every time you make a new form.</p></div>
+<div class="razor-page-next"><a href="/FormsMastery/15-TestingForms"><i class="fas fa-arrow-left"></i> Previous: test your forms</a><a href="/FormsMastery">Back to Forms Mastery <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

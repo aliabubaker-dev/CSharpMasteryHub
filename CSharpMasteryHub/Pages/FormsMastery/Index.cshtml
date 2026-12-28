@@ -1,0 +1,54 @@
+@page
+@model FormsMasteryIndexModel
+@{
+    ViewData["Title"] = "Forms Mastery — Learn Web Forms from Start to Finish";
+}
+<div class="container razor-course-page">
+    <section class="razor-course-hero">
+        <div class="razor-course-hero-copy">
+            <span class="razor-course-eyebrow"><i class="fas fa-rectangle-list"></i> Special learning path</span>
+            <h1>Build forms with <span>confidence</span></h1>
+            <p>Forms can feel tricky. This course starts with simple text boxes and buttons, then shows you how to receive, check, save, secure, and test the answers in ASP.NET Core Razor Pages.</p>
+            <div class="razor-course-hero-actions">
+                <a class="razor-course-button" href="@Model.Lessons[0].Url">Start lesson 1 <i class="fas fa-arrow-right"></i></a>
+                <span><i class="fas fa-check-circle"></i> 16 lessons · simple English · practice each step</span>
+            </div>
+        </div>
+        <div class="razor-course-hero-art" aria-hidden="true">
+            <div class="razor-art-orbit razor-orbit-one"></div><div class="razor-art-orbit razor-orbit-two"></div>
+            <div class="razor-art-window">
+                <div class="razor-art-bar"><span></span><span></span><span></span><b>Pages/Request.cshtml</b></div>
+                <div class="razor-art-code"><i>&lt;label</i> for="email"&gt;<br />&nbsp; Your email<br /><i>&lt;/label&gt;</i><br /><i>&lt;input</i> type="email" /&gt;</div>
+                <div class="razor-art-preview"><span>FORM CHECK</span><strong>Looks good!</strong><small>One clear step at a time.</small></div>
+            </div>
+            <div class="razor-art-badge"><i class="fas fa-check-double"></i> Learn, practice, pass</div>
+        </div>
+    </section>
+
+    <section class="razor-course-overview" aria-label="Forms course progress">
+        <div class="razor-overview-icon"><i class="fas fa-list-check"></i></div>
+        <div class="razor-overview-copy"><strong>Your Forms Mastery progress</strong><span>Finish a lesson and pass its check to open the next one.</span></div>
+        <div class="razor-overview-progress" role="status" aria-live="polite"><strong id="razorCourseProgressCount">0 / @Model.Lessons.Count</strong><span>checks passed</span></div>
+        <div class="razor-overview-track"><span id="razorCourseProgressBar"></span></div>
+    </section>
+
+    <section class="razor-course-map" aria-labelledby="forms-map-heading">
+        <div class="razor-map-heading">
+            <div><span class="razor-course-eyebrow">Follow every step</span><h2 id="forms-map-heading">Your Forms Mastery course</h2><p>Each lesson teaches one part of building forms. Read it, try the practice, then pass the short check to continue.</p></div>
+        </div>
+        <div class="razor-map-message" data-forms-course-message aria-live="polite"></div>
+        <div class="row g-3">
+            @foreach (var lesson in Model.Lessons)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <a class="razor-lesson-card" data-forms-course-link href="@lesson.Url" data-lesson-number="@lesson.Number" aria-disabled="@(lesson.Number == 1 ? "false" : "true")">
+                        <div class="razor-lesson-card-top"><span class="razor-lesson-number">@lesson.Number.ToString("00")</span><span class="razor-lesson-level">@lesson.Stage</span><i class="fas fa-lock razor-lesson-lock" aria-hidden="true"></i><i class="fas fa-circle-check razor-lesson-passed" aria-hidden="true"></i></div>
+                        <h3>@lesson.Title</h3><p>@lesson.Summary</p>
+                        <div class="razor-lesson-card-foot"><span><i class="far fa-clock"></i> @lesson.Minutes min</span><span class="razor-lesson-card-status">Locked</span></div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+    <section class="razor-course-tip"><div class="razor-course-tip-icon"><i class="fas fa-heart"></i></div><div><strong>Forms are a skill you can practice</strong><p>It is normal to feel unsure at first. Learn the small pieces, test one thing at a time, and use the messages the app gives you to improve your form.</p></div></section>
+</div>

@@ -1,0 +1,21 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Keep your web app safer";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 12</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 12</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Keep your web app safer</h1>
+<p class="razor-lesson-lead">A few good habits protect visitors and their information. Use the built-in ASP.NET Core protections and check every value that comes from a visitor.</p>
+<h2>Three useful rules</h2>
+<ol class="razor-steps"><li><strong>Check input on the server.</strong> Use validation attributes and check <code>ModelState.IsValid</code>.</li><li><strong>Keep commands and data separate.</strong> EF Core uses parameters for database values; do not build SQL by joining visitor text into a command.</li><li><strong>Keep secrets out of code.</strong> Use User Secrets while developing and secure environment settings when published.</li></ol>
+<h2>Razor encodes values by default</h2>
+<p>When Razor prints a normal string, it encodes special HTML characters. This helps keep text from being treated as page markup. Avoid <code>Html.Raw</code> for text a visitor can change.</p>
+<div class="razor-code-card"><div class="razor-code-title">Good: let Razor encode text</div><pre><code>&lt;p&gt;Welcome, @@Model.DisplayName&lt;/p&gt;</code></pre></div>
+<p>Razor Pages forms include anti-forgery protection with the Form Tag Helper. Keep it enabled on forms that change data. Use HTTPS on a real website and do not write passwords or tokens into logs.</p>
+<div class="razor-callout"><strong>Do not hide sensitive errors from yourself</strong><p>Show visitors a helpful message, but record enough safe information in server logs to investigate. Never put passwords, tokens, or private form values in those logs.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Check that every create or edit handler validates its model.</li><li>Search your code for <code>Html.Raw</code> and make sure it is not used on visitor text.</li><li>Move a sample connection string into development User Secrets.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/11-LoginAndAuthorization"><i class="fas fa-arrow-left"></i> Previous: login and access</a><a href="/RazorPages/13-FileUploads">Next: files <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

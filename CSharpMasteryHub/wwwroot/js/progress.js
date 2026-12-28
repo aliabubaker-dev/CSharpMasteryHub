@@ -14,6 +14,7 @@
     const MIGRATED_KEY = 'cmhProgressMigrated';
     const AUTO_KEY = 'cmhAutoComplete';
     const THEME_KEY = 'cmhTheme';
+    const GATED_TOPICS = new Set(['RazorPages', 'FormsMastery']);
 
     // ===== STORAGE HELPERS =====
     function readJson(key, fallback) {
@@ -149,6 +150,10 @@
     function setTopicDone(slug, done) {
         const topic = catalog.byTopic[slug];
         if (!topic) return;
+        if (GATED_TOPICS.has(slug) && done) {
+            showToast('Pass each lesson check to complete this course.');
+            return;
+        }
         topic.lessons.forEach(lesson => setDone(lesson.url, done, true));
         refreshAll();
         showToast((done ? '✓ Completed: ' : 'Cleared: ') + topic.title);
@@ -258,6 +263,7 @@
                     store = {};
                     writeJson(PROGRESS_KEY, store);
                     writeJson(LEGACY_KEY, {});
+                    document.dispatchEvent(new CustomEvent('cmh:progressreset'));
                     refreshAll();
                     showToast('Progress reset');
                 }
@@ -280,10 +286,16 @@
                     '</div>';
 
                 row.querySelector('.cmh-topic-name').textContent = topic.title;
-                row.querySelector('.cmh-btn-section').addEventListener('click', () => {
+                const sectionButton = row.querySelector('.cmh-btn-section');
+                sectionButton.addEventListener('click', () => {
                     const ts = topicStats(topic.slug);
                     setTopicDone(topic.slug, !ts.done);
                 });
+                if (GATED_TOPICS.has(topic.slug)) {
+                    sectionButton.disabled = true;
+                    sectionButton.title = 'Pass each lesson check to complete this course';
+                    sectionButton.textContent = 'Pass lesson checks';
+                }
                 grid.appendChild(row);
             });
 
@@ -305,7 +317,12 @@
             row.querySelector('.cmh-topic-status').textContent = ts.done ? '✓ Section complete' : (ts.pct > 0 ? ts.pct + '% done' : 'Not started');
             const btn = row.querySelector('.cmh-btn-section');
             btn.classList.toggle('done', ts.done);
-            btn.textContent = ts.done ? '✓ Completed — undo' : 'Mark section done';
+            if (GATED_TOPICS.has(slug)) {
+                btn.disabled = true;
+                btn.textContent = ts.done ? '✓ Tests passed' : 'Pass lesson checks';
+            } else {
+                btn.textContent = ts.done ? '✓ Completed — undo' : 'Mark section done';
+            }
         });
 
         // Path cards on homepage get a "Done" badge when their topic is 100% complete
@@ -361,7 +378,13 @@
                 '<button type="button" class="cmh-btn-section' + (done ? ' done' : '') + '">' +
                     (done ? '<i class="fas fa-check me-1"></i>Section complete — undo' : '<i class="fas fa-check-circle me-1"></i>Mark section done') +
                 '</button>';
-            meta.querySelector('.cmh-btn-section').addEventListener('click', () => setTopicDone(slug, !done));
+            const sectionButton = meta.querySelector('.cmh-btn-section');
+            if (GATED_TOPICS.has(slug)) {
+                sectionButton.disabled = true;
+                sectionButton.title = 'Pass each lesson check to complete this course';
+                sectionButton.innerHTML = '<i class="fas fa-lock me-1"></i>Pass lesson checks';
+            }
+            sectionButton.addEventListener('click', () => setTopicDone(slug, !done));
         }
 
         // Badge completed lesson cards
@@ -407,7 +430,7 @@
 
     function renderDock() {
         let dock = document.getElementById('cmhLessonDock');
-        if (!currentLesson) {
+        if (!currentLesson || GATED_TOPICS.has(currentLesson.topicSlug)) {
             if (dock) dock.remove();
             return;
         }
@@ -476,7 +499,7 @@
     }
 
     function setupAutoComplete() {
-        if (!currentLesson || !autoCompleteEnabled()) return;
+        if (!currentLesson || GATED_TOPICS.has(currentLesson.topicSlug) || !autoCompleteEnabled()) return;
         if (isDone(currentUrl)) return;
 
         let fired = false;

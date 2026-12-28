@@ -1,0 +1,20 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Capstone project and next steps";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 18</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 18</span><span>Advanced</span><span>About 30 minutes</span></div>
+<h1>Capstone: build a small website</h1>
+<p class="razor-lesson-lead">You have gone from the first web page to data, forms, security, testing, and publishing. Now bring those ideas together in one finished project.</p>
+<h2>Build a simple task website</h2>
+<p>Make a small app where a signed-in person can keep a list of tasks. Keep the first version simple, then add improvements.</p>
+<div class="razor-capstone-list"><div><span>1</span><strong>Make the pages</strong><p>Home, task list, add task, edit task, and task details.</p></div><div><span>2</span><strong>Save the data</strong><p>Use a model, EF Core, a database, and migrations.</p></div><div><span>3</span><strong>Check each form</strong><p>Add validation and show helpful messages.</p></div><div><span>4</span><strong>Protect the app</strong><p>Add login and make each user see only their own tasks.</p></div><div><span>5</span><strong>Finish carefully</strong><p>Add tests, logs, settings, and a published version.</p></div></div>
+<h2>Before calling it finished</h2>
+<ul><li>Can a new visitor understand what the site does?</li><li>Do empty and incorrect form values get a kind message?</li><li>Can a signed-out visitor open a private page?</li><li>Do your tests pass and your live settings avoid source control?</li></ul>
+<div class="razor-callout"><strong>You do not need to know everything now</strong><p>Keep this course as a map. Build one small feature at a time, read the error messages, and revisit lessons when you need them.</p></div>
+<section class="razor-practice"><h2>Your next step</h2><ol><li>Write down the three pages your app needs first.</li><li>Build and run the first page.</li><li>Add one feature, test it, and save your work before adding the next.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/17-PublishRazorPages"><i class="fas fa-arrow-left"></i> Previous: publish</a><a href="/RazorPages">Back to the course map <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

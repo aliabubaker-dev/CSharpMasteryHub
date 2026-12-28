@@ -1,124 +1,55 @@
 ﻿@page
 @model DependencyInjectionModel
 @{
-    ViewData["Title"] = "Dependency Injection";
+    ViewData["Title"] = "Databases and EF Core";
 }
+<div class="container razor-course-page">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 7</li></ol></nav>
+            <article class="lesson-content">
+                <div class="razor-lesson-meta"><span>LESSON 07</span><span>Intermediate</span><span>About 20 minutes</span></div>
+                <h1>Databases and EF Core</h1>
+                <p class="razor-lesson-lead">A list in memory disappears when an app stops. A database saves information so your visitors can see it next time.</p>
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-9">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/RazorPages">Razor Pages</a></li>
-                    <li class="breadcrumb-item active">Dependency Injection</li>
-                </ol>
-            </nav>
-
-            <div class="lesson-content">
-                <h1 class="display-4 mb-3">Dependency Injection in Razor Pages</h1>
-                <div class="d-flex gap-3 mb-4">
-                    <span class="badge bg-danger">Advanced</span>
-                    <span class="badge bg-info text-dark">25 min read</span>
-                    <span class="badge bg-primary">Lesson 7 of 8</span>
-                </div>
-
-                <h2>What is Dependency Injection?</h2>
-                <p>Dependency Injection (DI) is a design pattern where objects receive their dependencies from an external source rather than creating them internally.</p>
-
-                <h2>Registering Services</h2>
-
-                <pre><code>// Program.cs
-builder.Services.AddScoped&lt;IProductService, ProductService&gt;();
-builder.Services.AddScoped&lt;ICategoryService, CategoryService&gt;();
-builder.Services.AddTransient&lt;IEmailService, EmailService&gt;();
-builder.Services.AddSingleton&lt;ILogger, Logger&gt;();</code></pre>
-
-                <h2>Service Lifetimes</h2>
-
-                <h3>Transient</h3>
-                <p>New instance every time it's requested</p>
-                <pre><code>builder.Services.AddTransient&lt;IEmailService, EmailService&gt;();</code></pre>
-
-                <h3>Scoped</h3>
-                <p>One instance per request/scope</p>
-                <pre><code>builder.Services.AddScoped&lt;IProductService, ProductService&gt;();</code></pre>
-
-                <h3>Singleton</h3>
-                <p>One instance for the entire application lifetime</p>
-                <pre><code>builder.Services.AddSingleton&lt;IConfiguration, Configuration&gt;();</code></pre>
-
-                <h2>Using DI in PageModel</h2>
-
-                <h3>Constructor Injection</h3>
-                <pre><code>public class IndexModel : PageModel
+                <h2>Think of a database as a set of tables</h2>
+                <p>A table is like a spreadsheet. Each row is one item, and each column stores one detail. A <code>Product</code> table might have an ID, a name, and a price.</p>
+                <p><strong>Entity Framework Core (EF Core)</strong> helps your C# app work with database rows using C# classes.</p>
+                <div class="razor-code-card"><div class="razor-code-title">A simple data model</div><pre><code>public class TaskItem
 {
-    private readonly IProductService _productService;
-    private readonly ILogger&lt;IndexModel&gt; _logger;
-    
-    public IndexModel(IProductService productService, ILogger&lt;IndexModel&gt; logger)
-    {
-        _productService = productService;
-        _logger = logger;
-    }
-    
-    public async Task OnGetAsync()
-    {
-        _logger.LogInformation("Loading products...");
-        Products = await _productService.GetProductsAsync();
-    }
-}</code></pre>
+    public int Id { get; set; }
+    public string Title { get; set; } = "";
+    public bool IsDone { get; set; }
+}</code></pre></div>
 
-                <h3>Property Injection</h3>
-                <pre><code>[Inject]
-public IProductService ProductService { get; set; }</code></pre>
-
-                <h2>Custom Services Example</h2>
-
-                <pre><code>// Services/Interfaces/IProductService.cs
-public interface IProductService
+                <h2>Connect a PageModel to the database</h2>
+                <p>A <code>DbContext</code> is the part of EF Core that connects your app to its data. Each web request should get its own context.</p>
+                <div class="razor-code-card"><div class="razor-code-title">Data/AppDbContext.cs</div><pre><code>public class AppDbContext : DbContext
 {
-    Task&lt;List&lt;Product&gt;&gt; GetProductsAsync();
-    Task&lt;Product&gt; GetProductByIdAsync(int id);
-    Task&lt;Product&gt; CreateProductAsync(Product product);
-}
+    public AppDbContext(DbContextOptions&lt;AppDbContext&gt; options)
+        : base(options) { }
 
-// Services/Implementations/ProductService.cs
-public class ProductService : IProductService
+    public DbSet&lt;TaskItem&gt; Tasks =&gt; Set&lt;TaskItem&gt;();
+}</code></pre></div>
+                <div class="razor-code-card"><div class="razor-code-title">Register a SQL Server database</div><pre><code>builder.Services.AddDbContext&lt;AppDbContext&gt;(options =&gt;
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));</code></pre></div>
+                <p>A migration is a saved instruction that updates your database when your model changes.</p>
+                <h2>ASP.NET Core provides services for you</h2>
+                <p>When you register a service in <code>Program.cs</code>, ASP.NET Core can pass it into a PageModel. This is called dependency injection. The database context is normally one-per-request (Scoped).</p>
+                <div class="razor-code-card"><div class="razor-code-title">Ask for the database in a PageModel</div><pre><code>public class TasksModel : PageModel
 {
-    private readonly ApplicationDbContext _context;
-    
-    public ProductService(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-    
-    public async Task&lt;List&lt;Product&gt;&gt; GetProductsAsync()
-    {
-        return await _context.Products.ToListAsync();
-    }
-}</code></pre>
+    private readonly AppDbContext _db;
 
-                <div class="card bg-info bg-opacity-10 mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="fas fa-key me-2"></i>Key Takeaway</h5>
-                        <p>Dependency Injection promotes loose coupling, testability, and maintainable code.</p>
-                    </div>
-                </div>
-
-                <div class="mt-5 d-flex justify-content-between">
-                    <a href="/RazorPages/06-PartialsAndLayouts" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>Previous Lesson
-                    </a>
-                    <a href="/RazorPages/08-FullCrudProject" class="btn btn-primary-custom">
-                        Next Lesson <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
-            </div>
+    public TasksModel(AppDbContext db)
+    {
+        _db = db;
+    }
+}</code></pre></div>
+                <div class="razor-callout"><strong>Keep secrets out of source code</strong><p>Use local user secrets while developing and secure settings provided by your host when you publish. Do not put real passwords in source files.</p></div>
+                <section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a <code>Category</code> class with an ID and a name.</li><li>Add a <code>DbSet&lt;Category&gt;</code> to the context.</li><li>Find the Visual Studio Package Manager Console or .NET CLI command used to create a migration.</li></ol></section>
+                <div class="razor-page-next"><a href="/RazorPages/06-PartialsAndLayouts"><i class="fas fa-arrow-left"></i> Previous: shared page design</a><a href="/RazorPages/08-FullCrudProject">Next: build a CRUD app <i class="fas fa-arrow-right"></i></a></div>
+            </article>
         </div>
-        <div class="col-lg-3">
-            @await Html.PartialAsync("_SidebarNav", Model.SidebarNav)
-        </div>
+        <aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside>
     </div>
 </div>
-@await Html.PartialAsync("_QuizButton", "RazorPages_Lesson7")

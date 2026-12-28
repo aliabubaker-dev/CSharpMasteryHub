@@ -1,0 +1,29 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "GET and POST, simply explained";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 3</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 03</span><span>Beginner</span><span>About 14 minutes</span></div>
+<h1>GET and POST, simply explained</h1>
+<p class="razor-lesson-lead">GET and POST are two ways a browser can ask a website to do something. Choosing the right one makes your form behave as expected.</p>
+<h2>GET asks to read or find something</h2>
+<p>A search form often uses GET. Its answers appear in the web address, so the visitor can bookmark or share the search. Do not put passwords or private answers in a GET URL.</p>
+<div class="razor-code-card"><div class="razor-code-title">A search form uses GET</div><pre><code>&lt;form method="get"&gt;
+    &lt;label for="search"&gt;Search tasks&lt;/label&gt;
+    &lt;input id="search" name="search" /&gt;
+    &lt;button type="submit"&gt;Find&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<h2>POST sends an answer or change</h2>
+<p>Use POST when someone submits information that creates, changes, or deletes data. The answer is sent in the request body instead of being added to the address.</p>
+<div class="razor-code-card"><div class="razor-code-title">A message form uses POST</div><pre><code>&lt;form method="post"&gt;
+    &lt;label for="message"&gt;Your message&lt;/label&gt;
+    &lt;textarea id="message" name="message"&gt;&lt;/textarea&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<div class="razor-callout"><strong>Do not use GET to make a change</strong><p>A link should not save, edit, or delete anything. Use a POST form for actions that change data.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Decide whether each form should use GET or POST: search for a product, submit a contact message, change a profile name.</li><li>Explain why a password should not be sent in a GET URL.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/02-FormControls"><i class="fas fa-arrow-left"></i> Previous: fields and labels</a><a href="/FormsMastery/04-RazorPageForms">Next: your first Razor form <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

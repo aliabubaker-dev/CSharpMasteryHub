@@ -1,0 +1,30 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Test your Razor Pages app";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 16</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 16</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Test your Razor Pages app</h1>
+<p class="razor-lesson-lead">A test is a small check that helps you know whether your code still works after a change. Start with simple checks and add more as your app grows.</p>
+<h2>Test a small C# method</h2>
+<p>A unit test gives a method an input and checks its answer. Arrange the test data, call the code, and check the result.</p>
+<div class="razor-code-card"><div class="razor-code-title">A simple xUnit test</div><pre><code>[Fact]
+public void Add_AddsTwoNumbers()
+{
+    int answer = Calculator.Add(2, 3);
+
+    Assert.Equal(5, answer);
+}</code></pre></div>
+<h2>Test a page in the browser pipeline</h2>
+<p>An integration test runs more of your app together, such as a request to a Razor Page. It can check that the page opens, shows expected text, and handles a form.</p>
+<div class="razor-code-card"><div class="razor-code-title">Test checklist</div><pre><code>1. Open a page and check the response.
+2. Send good form data and check the result.
+3. Send bad form data and check the error message.
+4. Check that private pages need a login.</code></pre></div>
+<p>Run tests before you publish or merge a big change. Keep tests small so failures are easier to understand.</p>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a test project to your solution.</li><li>Write one test for a small method used by your app.</li><li>Run <code>dotnet test</code> and make sure the test passes.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/15-AsyncAndHttp"><i class="fas fa-arrow-left"></i> Previous: async pages</a><a href="/RazorPages/17-PublishRazorPages">Next: publish your app <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

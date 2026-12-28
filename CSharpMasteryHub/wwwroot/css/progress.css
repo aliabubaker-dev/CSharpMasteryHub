@@ -258,6 +258,12 @@ html[data-theme="dark"] .cmh-btn-section {
     color: #198754;
 }
 
+.cmh-btn-section:disabled {
+    opacity: 0.66;
+    cursor: not-allowed;
+    transform: none;
+}
+
 /* ===== HOMEPAGE PROGRESS DASHBOARD ===== */
 .cmh-dashboard {
     background: var(--cmh-surface) !important;

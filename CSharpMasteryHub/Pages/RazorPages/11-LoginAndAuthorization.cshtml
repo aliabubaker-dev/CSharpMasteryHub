@@ -1,0 +1,30 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Login and control access";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 11</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 11</span><span>Advanced</span><span>About 22 minutes</span></div>
+<h1>Login and control access</h1>
+<p class="razor-lesson-lead">Authentication asks “Who are you?” Authorization asks “What are you allowed to do?” Keep private pages behind checks on the server.</p>
+<h2>Use ASP.NET Core Identity</h2>
+<p>Identity is Microsoft's built-in system for accounts. It handles sign-up, sign-in, password hashing, and account management. In Visual Studio, you can start a Razor Pages project with Individual Accounts, or add Identity to an existing project.</p>
+<div class="razor-code-card"><div class="razor-code-title">Protect a page</div><pre><code>using Microsoft.AspNetCore.Authorization;
+
+[Authorize]
+public class AccountModel : PageModel
+{
+    public void OnGet() { }
+}</code></pre></div>
+<p>Use a role or policy when some signed-in users should have extra access. Always check access in server code; hiding a menu item is not enough.</p>
+<div class="razor-code-card"><div class="razor-code-title">Allow only a named role</div><pre><code>[Authorize(Roles = "Admin")]
+public class AdminModel : PageModel
+{
+    public void OnGet() { }
+}</code></pre></div>
+<div class="razor-callout"><strong>Do not build your own password storage</strong><p>Never save plain passwords. Let Identity handle password storage and sign-in cookies, and protect the database and secrets used by your app.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Choose one page that should require a login.</li><li>Protect it with <code>[Authorize]</code>.</li><li>Test the page while signed out and while signed in.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/10-TempDataAndState"><i class="fas fa-arrow-left"></i> Previous: state and messages</a><a href="/RazorPages/12-WebSecurity">Next: safer web apps <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

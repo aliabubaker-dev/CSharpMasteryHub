@@ -1,0 +1,34 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Make form rules";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 6</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 06</span><span>Beginner to intermediate</span><span>About 18 minutes</span></div>
+<h1>Make form rules</h1>
+<p class="razor-lesson-lead">A form should say which answers it needs and what a good answer looks like. Put these rules on a small input model.</p>
+<h2>Use an input model for this form</h2>
+<p>An input model only contains values the visitor is allowed to send. Do not bind a whole database object if it has fields the visitor should not change.</p>
+<div class="razor-code-card"><div class="razor-code-title">Models/RequestInput.cs</div><pre><code>using System.ComponentModel.DataAnnotations;
+
+public class RequestInput
+{
+    [Required(ErrorMessage = "Enter your name.")]
+    [StringLength(60, MinimumLength = 2)]
+    public string Name { get; set; } = "";
+
+    [Required]
+    [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+    public string Email { get; set; } = "";
+
+    [Range(1, 20)]
+    public int NumberOfPeople { get; set; }
+}</code></pre></div>
+<h2>Common rules</h2>
+<ul><li><code>Required</code> means an answer must be entered.</li><li><code>StringLength</code> limits text size.</li><li><code>Range</code> sets number limits.</li><li><code>EmailAddress</code> checks the usual email shape.</li></ul>
+<div class="razor-callout"><strong>Rules explain what is allowed</strong><p>Choose limits that make sense for your app. Tell the visitor what to fix instead of only saying “invalid”.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a required message field with a reasonable maximum length.</li><li>Add a phone field that is not required.</li><li>Bind the form to your input model, not to the full database entity.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/05-ModelBindingAndHandlers"><i class="fas fa-arrow-left"></i> Previous: model binding</a><a href="/FormsMastery/07-ValidationFeedback">Next: show validation messages <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

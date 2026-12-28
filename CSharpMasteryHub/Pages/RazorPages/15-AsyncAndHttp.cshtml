@@ -1,0 +1,48 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Async pages and web requests";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 15</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 15</span><span>Advanced</span><span>About 18 minutes</span></div>
+<h1>Async pages and web requests</h1>
+<p class="razor-lesson-lead">A database or another website can take time to answer. Async code lets your app wait without keeping a worker busy doing nothing.</p>
+<h2>Use async for slow work</h2>
+<p>Mark the handler with <code>Async</code> and use <code>await</code> on database calls. This helps ASP.NET Core serve other requests while it waits.</p>
+<div class="razor-code-card"><div class="razor-code-title">An async page handler</div><pre><code>public async Task OnGetAsync()
+{
+    Tasks = await _db.Tasks
+        .OrderBy(task =&gt; task.Title)
+        .ToListAsync();
+}</code></pre></div>
+<h2>Call another website</h2>
+<p>Register the HTTP client tools once in <code>Program.cs</code>. Inject <code>IHttpClientFactory</code> where you need to call another site. Add a timeout and handle a failed request; the other site may be offline.</p>
+<div class="razor-code-card"><div class="razor-code-title">Register HTTP clients</div><pre><code>builder.Services.AddHttpClient();</code></pre></div>
+<div class="razor-code-card"><div class="razor-code-title">Create a client and make an async request</div><pre><code>public class StatusModel : PageModel
+{
+    private readonly IHttpClientFactory _factory;
+
+    public StatusModel(IHttpClientFactory factory)
+    {
+        _factory = factory;
+    }
+
+    public async Task OnGetAsync(CancellationToken cancellationToken)
+    {
+        var client = _factory.CreateClient();
+        using var response = await client.GetAsync(
+            "https://example.com/status",
+            cancellationToken);
+
+        if (response.IsSuccessStatusCode)
+        {
+            StatusText = await response.Content.ReadAsStringAsync(cancellationToken);
+        }
+    }
+}</code></pre></div>
+<div class="razor-callout"><strong>Do not block while waiting</strong><p>Avoid <code>.Result</code> and <code>.Wait()</code> in web page handlers. Use <code>await</code> from the page handler through the database or web call.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Change one database read to its async version.</li><li>Add an async page handler that gets a public status message.</li><li>Show a friendly message if the request fails.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/14-ErrorsAndLogging"><i class="fas fa-arrow-left"></i> Previous: errors and logs</a><a href="/RazorPages/16-TestingRazorPages">Next: automated tests <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

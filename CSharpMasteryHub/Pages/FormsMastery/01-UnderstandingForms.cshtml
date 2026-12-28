@@ -1,0 +1,20 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "How forms work";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 1</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 01</span><span>Start here</span><span>About 12 minutes</span></div>
+<h1>How forms work</h1>
+<p class="razor-lesson-lead">A form is a part of a page where a person can enter information and send it to your app. You already use forms when you sign in, search, or send a message.</p>
+<h2>The simple form journey</h2>
+<div class="razor-simple-flow"><span>Person enters answers</span><i class="fas fa-arrow-right"></i><span>Browser sends them</span><i class="fas fa-arrow-right"></i><span>Your app checks and responds</span></div>
+<p>For example, a contact form asks for a name, email, and message. Your app receives those answers, checks that they make sense, and then shows a helpful reply or saves them.</p>
+<h2>Every form has a few main parts</h2>
+<ul><li><strong>Fields:</strong> places to type or choose answers.</li><li><strong>Labels:</strong> tell people what each field is for.</li><li><strong>Submit button:</strong> sends the answers.</li><li><strong>Feedback:</strong> tells the person what happened or what to fix.</li></ul>
+<div class="razor-callout"><strong>One rule to remember</strong><p>Never trust an answer just because it came from your own page. Check every answer on the server before you use or save it.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Pick a form you use, such as a contact form.</li><li>Write down three questions it asks.</li><li>For each answer, decide whether it is text, a number, a choice, or a date.</li></ol></section>
+<div class="razor-page-next"><span>This is the first lesson</span><a href="/FormsMastery/02-FormControls">Next: fields and labels <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

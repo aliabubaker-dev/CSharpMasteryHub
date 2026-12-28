@@ -1,0 +1,25 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Build a multi-step form";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 13</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 13</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Build a multi-step form</h1>
+<p class="razor-lesson-lead">A long form can feel easier when it is split into small steps. Each step should say where the visitor is and what they need to do next.</p>
+<h2>Plan the steps first</h2>
+<ol class="razor-steps"><li>Ask for basic contact details.</li><li>Ask for the request details.</li><li>Show a review page before final save.</li></ol>
+<h2>Keep the answers between steps</h2>
+<p>For a short flow, you can pass a non-sensitive ID in the route and save draft answers to the database. Session or TempData can carry small temporary values, but do not use them for passwords or important long-term data.</p>
+<div class="razor-code-card"><div class="razor-code-title">Show the current step</div><pre><code>&lt;ol class="steps" aria-label="Request steps"&gt;
+    &lt;li aria-current="step"&gt;Contact details&lt;/li&gt;
+    &lt;li&gt;Request information&lt;/li&gt;
+    &lt;li&gt;Review and send&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
+<p>Validate each step before moving on. If an answer is wrong, keep what the visitor already entered and show the error beside the right field.</p>
+<div class="razor-callout"><strong>Be clear about progress</strong><p>Show step names or “Step 2 of 3”. Give visitors a Back button so they can fix an earlier answer.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Split a contact request into two steps.</li><li>Write down what data must be saved between steps.</li><li>Add a review step and let the visitor go back before sending.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/12-FileUploadForms"><i class="fas fa-arrow-left"></i> Previous: file uploads</a><a href="/FormsMastery/14-AjaxAndProgressiveEnhancement">Next: JavaScript forms <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

@@ -1,0 +1,42 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Make your first Razor Pages form";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 4</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 04</span><span>Beginner</span><span>About 18 minutes</span></div>
+<h1>Make your first Razor Pages form</h1>
+<p class="razor-lesson-lead">Now put the pieces together: show a form, receive its answer in C#, and show a result.</p>
+<h2>Write the page</h2>
+<p>Razor Page templates include Tag Helpers in <code>_ViewImports.cshtml</code>. The <code>asp-for</code> helper connects a field to a C# property.</p>
+<div class="razor-code-card"><div class="razor-code-title">Pages/HelloForm.cshtml</div><pre><code>@@page
+@@model HelloFormModel
+
+&lt;h1&gt;Say hello&lt;/h1&gt;
+&lt;form method="post"&gt;
+    &lt;label asp-for="Name"&gt;Your name&lt;/label&gt;
+    &lt;input asp-for="Name" /&gt;
+    &lt;button type="submit"&gt;Say hello&lt;/button&gt;
+&lt;/form&gt;
+
+@@if (!string.IsNullOrWhiteSpace(Model.Name))
+{
+    &lt;p&gt;Hello, @@Model.Name!&lt;/p&gt;
+}</code></pre></div>
+<h2>Receive the answer</h2>
+<div class="razor-code-card"><div class="razor-code-title">Pages/HelloForm.cshtml.cs</div><pre><code>public class HelloFormModel : PageModel
+{
+    [BindProperty]
+    public string Name { get; set; } = "";
+
+    public void OnPost()
+    {
+        // Name contains what the visitor typed.
+    }
+}</code></pre></div>
+<p>When the visitor clicks the button, the browser sends a POST request and ASP.NET Core runs <code>OnPost</code>. The Form Tag Helper also adds anti-forgery protection for you.</p>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add an email field and a matching PageModel property.</li><li>Submit the form and show a thank-you message.</li><li>Refresh the page and check what happens to the last answer.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/03-GetAndPost"><i class="fas fa-arrow-left"></i> Previous: GET and POST</a><a href="/FormsMastery/05-ModelBindingAndHandlers">Next: receive values in C# <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

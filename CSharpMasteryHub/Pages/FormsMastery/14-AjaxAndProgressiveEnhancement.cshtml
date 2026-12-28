@@ -1,0 +1,24 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Forms with JavaScript";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 14</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 14</span><span>Advanced</span><span>About 18 minutes</span></div>
+<h1>Forms with JavaScript</h1>
+<p class="razor-lesson-lead">JavaScript can make a form feel quicker, but the normal server form should still work if JavaScript is unavailable.</p>
+<h2>Start with a working form</h2>
+<p>First make the form work with a normal POST request. Then add JavaScript for a small improvement, such as disabling the submit button while it sends.</p>
+<div class="razor-code-card"><div class="razor-code-title">Progressive enhancement</div><pre><code>const form = document.querySelector("#requestForm");
+form?.addEventListener("submit", () =&gt; {
+    const button = form.querySelector("button[type=submit]");
+    if (button) button.disabled = true;
+});</code></pre></div>
+<h2>For a fetch request</h2>
+<p>If you send a form with JavaScript, the server must still validate it. Keep anti-forgery protection enabled and send the token with the request. Show both success and error messages in the page.</p>
+<div class="razor-callout"><strong>JavaScript is an extra, not a safety check</strong><p>People can turn JavaScript off or change a request. The server remains responsible for validation, access checks, and saving data.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Make a normal form work first.</li><li>Disable its submit button after it is sent to prevent accidental double-clicks.</li><li>Test the form with JavaScript disabled and confirm it still works.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/13-MultiStepForms"><i class="fas fa-arrow-left"></i> Previous: multi-step forms</a><a href="/FormsMastery/15-TestingForms">Next: test your forms <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

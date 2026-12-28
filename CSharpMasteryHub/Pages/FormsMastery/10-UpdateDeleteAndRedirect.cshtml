@@ -1,0 +1,36 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Edit, delete, and confirm saves";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 10</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 10</span><span>Intermediate</span><span>About 18 minutes</span></div>
+<h1>Edit, delete, and confirm saves</h1>
+<p class="razor-lesson-lead">Most data forms need more than a create button. Learn to load an existing record, update it, and remove it only after a clear confirmation.</p>
+<h2>Load the record for editing</h2>
+<div class="razor-code-card"><div class="razor-code-title">Find one item by ID</div><pre><code>public async Task&lt;IActionResult&gt; OnGetAsync(int id)
+{
+    Request = await _db.ContactRequests.FindAsync(id);
+    if (Request is null)
+        return NotFound();
+
+    Input = new RequestInput
+    {
+        Name = Request.Name,
+        Email = Request.Email,
+        Message = Request.Message
+    };
+    return Page();
+}</code></pre></div>
+<h2>Check, update, and redirect</h2>
+<p>On POST, confirm the record still exists and that this visitor may edit it. Validate the input again, copy only allowed fields, save, then redirect.</p>
+<div class="razor-code-card"><div class="razor-code-title">Use POST for delete too</div><pre><code>&lt;form method="post" asp-page-handler="Delete" asp-route-id="@@Model.Request.Id"&gt;
+    &lt;button type="submit"&gt;Delete request&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<p>A delete action changes data, so it must not be a normal GET link. Show a confirmation page or a clear confirmation step before removing important data.</p>
+<div class="razor-callout"><strong>POST, then redirect</strong><p>After a successful form save, redirect to a result or list page. This helps avoid submitting the same form again after refresh.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add an Edit page that loads an item by ID.</li><li>Check that the current visitor is allowed to edit that item.</li><li>Add a POST delete handler with a confirmation step.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/09-SavingFormData"><i class="fas fa-arrow-left"></i> Previous: save answers</a><a href="/FormsMastery/11-SecureForms">Next: secure forms <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

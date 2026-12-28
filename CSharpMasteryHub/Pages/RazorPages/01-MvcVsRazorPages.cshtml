@@ -1,108 +1,36 @@
 ﻿@page
 @model MvcVsRazorPagesModel
 @{
-    ViewData["Title"] = "MVC vs Razor Pages";
+    ViewData["Title"] = "What Razor Pages are";
 }
+<div class="container razor-course-page">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 1</li></ol></nav>
+            <article class="lesson-content">
+                <div class="razor-lesson-meta"><span>LESSON 01</span><span>Start here</span><span>About 12 minutes</span></div>
+                <h1>What are Razor Pages?</h1>
+                <p class="razor-lesson-lead">A web page is something a browser can ask for and show. Razor Pages lets you build that page with HTML and small pieces of C#.</p>
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-9">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/RazorPages">Razor Pages</a></li>
-                    <li class="breadcrumb-item active">MVC vs Razor Pages</li>
-                </ol>
-            </nav>
+                <h2>First, the simple picture</h2>
+                <p>A visitor opens a web address. ASP.NET Core finds the page, runs its C# code if needed, and sends HTML back to the browser. The browser turns that HTML into the page you see.</p>
+                <div class="razor-simple-flow"><span>Your browser asks</span><i class="fas fa-arrow-right"></i><span>Your Razor Page runs</span><i class="fas fa-arrow-right"></i><span>Browser shows the page</span></div>
 
-            <div class="lesson-content">
-                <h1 class="display-4 mb-3">MVC vs Razor Pages</h1>
-                <div class="d-flex gap-3 mb-4">
-                    <span class="badge bg-success">Beginner</span>
-                    <span class="badge bg-info text-dark">15 min read</span>
-                    <span class="badge bg-primary">Lesson 1 of 8</span>
-                </div>
+                <h2>MVC and Razor Pages</h2>
+                <p><strong>MVC</strong> is a way to organize a web app into Models, Views, and Controllers. <strong>Razor Pages</strong> is another way. It keeps the page's HTML and the C# code for that page close together.</p>
+                <div class="razor-simple-table"><div><strong>MVC</strong><span>Good when a large app has many related actions and controllers.</span></div><div><strong>Razor Pages</strong><span>Good when you want a clear page-by-page structure. It is a friendly place to learn web development.</span></div></div>
 
-                <h2>What is MVC?</h2>
-                <p>MVC (Model-View-Controller) is a pattern with three components:</p>
-                <ul>
-                    <li><strong>Model:</strong> Data and business logic</li>
-                    <li><strong>View:</strong> User interface</li>
-                    <li><strong>Controller:</strong> Handles requests and coordinates</li>
-                </ul>
+                <h2>One page, two files</h2>
+                <p>A Razor Page usually has an HTML file and a C# file. The two files share the same name.</p>
+                <div class="razor-code-card"><div class="razor-code-title">A tiny project map</div><pre><code>Pages/
+  Index.cshtml       ← the page people see
+  Index.cshtml.cs    ← the C# code for that page</code></pre></div>
 
-                <h2>What are Razor Pages?</h2>
-                <p>Razor Pages is a page-based programming model that makes building web UIs easier. Each page has its own model and view.</p>
-
-                <h2>Comparison</h2>
-
-                <h3>MVC</h3>
-                <pre><code>// Controllers/HomeController.cs
-public class HomeController : Controller
-{
-    public IActionResult Index()
-    {
-        return View();
-    }
-}
-
-// Views/Home/Index.cshtml
-&lt;h1&gt;Welcome&lt;/h1&gt;</code></pre>
-                @await Html.PartialAsync("_TryInDotnetFiddle", "Run this code")
-
-
-                <h3>Razor Pages</h3>
-                <pre><code>// Pages/Index.cshtml.cs
-public class IndexModel : PageModel
-{
-    public void OnGet() { }
-}
-
-// Pages/Index.cshtml
-@@page
-&lt;h1&gt;Welcome&lt;/h1&gt;</code></pre>
-                @await Html.PartialAsync("_TryInDotnetFiddle", "Run this code")
-
-
-                <h2>When to Use What</h2>
-
-                <h3>Use MVC When:</h3>
-                <ul>
-                    <li>Building complex web applications</li>
-                    <li>Need full control over views</li>
-                    <li>Working with large teams</li>
-                    <li>Building REST APIs</li>
-                </ul>
-
-                <h3>Use Razor Pages When:</h3>
-                <ul>
-                    <li>Building page-focused applications</li>
-                    <li>Need simpler structure</li>
-                    <li>Working on smaller projects</li>
-                    <li>Teaching or learning ASP.NET Core</li>
-                </ul>
-
-                <div class="card bg-info bg-opacity-10 mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="fas fa-key me-2"></i>Key Takeaway</h5>
-                        <p>Both MVC and Razor Pages are valid approaches. Choose Razor Pages for simplicity and MVC for complex applications.</p>
-                    </div>
-                </div>
-
-                <div class="mt-5 d-flex justify-content-between">
-                    <a href="/RazorPages" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>Back to Lessons
-                    </a>
-                    <a href="/RazorPages/02-PageModelAndRouting" class="btn btn-primary-custom">
-                        Next Lesson <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
-            </div>
+                <div class="razor-callout"><strong>New words, simply</strong><p><strong>HTML</strong> describes page content. <strong>C#</strong> gives the page information and actions. <strong>ASP.NET Core</strong> runs the web app and connects the two.</p></div>
+                <section class="razor-practice"><h2>Try it yourself</h2><ol><li>Think of a page you use, such as a contact page.</li><li>Name one thing visitors can see and one thing they can do there.</li><li>In the next lesson, create your own web app in Visual Studio.</li></ol></section>
+                <div class="razor-page-next"><span>This is the first lesson</span><a href="/RazorPages/02-PageModelAndRouting">Next: create your first app <i class="fas fa-arrow-right"></i></a></div>
+            </article>
         </div>
-        <div class="col-lg-3">
-            @await Html.PartialAsync("_SidebarNav", Model.SidebarNav)
-        </div>
+        <aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside>
     </div>
 </div>
-
-@await Html.PartialAsync("_QuizButton", "RazorPages_Lesson1")

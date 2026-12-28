@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title description">
+  <title id="title">C# Mastery Hub is live</title>
+  <desc id="description">A social announcement for C# Mastery Hub, available in English, Arabic, and Sorani Kurdish.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101426"/>
+      <stop offset="0.55" stop-color="#171333"/>
+      <stop offset="1" stop-color="#101b35"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b87ff"/>
+      <stop offset="1" stop-color="#54a8ff"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283a"/>
+      <stop offset="1" stop-color="#171b29"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="68"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#050713" flood-opacity="0.42"/>
+    </filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#bdb3ff" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#background)"/>
+  <circle cx="900" cy="150" r="220" fill="#674be8" opacity="0.25" filter="url(#glow)"/>
+  <circle cx="100" cy="760" r="190" fill="#1c7bbd" opacity="0.16" filter="url(#glow)"/>
+  <rect width="1080" height="1350" fill="url(#grid)"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(78 72)">
+      <rect width="74" height="74" rx="23" fill="url(#accent)"/>
+      <text x="37" y="50" fill="#111528" font-size="29" font-weight="800" text-anchor="middle">C#</text>
+      <text x="96" y="31" fill="#ffffff" font-size="24" font-weight="750" letter-spacing="0.6">C# MASTERY HUB</text>
+      <text x="96" y="59" fill="#aeb8d2" font-size="16" font-weight="500" letter-spacing="1.7">A FRIENDLY PLACE TO LEARN C#</text>
+    </g>
+
+    <g transform="translate(78 204)">
+      <rect width="177" height="45" rx="22.5" fill="#1d9e75" fill-opacity="0.16" stroke="#46d1a2" stroke-opacity="0.5"/>
+      <circle cx="24" cy="22.5" r="6" fill="#57e0b1"/>
+      <text x="43" y="29" fill="#a5f2d5" font-size="16" font-weight="800" letter-spacing="1.8">NOW LIVE</text>
+    </g>
+
+    <text x="78" y="348" fill="#ffffff" font-size="82" font-weight="800" letter-spacing="-3">Learn C#.</text>
+    <text x="78" y="442" fill="url(#accent)" font-size="75" font-weight="800" letter-spacing="-3">Build what’s next.</text>
+    <text x="82" y="499" fill="#c4c9d8" font-size="25" font-weight="400">Start at zero. Grow one lesson at a time.</text>
+
+    <g filter="url(#shadow)">
+      <rect x="78" y="567" width="924" height="433" rx="25" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.14"/>
+      <path d="M79 593a25 25 0 0 1 25-25h872a25 25 0 0 1 25 25v47H79z" fill="#252a3b"/>
+      <path d="M79 640h922" stroke="#ffffff" stroke-opacity="0.1"/>
+      <circle cx="116" cy="604" r="8" fill="#ff7069"/>
+      <circle cx="143" cy="604" r="8" fill="#f2c65d"/>
+      <circle cx="170" cy="604" r="8" fill="#5dd58e"/>
+      <rect x="217" y="579" width="201" height="49" rx="11" fill="#191d2a"/>
+      <text x="240" y="610" fill="#e6e9f2" font-size="17" font-weight="600">▣  Program.cs</text>
+      <text x="950" y="610" fill="#a8b0c5" font-size="16" text-anchor="end">C#</text>
+    </g>
+
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="19">
+      <text x="122" y="703" fill="#737e98" text-anchor="end">1</text>
+      <text x="151" y="703" fill="#6a9955">// Your first C# program</text>
+      <text x="122" y="755" fill="#737e98" text-anchor="end">2</text>
+      <text x="151" y="755"><tspan fill="#569cd6">string </tspan><tspan fill="#9cdcfe">name</tspan><tspan fill="#d4d4d4"> = </tspan><tspan fill="#ce9178">"future developer"</tspan><tspan fill="#d4d4d4">;</tspan></text>
+      <text x="122" y="807" fill="#737e98" text-anchor="end">3</text>
+      <text x="122" y="859" fill="#737e98" text-anchor="end">4</text>
+      <text x="151" y="859"><tspan fill="#4ec9b0">Console</tspan><tspan fill="#d4d4d4">.</tspan><tspan fill="#dcdcaa">WriteLine</tspan><tspan fill="#d4d4d4">(</tspan><tspan fill="#ce9178">$"Hello, {name}!"</tspan><tspan fill="#d4d4d4">);</tspan></text>
+    </g>
+
+    <path d="M79 900h922" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="112" y="940" fill="#91a0b7" font-size="15" font-weight="750" letter-spacing="1.7">▶  PROGRAM OUTPUT</text>
+    <text x="112" y="976" fill="#e6e8ed" font-family="Cascadia Code, Consolas, monospace" font-size="19">Hello, future developer!</text>
+
+    <g transform="translate(78 1045)">
+      <text x="0" y="0" fill="#adb6cb" font-size="17" font-weight="750" letter-spacing="1.3">AVAILABLE IN THREE LANGUAGES</text>
+      <g transform="translate(0 23)">
+        <rect width="250" height="61" rx="16" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="125" y="39" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">ENGLISH</text>
+      </g>
+      <g transform="translate(270 23)">
+        <rect width="250" height="61" rx="16" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="125" y="39" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">العربية</text>
+      </g>
+      <g transform="translate(540 23)">
+        <rect width="384" height="61" rx="16" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+        <text x="192" y="39" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">کوردیی سۆرانی (هەولێر)</text>
+      </g>
+    </g>
+
+    <path d="M78 1193h924" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="78" y="1249" fill="#aeb8d2" font-size="17" font-weight="650">Your next step starts here.</text>
+    <text x="1002" y="1249" fill="#d8d1ff" font-size="18" font-weight="700" text-anchor="end">csharpmasteryhub.onrender.com</text>
+    <text x="78" y="1291" fill="#79859e" font-size="14">C#  ·  .NET  ·  Learn at your own pace</text>
+  </g>
+</svg>

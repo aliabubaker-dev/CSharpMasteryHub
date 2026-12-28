@@ -1,0 +1,41 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Search, sort, and page results";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 9</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 09</span><span>Intermediate</span><span>About 18 minutes</span></div>
+<h1>Search, sort, and page results</h1>
+<p class="razor-lesson-lead">A real website may have many rows of data. Search and paging help people find what they need without loading everything at once.</p>
+<h2>Read a search word from the URL</h2>
+<p>Set <code>SupportsGet</code> to true so a visitor can send the search word in the URL. This also makes the search easy to bookmark.</p>
+<div class="razor-code-card"><div class="razor-code-title">PageModel search example</div><pre><code>[BindProperty(SupportsGet = true)]
+public string Search { get; set; } = "";
+
+public async Task OnGetAsync()
+{
+    var query = _db.Tasks.AsNoTracking();
+
+    if (!string.IsNullOrWhiteSpace(Search))
+    {
+        query = query.Where(task =&gt; task.Title.Contains(Search));
+    }
+
+    Tasks = await query
+        .OrderBy(task =&gt; task.Title)
+        .Take(20)
+        .ToListAsync();
+}</code></pre></div>
+<p><code>AsNoTracking</code> is useful when a page only reads rows. <code>OrderBy</code> sorts them. <code>Take(20)</code> limits the results.</p>
+<h2>Show a search box</h2>
+<div class="razor-code-card"><div class="razor-code-title">Search form</div><pre><code>&lt;form method="get"&gt;
+    &lt;label asp-for="Search"&gt;Find a task&lt;/label&gt;
+    &lt;input asp-for="Search" /&gt;
+    &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<div class="razor-callout"><strong>Do not load the whole table</strong><p>For a larger list, use pages of results. Fetch a small group of rows, then let the visitor move to the next page.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a search box to your task list.</li><li>Sort tasks by title or date.</li><li>Show no more than 10 tasks at a time.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/08-FullCrudProject"><i class="fas fa-arrow-left"></i> Previous: CRUD app</a><a href="/RazorPages/10-TempDataAndState">Next: remember a message <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

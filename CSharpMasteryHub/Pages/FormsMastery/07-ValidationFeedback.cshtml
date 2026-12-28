@@ -1,0 +1,34 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Show helpful validation messages";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 7</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 07</span><span>Intermediate</span><span>About 16 minutes</span></div>
+<h1>Show helpful validation messages</h1>
+<p class="razor-lesson-lead">A good form tells the visitor what went wrong, keeps their answers, and gives them a clear way to fix it.</p>
+<h2>Check answers on the server</h2>
+<p>Browser checks are helpful, but the server must check too. In a PageModel, check <code>ModelState.IsValid</code> before saving.</p>
+<div class="razor-code-card"><div class="razor-code-title">POST handler</div><pre><code>public IActionResult OnPost()
+{
+    if (!ModelState.IsValid)
+    {
+        return Page(); // Show the form and its messages again.
+    }
+
+    // Save only after the values pass the rules.
+    return RedirectToPage("Success");
+}</code></pre></div>
+<h2>Show each field's message</h2>
+<div class="razor-code-card"><div class="razor-code-title">Validation helpers</div><pre><code>&lt;div asp-validation-summary="ModelOnly"&gt;&lt;/div&gt;
+
+&lt;label asp-for="Input.Email"&gt;&lt;/label&gt;
+&lt;input asp-for="Input.Email" /&gt;
+&lt;span asp-validation-for="Input.Email"&gt;&lt;/span&gt;</code></pre></div>
+<p>When validation fails, return the same page. This allows ASP.NET Core to show the values and the messages. Do not redirect after an invalid form.</p>
+<div class="razor-callout"><strong>Client checks and server checks</strong><p>Client-side checks can catch simple mistakes early. Server-side checks are still required because the server is the part that decides whether the data can be saved.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Show a validation summary at the top of a form.</li><li>Show a message beside the email field.</li><li>Submit an empty form and check that the visitor can fix the answers.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/06-InputModelsAndValidation"><i class="fas fa-arrow-left"></i> Previous: form rules</a><a href="/FormsMastery/08-ListsAndChoices">Next: choices and lists <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

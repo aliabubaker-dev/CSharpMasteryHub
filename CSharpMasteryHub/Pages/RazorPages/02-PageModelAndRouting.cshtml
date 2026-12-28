@@ -1,102 +1,40 @@
 ﻿@page
 @model PageModelAndRoutingModel
 @{
-    ViewData["Title"] = "PageModel and Routing";
+    ViewData["Title"] = "Create your first web app";
 }
+<div class="container razor-course-page">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 2</li></ol></nav>
+            <article class="lesson-content">
+                <div class="razor-lesson-meta"><span>LESSON 02</span><span>Beginner</span><span>About 18 minutes</span></div>
+                <h1>Create your first web app</h1>
+                <p class="razor-lesson-lead">We will make a small website in Visual Studio and learn where the important files live. You do not need to know C# yet.</p>
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-9">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="/">Home</a></li>
-                    <li class="breadcrumb-item"><a href="/RazorPages">Razor Pages</a></li>
-                    <li class="breadcrumb-item active">PageModel and Routing</li>
-                </ol>
-            </nav>
+                <h2>Create the project in Visual Studio</h2>
+                <ol class="razor-steps"><li>Open Visual Studio and choose <strong>Create a new project</strong>.</li><li>Choose <strong>ASP.NET Core Web App (Razor Pages)</strong>. Check that the language is C#.</li><li>Name the project <code>MyFirstRazorApp</code>, choose the .NET version shown in your installer, then choose <strong>Create</strong>.</li><li>Press the green <strong>Start</strong> button. A browser opens your new site.</li></ol>
 
-            <div class="lesson-content">
-                <h1 class="display-4 mb-3">PageModel and Routing</h1>
-                <div class="d-flex gap-3 mb-4">
-                    <span class="badge bg-success">Beginner</span>
-                    <span class="badge bg-info text-dark">20 min read</span>
-                    <span class="badge bg-primary">Lesson 2 of 8</span>
-                </div>
+                <h2>Or create it with a command</h2>
+                <p>In a terminal, run these commands. A terminal is a window where you type computer commands.</p>
+                <div class="razor-code-card"><div class="razor-code-title">Terminal</div><pre><code>dotnet new webapp -n MyFirstRazorApp
+cd MyFirstRazorApp
+dotnet watch</code></pre></div>
+                <p>When the terminal shows a local web address, open it in your browser. To stop the app, go back to the terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
 
-                <h2>PageModel</h2>
-                <p>The PageModel is the code-behind file for a Razor Page.</p>
+                <h2>Find the main folders</h2>
+                <div class="razor-code-card"><div class="razor-code-title">Project files</div><pre><code>MyFirstRazorApp/
+  Pages/       ← web pages and their C# files
+  wwwroot/     ← CSS, JavaScript, and pictures
+  Program.cs   ← starts and configures the app
+  appsettings.json ← app settings</code></pre></div>
+                <p>Open <code>Pages/Index.cshtml</code> and change the heading text. Save the file, then refresh the browser. You have changed a real web page.</p>
 
-                <pre><code>// Pages/Products/Index.cshtml.cs
-public class IndexModel : PageModel
-{
-    private readonly ApplicationDbContext _context;
-    public List&lt;Product&gt; Products { get; set; }
-
-    public IndexModel(ApplicationDbContext context)
-    {
-        _context = context;
-    }
-
-    public async Task OnGetAsync()
-    {
-        Products = await _context.Products.ToListAsync();
-    }
-}</code></pre>
-
-                <h2>Routing</h2>
-
-                <h3>Default Routing</h3>
-                <pre><code>// Pages/Products.cshtml → /Products
-// Pages/Products/Index.cshtml → /Products
-// Pages/Products/Details.cshtml → /Products/Details</code></pre>
-
-                <h3>Custom Routing</h3>
-                <pre><code>// Pages/Products/Details.cshtml
-@@page "{id:int}"
-@@model DetailsModel
-
-// URL: /Products/Details/5</code></pre>
-
-                <h3>Route Parameters</h3>
-                <pre><code>// Pages/Products/Details.cshtml
-@@page "{id:int?}"
-public class DetailsModel : PageModel
-{
-    public int? Id { get; set; }
-    
-    public void OnGet(int? id)
-    {
-        Id = id;
-    }
-}</code></pre>
-
-                <h3>Route Constraints</h3>
-                <pre><code>// Pages/Products/Details.cshtml
-@@page "{id:int:min(1)}"  // Must be positive integer
-@@page "{slug:alpha}"     // Must be alphabetic
-@@page "{id:guid}"        // Must be GUID</code></pre>
-
-                <div class="card bg-info bg-opacity-10 mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title"><i class="fas fa-key me-2"></i>Key Takeaway</h5>
-                        <p>PageModel contains the logic for a page, and routing determines how URLs map to pages.</p>
-                    </div>
-                </div>
-
-                <div class="mt-5 d-flex justify-content-between">
-                    <a href="/RazorPages/01-MvcVsRazorPages" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>Previous Lesson
-                    </a>
-                    <a href="/RazorPages/03-TagHelpers" class="btn btn-primary-custom">
-                        Next Lesson <i class="fas fa-arrow-right ms-2"></i>
-                    </a>
-                </div>
-            </div>
+                <div class="razor-callout"><strong>Remember</strong><p>In this course we will build on this project. A <code>.cshtml</code> file holds the page, and a matching <code>.cshtml.cs</code> file holds its C# work.</p></div>
+                <section class="razor-practice"><h2>Try it yourself</h2><ol><li>Change the home page heading to your name.</li><li>Add one sentence about what you want to build.</li><li>Save and refresh the browser to see the change.</li></ol></section>
+                <div class="razor-page-next"><a href="/RazorPages/01-MvcVsRazorPages"><i class="fas fa-arrow-left"></i> Previous: what Razor Pages are</a><a href="/RazorPages/03-TagHelpers">Next: pages and C# <i class="fas fa-arrow-right"></i></a></div>
+            </article>
         </div>
-        <div class="col-lg-3">
-            @await Html.PartialAsync("_SidebarNav", Model.SidebarNav)
-        </div>
+        <aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside>
     </div>
 </div>
-
-@await Html.PartialAsync("_QuizButton", "RazorPages_Lesson2")

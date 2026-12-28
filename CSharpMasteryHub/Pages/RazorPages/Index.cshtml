@@ -1,101 +1,77 @@
 ﻿@page
 @model RazorPagesIndexModel
 @{
-    ViewData["Title"] = "ASP.NET Core Razor Pages";
+    ViewData["Title"] = "Learn ASP.NET Core Razor Pages — Beginner to Advanced";
 }
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-9">
-            <h1 class="display-4 mb-3">ASP.NET Core Razor Pages</h1>
-            <p class="lead mb-4">Build modern web applications with ASP.NET Core using Razor Pages. Learn routing, model binding, validation, and CRUD operations.</p>
-
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/01-MvcVsRazorPages">
-                            <h5><span class="card-number">1</span>MVC vs Razor Pages</h5>
-                            <p>Understand the differences between MVC and Razor Pages approaches.</p>
-                            <span class="badge bg-success">Beginner</span>
-                            <span class="badge bg-info text-dark">15 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/02-PageModelAndRouting">
-                            <h5><span class="card-number">2</span>PageModel and Routing</h5>
-                            <p>Learn about PageModel and routing in Razor Pages.</p>
-                            <span class="badge bg-success">Beginner</span>
-                            <span class="badge bg-info text-dark">20 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/03-TagHelpers">
-                            <h5><span class="card-number">3</span>Tag Helpers</h5>
-                            <p>Master Tag Helpers for cleaner Razor syntax.</p>
-                            <span class="badge bg-warning text-dark">Intermediate</span>
-                            <span class="badge bg-info text-dark">20 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/04-FormsAndModelBinding">
-                            <h5><span class="card-number">4</span>Forms and Model Binding</h5>
-                            <p>Create forms and implement model binding in Razor Pages.</p>
-                            <span class="badge bg-warning text-dark">Intermediate</span>
-                            <span class="badge bg-info text-dark">25 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/05-ValidationDataAnnotations">
-                            <h5><span class="card-number">5</span>Validation & Data Annotations</h5>
-                            <p>Implement validation using Data Annotations.</p>
-                            <span class="badge bg-warning text-dark">Intermediate</span>
-                            <span class="badge bg-info text-dark">20 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/06-PartialsAndLayouts">
-                            <h5><span class="card-number">6</span>Partials and Layouts</h5>
-                            <p>Organize your UI with partials and layouts.</p>
-                            <span class="badge bg-warning text-dark">Intermediate</span>
-                            <span class="badge bg-info text-dark">20 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/07-DependencyInjection">
-                            <h5><span class="card-number">7</span>Dependency Injection</h5>
-                            <p>Implement dependency injection in Razor Pages.</p>
-                            <span class="badge bg-danger">Advanced</span>
-                            <span class="badge bg-info text-dark">25 min</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="lesson-card">
-                        <a href="/RazorPages/08-FullCrudProject">
-                            <h5><span class="card-number">8</span>Full CRUD Project</h5>
-                            <p>Build a complete CRUD application with Razor Pages.</p>
-                            <span class="badge bg-danger">Advanced</span>
-                            <span class="badge bg-info text-dark">30 min</span>
-                        </a>
-                    </div>
-                </div>
+<div class="container razor-course-page">
+    <section class="razor-course-hero">
+        <div class="razor-course-hero-copy">
+            <span class="razor-course-eyebrow"><i class="fas fa-globe"></i> ASP.NET Core learning path</span>
+            <h1>Build websites with <span>Razor Pages</span></h1>
+            <p>Start with the basics, make your first page, then work up to forms, databases, logins, tests, and publishing. Each lesson uses simple English and gives you a short test before the next one opens.</p>
+            <div class="razor-course-hero-actions">
+                <a class="razor-course-button" href="@Model.Lessons[0].Url">Start lesson 1 <i class="fas fa-arrow-right"></i></a>
+                <span><i class="fas fa-check-circle"></i> 18 lessons · 3-question checks · saved progress</span>
             </div>
         </div>
-        <div class="col-lg-3">
-            @await Html.PartialAsync("_SidebarNav", Model.SidebarNav)
+        <div class="razor-course-hero-art" aria-hidden="true">
+            <div class="razor-art-orbit razor-orbit-one"></div>
+            <div class="razor-art-orbit razor-orbit-two"></div>
+            <div class="razor-art-window">
+                <div class="razor-art-bar"><span></span><span></span><span></span><b>Pages/Index.cshtml</b></div>
+                <div class="razor-art-code"><i>&lt;h1&gt;</i><strong>Hello, web!&lt;/h1&gt;</strong><br /><i>@@</i><em>Model.Message</em></div>
+                <div class="razor-art-preview"><span>MY FIRST PAGE</span><strong>Hello, web!</strong><small>Built one step at a time.</small></div>
+            </div>
+            <div class="razor-art-badge"><i class="fas fa-code"></i> Learn by building</div>
         </div>
-    </div>
+    </section>
+
+    <section class="razor-course-overview" aria-label="Course progress">
+        <div class="razor-overview-icon"><i class="fas fa-route"></i></div>
+        <div class="razor-overview-copy">
+            <strong>Your course progress</strong>
+            <span>Finish a lesson and pass its check to open the next one.</span>
+        </div>
+        <div class="razor-overview-progress" role="status" aria-live="polite">
+            <strong id="razorCourseProgressCount">0 / @Model.Lessons.Count</strong>
+            <span>checks passed</span>
+        </div>
+        <div class="razor-overview-track"><span id="razorCourseProgressBar"></span></div>
+    </section>
+
+    <section class="razor-course-map" aria-labelledby="razor-map-heading">
+        <div class="razor-map-heading">
+            <div>
+                <span class="razor-course-eyebrow">Follow the steps in order</span>
+                <h2 id="razor-map-heading">Your Razor Pages course</h2>
+                <p>Every new idea builds on the one before it. You can revisit lessons you have already passed.</p>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var lesson in Model.Lessons)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <a class="razor-lesson-card" data-razor-course-link href="@lesson.Url" data-lesson-number="@lesson.Number" aria-disabled="@(lesson.Number == 1 ? "false" : "true")">
+                        <div class="razor-lesson-card-top">
+                            <span class="razor-lesson-number">@lesson.Number.ToString("00")</span>
+                            <span class="razor-lesson-level">@lesson.Stage</span>
+                            <i class="fas fa-lock razor-lesson-lock" aria-hidden="true"></i>
+                            <i class="fas fa-circle-check razor-lesson-passed" aria-hidden="true"></i>
+                        </div>
+                        <h3>@lesson.Title</h3>
+                        <p>@lesson.Summary</p>
+                        <div class="razor-lesson-card-foot"><span><i class="far fa-clock"></i> @lesson.Minutes min</span><span class="razor-lesson-card-status">Locked</span></div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="razor-course-tip">
+        <div class="razor-course-tip-icon"><i class="fas fa-lightbulb"></i></div>
+        <div><strong>New to web development?</strong><p>That is okay. Start at lesson 1 and follow the course in order. Each lesson explains new words, shows code, and gives you a small thing to try.</p></div>
+    </section>
+
 </div>
-@await Html.PartialAsync("_QuizButton", "RazorPages")

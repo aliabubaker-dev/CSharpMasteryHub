@@ -1,0 +1,26 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Protect forms and user data";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 11</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 11</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Protect forms and user data</h1>
+<p class="razor-lesson-lead">A form is a doorway into your app. Keep the server in charge of checking who sent the form and which values they may change.</p>
+<h2>Keep these form safety habits</h2>
+<ol class="razor-steps"><li><strong>Use an input model.</strong> Only include the values the visitor is allowed to send.</li><li><strong>Check sign-in and permission.</strong> A hidden button does not protect a page; check access on the server.</li><li><strong>Keep anti-forgery protection enabled.</strong> Razor Pages Form Tag Helpers include an anti-forgery token for POST forms.</li><li><strong>Validate on the server.</strong> Browser checks can be changed or skipped.</li><li><strong>Keep secrets private.</strong> Use protected settings instead of putting passwords in source files.</li></ol>
+<h2>Do not bind a whole database object blindly</h2>
+<p>If a database object has fields such as <code>UserId</code>, <code>IsApproved</code>, or <code>Price</code>, a visitor should not be able to change them just by adding extra form fields. Bind only the safe input model, then copy allowed values yourself.</p>
+<div class="razor-code-card"><div class="razor-code-title">Copy only fields the form owns</div><pre><code>var request = new ContactRequest
+{
+    Name = Input.Name,
+    Email = Input.Email,
+    Message = Input.Message,
+    CreatedUtc = DateTime.UtcNow
+};</code></pre></div>
+<div class="razor-callout"><strong>Check permission for every record</strong><p>When editing a record, load it from the database and verify the signed-in person may change it before saving.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Look at a form model and remove any values the visitor should not set.</li><li>Confirm that a POST form has anti-forgery protection.</li><li>Check that an edit handler verifies the visitor owns or may edit the record.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/10-UpdateDeleteAndRedirect"><i class="fas fa-arrow-left"></i> Previous: edit and delete</a><a href="/FormsMastery/12-FileUploadForms">Next: file upload forms <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

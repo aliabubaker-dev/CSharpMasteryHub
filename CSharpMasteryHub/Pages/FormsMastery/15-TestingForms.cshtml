@@ -1,0 +1,29 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Test your forms";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 15</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 15</span><span>Advanced</span><span>About 20 minutes</span></div>
+<h1>Test your forms</h1>
+<p class="razor-lesson-lead">Tests let you check that a form accepts good answers and rejects bad ones before a visitor finds a problem.</p>
+<h2>Test the important paths</h2>
+<ul><li>A good form submission saves the expected values.</li><li>A missing required answer shows a helpful message.</li><li>An invalid email or out-of-range value is not saved.</li><li>A signed-out visitor cannot submit a private form.</li></ul>
+<div class="razor-code-card"><div class="razor-code-title">Example: test a validation rule</div><pre><code>[Fact]
+public void MissingEmail_IsInvalid()
+{
+    var input = new RequestInput { Name = "Sam", Email = "" };
+    var results = new List&lt;ValidationResult&gt;();
+    var context = new ValidationContext(input);
+
+    bool valid = Validator.TryValidateObject(input, context, results, true);
+
+    Assert.False(valid);
+}</code></pre></div>
+<p>Unit tests check small rules. Integration tests send a request through your app and check the response. Run them with <code>dotnet test</code>.</p>
+<div class="razor-callout"><strong>Test both sides</strong><p>Check a successful submission and the common mistakes. A form is not finished just because the happy path works.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Write a test that rejects an empty name.</li><li>Write a test that accepts a good email.</li><li>Run the tests and fix the code if a test fails.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/14-AjaxAndProgressiveEnhancement"><i class="fas fa-arrow-left"></i> Previous: JavaScript forms</a><a href="/FormsMastery/16-AccessibleFormsCapstone">Next: final form project <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

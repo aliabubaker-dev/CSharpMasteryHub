@@ -1,0 +1,31 @@
+@page
+@model FormsMasteryPageModel
+@{
+    ViewData["Title"] = "Build a safe file upload form";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/FormsMastery">Forms Mastery</a></li><li class="breadcrumb-item active">Lesson 12</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 12</span><span>Advanced</span><span>About 18 minutes</span></div>
+<h1>Build a safe file upload form</h1>
+<p class="razor-lesson-lead">A file input can let visitors send a photo or document. Treat every uploaded file as untrusted until your app checks it.</p>
+<h2>Make a multipart form</h2>
+<div class="razor-code-card"><div class="razor-code-title">Razor page</div><pre><code>&lt;form method="post" enctype="multipart/form-data"&gt;
+    &lt;label asp-for="Input.Photo"&gt;Choose a photo&lt;/label&gt;
+    &lt;input asp-for="Input.Photo" type="file" accept="image/*" /&gt;
+    &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<h2>Check and store the file carefully</h2>
+<ul><li>Set a small maximum size.</li><li>Allow only the file types your app needs.</li><li>Use a random name; do not use the visitor's file name as a disk path.</li><li>Store private files outside <code>wwwroot</code>.</li><li>Check permission before showing a private download.</li></ul>
+<div class="razor-code-card"><div class="razor-code-title">PageModel safety outline</div><pre><code>if (Input.Photo is null || Input.Photo.Length == 0)
+    return Page();
+
+if (Input.Photo.Length &gt; 5_000_000)
+    return Page(); // Reject files over 5 MB.
+
+var storageName = Path.GetRandomFileName();
+// Check the allowed type, then save under storageName.</code></pre></div>
+<div class="razor-callout"><strong>Do not trust a file extension alone</strong><p>Check size and allowed type, use a generated storage name, and avoid serving private files directly from a public folder.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add an optional profile photo input.</li><li>Reject a file over your size limit.</li><li>Store it under a random name and show the visitor a safe result message.</li></ol></section>
+<div class="razor-page-next"><a href="/FormsMastery/11-SecureForms"><i class="fas fa-arrow-left"></i> Previous: form safety</a><a href="/FormsMastery/13-MultiStepForms">Next: multi-step forms <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

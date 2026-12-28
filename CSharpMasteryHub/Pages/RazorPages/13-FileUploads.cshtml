@@ -1,0 +1,35 @@
+@page
+@model RazorPagesCoursePageModel
+@{
+    ViewData["Title"] = "Upload and download files";
+}
+<div class="container razor-course-page"><div class="row g-4"><div class="col-lg-8">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/RazorPages">Razor Pages course</a></li><li class="breadcrumb-item active">Lesson 13</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>LESSON 13</span><span>Advanced</span><span>About 18 minutes</span></div>
+<h1>Upload and download files</h1>
+<p class="razor-lesson-lead">A file form can let a visitor send a picture or document to your app. Treat every uploaded file as untrusted.</p>
+<h2>Add a file input</h2>
+<div class="razor-code-card"><div class="razor-code-title">Razor page form</div><pre><code>&lt;form method="post" enctype="multipart/form-data"&gt;
+    &lt;label for="photo"&gt;Choose a picture&lt;/label&gt;
+    &lt;input id="photo" type="file" name="Photo" /&gt;
+    &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+<h2>Check the file before saving</h2>
+<p>Set a size limit, allow only file types your app needs, and make a new random file name. Do not trust the name supplied by the visitor. Keep private uploads outside <code>wwwroot</code>, so people cannot open them just by guessing a URL.</p>
+<div class="razor-code-card"><div class="razor-code-title">PageModel outline</div><pre><code>public async Task&lt;IActionResult&gt; OnPostAsync(IFormFile photo)
+{
+    if (photo == null || photo.Length == 0)
+        return Page();
+
+    if (photo.Length &gt; 5_000_000)
+        return Page(); // Reject files over 5 MB.
+
+    var safeName = Path.GetRandomFileName();
+    // Check the allowed file type, then save in a safe folder.
+    return RedirectToPage("Index");
+}</code></pre></div>
+<div class="razor-callout"><strong>Never trust a file extension alone</strong><p>Use an allow-list, size limit, random file name, and safe storage location. For private files, check that the signed-in user is allowed to download them.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a maximum file size to your upload page.</li><li>Allow only the image types your practice app needs.</li><li>Save the file under a generated name, not the original visitor name.</li></ol></section>
+<div class="razor-page-next"><a href="/RazorPages/12-WebSecurity"><i class="fas fa-arrow-left"></i> Previous: safety</a><a href="/RazorPages/14-ErrorsAndLogging">Next: errors and logs <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="col-lg-4">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

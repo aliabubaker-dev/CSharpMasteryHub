@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 9 — Approvals and Audit Trail";
+    var projectNumber = 9;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 9</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 09</span><span>All departments</span><span>About 40 minutes</span></div>
+<h1>Approvals and Audit Trail</h1>
+<p class="razor-lesson-lead">Now protect approvals with manager roles and record who changed what and when. Every step explains why the server — not a hidden button — enforces the rule.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Tick each step after you understand the reason for its lines. Then confirm the full project and pass the hard check.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Real user accounts</strong><p>For real users, add ASP.NET Core Identity and assign <code>Manager</code> or <code>Admin</code> roles there. Never put real passwords in source code.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a Manager role user through Identity and sign in.</li><li>Approve a purchase request and check the audit list.</li><li>Confirm a non-manager cannot open the Manager Approvals page.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/08-WorkOrdersAndInventory"><i class="fas fa-arrow-left"></i> Previous: Operations work</a><a href="/CompanySuite/10-IntegratedDashboard">Next: Company Dashboard <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

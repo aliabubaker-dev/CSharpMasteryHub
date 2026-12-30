@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 4 — Recruitment and Onboarding";
+    var projectNumber = 4;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 4</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 04</span><span>HR</span><span>About 35 minutes</span></div>
+<h1>Recruitment and Onboarding</h1>
+<p class="razor-lesson-lead">Track open jobs and the people who apply. When a candidate is hired, keep their history and create an <code>Employee</code> row for the HR pages you already built.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Each step shows a short piece of code and tells you exactly where it belongs. Tick the box only when you understand why it is needed.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Never trust status text from a browser</strong><p><code>CandidateRules.IsAllowed</code> whitelists the five real steps. Without it, anyone could send made-up status text to your server.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Create a job opening and add one candidate to it.</li><li>Move the candidate to Interview, then to Hired.</li><li>Open the Employee Directory and check the new employee row.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/03-Attendance"><i class="fas fa-arrow-left"></i> Previous: Attendance</a><a href="/CompanySuite/05-AssetTracking">Next: Company Assets <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

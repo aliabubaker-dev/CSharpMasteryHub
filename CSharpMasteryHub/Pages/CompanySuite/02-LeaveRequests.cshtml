@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 2 — HR Leave Requests";
+    var projectNumber = 2;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 2</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 02</span><span>HR</span><span>About 35 minutes</span></div>
+<h1>Leave Requests</h1>
+<p class="razor-lesson-lead">Employees ask for time off. Requests start as <strong>Pending</strong>, and a manager can approve them. Each step adds a few lines to the folder shown above and explains why.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Tick every step after you understand it. You must confirm all steps before the final check will open.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Why the status is set by the server</strong><p>The form never sends <code>Status</code>. That stops a visitor from creating a request that is already Approved.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add an employee in Project 1, then send a leave request for them.</li><li>Try an end date before the start date and read the error message.</li><li>Approve a request and confirm the status changes to Approved.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/01-EmployeeDirectory"><i class="fas fa-arrow-left"></i> Previous: Employee Directory</a><a href="/CompanySuite/03-Attendance">Next: Attendance and Timesheets <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

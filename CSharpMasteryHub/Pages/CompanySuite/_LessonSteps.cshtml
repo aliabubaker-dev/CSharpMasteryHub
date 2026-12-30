@@ -1,0 +1,16 @@
+@model IReadOnlyList<CompanySuiteStep>
+<div class="cs-steps" data-cs-steps>
+    @foreach (var step in Model)
+    {
+        <section class="cs-step" data-cs-step>
+            <div class="cs-step-head"><span class="cs-step-num">@step.Number</span><h3>@step.Title</h3></div>
+            <p class="cs-where"><i class="fas fa-folder-open" aria-hidden="true"></i> <strong>Put it here:</strong> <code>@step.File</code> — @step.Where</p>
+            <p class="cs-why"><i class="fas fa-lightbulb" aria-hidden="true"></i> <strong>Why this line:</strong> @step.Why</p>
+            <div class="razor-code-card" data-lang="@step.Language">
+                <div class="razor-code-title">@(step.IsNewFile ? "NEW FILE" : "ADD / EDIT") · @step.File</div>
+                <pre><code>@step.Code</code></pre>
+            </div>
+            <label class="cs-step-check"><input type="checkbox" data-cs-step-check /> I added this and I know why it is here</label>
+        </section>
+    }
+</div>

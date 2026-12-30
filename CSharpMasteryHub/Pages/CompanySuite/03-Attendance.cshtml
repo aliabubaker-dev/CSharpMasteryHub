@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 3 — Attendance and Timesheets";
+    var projectNumber = 3;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 3</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 03</span><span>HR</span><span>About 35 minutes</span></div>
+<h1>Attendance and Timesheets</h1>
+<p class="razor-lesson-lead">Record when an employee starts and ends work. HR can pick an employee and a date range, see each entry, and read the total hours. Add only the small lines shown in each step.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Read the "Why this line" note before you tick each box. Understanding the reason matters more than typing fast.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Why filter by date range?</strong><p><code>Where</code> runs in SQL Server, so only the chosen days travel to the web page. Years of time entries stay fast.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a time entry for one employee and one date.</li><li>Try an end time earlier than the start time and read the error.</li><li>Filter by employee and by this week, then check the total hours.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/02-LeaveRequests"><i class="fas fa-arrow-left"></i> Previous: Leave Requests</a><a href="/CompanySuite/04-Recruitment">Next: Recruitment <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

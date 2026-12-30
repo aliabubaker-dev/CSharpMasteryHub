@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 7 — Policies and Documents";
+    var projectNumber = 7;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 7</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 07</span><span>Administration</span><span>About 35 minutes</span></div>
+<h1>Policies and Documents</h1>
+<p class="razor-lesson-lead">Administration publishes policy PDFs with a version and effective date. SQL Server stores the details; a private server folder holds the file.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Pay close attention to <strong>where</strong> the file is saved and <strong>why</strong> its name is random. Tick each box only after you understand the reason.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Why not save PDFs in wwwroot?</strong><p>Everything in <code>wwwroot</code> is public. Private files go in <code>PrivatePolicies</code> and are served only through the download action.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Upload a small PDF policy with version 1.0 and today's effective date.</li><li>Try a file that is not a PDF and read the error message.</li><li>Download the policy and confirm the original file name appears.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/06-PurchaseApprovals"><i class="fas fa-arrow-left"></i> Previous: Purchase Requests</a><a href="/CompanySuite/08-WorkOrdersAndInventory">Next: Operations work orders <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

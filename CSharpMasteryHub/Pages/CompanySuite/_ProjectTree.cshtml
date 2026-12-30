@@ -1,0 +1,38 @@
+@model IReadOnlyList<CompanySuiteTreeRow>
+<div class="cs-tree-card">
+    <div class="cs-tree-head">
+        <i class="fas fa-sitemap" aria-hidden="true"></i>
+        <strong>Your folder structure in this project</strong>
+        <span>SQL Server (SSMS): CompanySuiteDb — one shared database</span>
+    </div>
+    <div class="cs-tree-legend">
+        <span><b class="lg-new"></b>New file in this project</span>
+        <span><b class="lg-edit"></b>Changed in this project</span>
+        <span><b class="lg-old"></b>Already built earlier</span>
+    </div>
+    <div class="cs-tree-body">
+        @foreach (var row in Model)
+        {
+            <div class="cs-tree-row cs-@row.State">
+                <span style="padding-left:@(row.Depth * 1.15)rem"></span>
+                @if (row.State == "folder")
+                {
+                    <i class="fas fa-folder" aria-hidden="true"></i>
+                }
+                else
+                {
+                    <i class="fas fa-file-code" aria-hidden="true"></i>
+                }
+                <span>@row.Label</span>
+                @if (row.State == "new")
+                {
+                    <span class="cs-tree-tag">NEW</span>
+                }
+                else if (row.State == "edit")
+                {
+                    <span class="cs-tree-tag">EDIT</span>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -14,7 +14,7 @@
     const MIGRATED_KEY = 'cmhProgressMigrated';
     const AUTO_KEY = 'cmhAutoComplete';
     const THEME_KEY = 'cmhTheme';
-    const GATED_TOPICS = new Set(['RazorPages', 'FormsMastery']);
+    const GATED_TOPICS = new Set(['RazorPages', 'FormsMastery', 'CompanySuite']);
 
     // ===== STORAGE HELPERS =====
     function readJson(key, fallback) {

@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 5 — Company Assets";
+    var projectNumber = 5;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 5</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 05</span><span>Administration</span><span>About 35 minutes</span></div>
+<h1>Company Assets</h1>
+<p class="razor-lesson-lead">Administration tracks laptops, phones, tools, and keys. Assign items to employees from the HR table, then record returns. Follow the small steps in order.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Notice how each step changes just one small part of the solution. Read why before you tick the box.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Connected departments</strong><p>The Asset page reads <code>Employees</code> from Project 1. Both departments work from the same current employee list in one SQL Server database.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Add a laptop with a unique asset tag such as <code>LAP-001</code>.</li><li>Assign it to an employee you created in Project 1.</li><li>Return it and confirm the status is Available again.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/04-Recruitment"><i class="fas fa-arrow-left"></i> Previous: Recruitment</a><a href="/CompanySuite/06-PurchaseApprovals">Next: Purchase Requests <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

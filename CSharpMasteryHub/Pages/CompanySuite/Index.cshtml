@@ -1,0 +1,54 @@
+@page
+@model CompanySuiteIndexModel
+@{
+    ViewData["Title"] = "Company Operations Suite — 10 Connected Industry Projects";
+}
+<div class="container razor-course-page">
+    <section class="razor-course-hero">
+        <div class="razor-course-hero-copy">
+            <span class="razor-course-eyebrow"><i class="fas fa-building"></i> Industry project course</span>
+            <h1>Build one company system.<br /><span>Learn the whole workflow.</span></h1>
+            <p>Build a connected company app for HR, Administration, and Operations. Start with a database in SQL Server Management Studio, connect it to Visual Studio and Razor Pages, then grow the same solution through ten real workplace projects.</p>
+            <div class="razor-course-hero-actions">
+                <a class="razor-course-button" href="@Model.Modules[0].Url">Start Project 1 <i class="fas fa-arrow-right"></i></a>
+                <span><i class="fas fa-check-circle"></i> One solution · shared projects · step-by-step code</span>
+            </div>
+        </div>
+        <div class="razor-course-hero-art" aria-hidden="true">
+            <div class="razor-art-orbit razor-orbit-one"></div><div class="razor-art-orbit razor-orbit-two"></div>
+            <div class="razor-art-window">
+                <div class="razor-art-bar"><span></span><span></span><span></span><b>CompanySuite.sln</b></div>
+                <div class="razor-art-code"><i>CompanySuite.Web</i><br /><i>CompanySuite.Domain</i><br /><i>CompanySuite.Application</i><br /><i>CompanySuite.Infrastructure</i><br /><i>CompanySuite.Tests</i></div>
+                <div class="razor-art-preview"><span>ONE CONNECTED SYSTEM</span><strong>HR · Admin · Operations</strong><small>SQL Server + ASP.NET Core Razor Pages</small></div>
+            </div>
+            <div class="razor-art-badge"><i class="fas fa-diagram-project"></i> Build it together</div>
+        </div>
+    </section>
+
+    <section class="razor-course-overview" aria-label="Company Suite course progress">
+        <div class="razor-overview-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="razor-overview-copy"><strong>Your Company Suite progress</strong><span>Finish a project lesson and pass its check to open the next project.</span></div>
+        <div class="razor-overview-progress" role="status" aria-live="polite"><strong id="companySuiteProgressCount">0 / @Model.Modules.Count</strong><span>project checks passed</span></div>
+        <div class="razor-overview-track"><span id="companySuiteProgressBar"></span></div>
+    </section>
+
+    <section class="razor-course-map" aria-labelledby="company-map-heading">
+        <div class="razor-map-heading">
+            <div><span class="razor-course-eyebrow">Ten connected project milestones</span><h2 id="company-map-heading">Your Company Operations Suite</h2><p>Each project adds a working part to the same solution. The lessons show which project and file to edit.</p></div>
+        </div>
+        <div class="razor-map-message" data-company-course-message aria-live="polite"></div>
+        <div class="row g-3">
+            @foreach (var module in Model.Modules)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <a class="razor-lesson-card" data-company-course-link href="@module.Url" data-lesson-number="@module.Number" aria-disabled="@(module.Number == 1 ? "false" : "true")">
+                        <div class="razor-lesson-card-top"><span class="razor-lesson-number">@module.Number.ToString("00")</span><span class="razor-lesson-level">@module.Department · @module.Stage</span><i class="fas fa-lock razor-lesson-lock" aria-hidden="true"></i><i class="fas fa-circle-check razor-lesson-passed" aria-hidden="true"></i></div>
+                        <h3>@module.Title</h3><p>@module.Summary</p>
+                        <div class="razor-lesson-card-foot"><span><i class="far fa-clock"></i> @module.Minutes min</span><span class="razor-lesson-card-status">Locked</span></div>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+    <section class="razor-course-tip"><div class="razor-course-tip-icon"><i class="fas fa-circle-info"></i></div><div><strong>How this course is organized</strong><p>One solution contains shared Web, Domain, Application, Infrastructure, and Tests projects. Each project milestone adds a connected HR, Administration, or Operations feature. Every code step names the project and file where it belongs.</p></div></section>
+</div>

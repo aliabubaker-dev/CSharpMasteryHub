@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 1 — Setup and Employee Directory";
+    var projectNumber = 1;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">Company Operations Suite</a></li><li class="breadcrumb-item active">Project 1</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 01</span><span>Foundation + HR</span><span>About 35 minutes</span></div>
+<h1>Set up the solution and build the Employee Directory</h1>
+<p class="razor-lesson-lead">First create the database in SQL Server Management Studio, then connect it to Visual Studio and Razor Pages. Below, every step shows only <strong>one or a few lines</strong>, the exact file and place where they go, and <strong>why</strong> you write them. Do not skip ahead.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Work through the steps in order. Tick each box only after you have added the code and can explain why it is there. At the end you confirm the whole project, then answer the hard check to unlock Project 2.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>One solution, one database</strong><p>All ten projects add to this same solution and the same <code>CompanySuiteDb</code> database. Nothing you build here is thrown away.</p></div>
+<section class="razor-practice"><h2>Before moving on</h2><ol><li>Open the solution in Visual Studio and confirm all five projects appear.</li><li>In SSMS, confirm that <code>CompanySuiteDb</code> has an <code>Employees</code> table.</li><li>Run the app, add one employee, and see them appear in the list.</li></ol></section>
+<div class="razor-page-next"><span>This is the first project</span><a href="/CompanySuite/02-LeaveRequests">Next: add the HR leave project <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

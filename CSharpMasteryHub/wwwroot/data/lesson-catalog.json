@@ -664,5 +664,21 @@
             { "url": "/FormsMastery/15-TestingForms", "title": "Test your forms" },
             { "url": "/FormsMastery/16-AccessibleFormsCapstone", "title": "Capstone: a polished request form" }
         ]
+    },
+    {
+        "slug": "CompanySuite",
+        "title": "Company Operations Suite — 10 Connected Projects",
+        "lessons": [
+            { "url": "/CompanySuite/01-EmployeeDirectory", "title": "Project 1: Employee Directory" },
+            { "url": "/CompanySuite/02-LeaveRequests", "title": "Project 2: Leave Requests" },
+            { "url": "/CompanySuite/03-Attendance", "title": "Project 3: Attendance and Timesheets" },
+            { "url": "/CompanySuite/04-Recruitment", "title": "Project 4: Recruitment and Onboarding" },
+            { "url": "/CompanySuite/05-AssetTracking", "title": "Project 5: Company Assets" },
+            { "url": "/CompanySuite/06-PurchaseApprovals", "title": "Project 6: Purchase Requests" },
+            { "url": "/CompanySuite/07-PoliciesAndDocuments", "title": "Project 7: Policies and Documents" },
+            { "url": "/CompanySuite/08-WorkOrdersAndInventory", "title": "Project 8: Work Orders and Inventory" },
+            { "url": "/CompanySuite/09-WorkflowAndAudit", "title": "Project 9: Approvals and Audit Trail" },
+            { "url": "/CompanySuite/10-IntegratedDashboard", "title": "Project 10: Company Dashboard" }
+        ]
     }
 ]

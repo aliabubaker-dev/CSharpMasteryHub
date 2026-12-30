@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 6 — Purchase Requests";
+    var projectNumber = 6;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 6</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 06</span><span>Administration</span><span>About 35 minutes</span></div>
+<h1>Purchase Requests</h1>
+<p class="razor-lesson-lead">Staff ask the company to buy something. A manager approves or declines it and leaves a short decision note. Notice why <code>decimal</code> is used for money.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Add the short code from each step to the exact file shown, then tick the box once you know why it is there.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Project 9 adds the security</strong><p>Right now any visitor can press Approve. Project 9 protects the decision with a Manager role and writes an audit event.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Create a purchase request with a cost of 49.99.</li><li>Try a cost of 0 and read the validation error.</li><li>Approve a request with a short decision note.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/05-AssetTracking"><i class="fas fa-arrow-left"></i> Previous: Company Assets</a><a href="/CompanySuite/07-PoliciesAndDocuments">Next: Policies and Documents <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

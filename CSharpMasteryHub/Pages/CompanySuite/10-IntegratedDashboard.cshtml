@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 10 — Integrated Dashboard";
+    var projectNumber = 10;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 10</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 10</span><span>All departments</span><span>About 40 minutes</span></div>
+<h1>Company Dashboard and Final Project</h1>
+<p class="razor-lesson-lead">Bring HR, Administration, and Operations together in one dashboard. These short steps add the final page, shared navigation, and release checks.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>Notice that no new table is needed: every count comes from the tables you already built in Projects 1–9.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>You built one connected company system</strong><p>Ten small projects grew from an empty SSMS database into an integrated HR, Administration, and Operations suite. Keep improving it one safe feature at a time.</p></div>
+<section class="razor-practice"><h2>Final project checklist</h2><ol><li>Can HR manage employees, leave, attendance, and candidates?</li><li>Can Administration track assets, purchases, and policies?</li><li>Can Operations track work orders and inventory safely?</li><li>Can a manager approve requests and see who changed them?</li><li>Do <code>dotnet test</code> and the Release build pass?</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/09-WorkflowAndAudit"><i class="fas fa-arrow-left"></i> Previous: approvals and audit</a><a href="/CompanySuite">Back to all ten projects <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

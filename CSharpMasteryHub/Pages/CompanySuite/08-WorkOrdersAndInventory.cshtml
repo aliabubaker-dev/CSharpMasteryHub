@@ -1,0 +1,20 @@
+@page
+@model CompanySuitePageModel
+@{
+    ViewData["Title"] = "CompanySuite Project 8 — Work Orders and Inventory";
+    var projectNumber = 8;
+}
+<div class="container razor-course-page"><div class="cs-lesson-layout"><div class="cs-lesson-main">
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/CompanySuite">CompanySuite projects</a></li><li class="breadcrumb-item active">Project 8</li></ol></nav>
+<article class="lesson-content">
+<div class="razor-lesson-meta"><span>PROJECT 08</span><span>Operations</span><span>About 40 minutes</span></div>
+<h1>Work Orders and Inventory</h1>
+<p class="razor-lesson-lead">Operations tracks jobs and the parts they use. A transaction guarantees that stock, job status, and part usage all change together — or none of them do.</p>
+@await Html.PartialAsync("_ProjectTree", CompanySuiteTree.ForProject(projectNumber))
+<h2>Build it one small step at a time</h2>
+<p>This project has more small steps because safety matters. Read the reason for each line before ticking the box.</p>
+@await Html.PartialAsync("_LessonSteps", CompanySuiteContent.GetSteps(projectNumber))
+<div class="razor-callout"><strong>Why a transaction?</strong><p>If stock ran out halfway through saving, the job and the stock count would disagree. A transaction rolls everything back on failure.</p></div>
+<section class="razor-practice"><h2>Try it yourself</h2><ol><li>Create one work order and one inventory item with quantity 2.</li><li>Use 1 part and check that stock drops to 1 and the job becomes In Progress.</li><li>Try to use 5 parts and confirm you get a message and stock stays at 1.</li></ol></section>
+<div class="razor-page-next"><a href="/CompanySuite/07-PoliciesAndDocuments"><i class="fas fa-arrow-left"></i> Previous: company documents</a><a href="/CompanySuite/09-WorkflowAndAudit">Next: connected approvals <i class="fas fa-arrow-right"></i></a></div>
+</article></div><aside class="cs-lesson-side">@await Html.PartialAsync("_SidebarNav", Model.SidebarNav)</aside></div></div>

@@ -4,6 +4,8 @@ public static partial class CompanySuiteContent
 {
     private static List<CompanySuiteStep> Project1() => new()
     {
+        S("Open Visual Studio", "Click the Visual Studio icon on the taskbar, or open Visual Studio from the Start menu.", "You need Visual Studio to create the solution, add the projects, and run the website.", "Visual Studio", "", ""),
+        S("Choose the Blank Solution template", "In Visual Studio, choose File > New > Blank Solution.", "The Blank Solution template creates the CompanySuite.sln file that holds all ten projects.", "CompanySuite.sln", "", ""),
         S("Create the company database", "Run in a new query window in SSMS (SQL Server Management Studio).",
           "All ten projects save their data in this one database. Creating it first lets Visual Studio connect to a real SQL Server.",
           "SSMS — New Query", "sql",
